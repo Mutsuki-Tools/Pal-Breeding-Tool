@@ -2,7 +2,7 @@
 
 **What to build:** 依據 Ticket 01 對 Dedicated Server 本地化資源的實測結果，在管線中實作繁體中文（`zh-Hant`）、英文（`en`）與日文（`ja`）三語本地化抽取與輸出（涵蓋全部已產出模組的帕魯名、屬性、工作適應性、被動、主動技、夥伴技能與相關道具名稱／描述）；若實測確認伺服器端有特定本地化檔缺漏，則依 ADR-0001 透過可插拔且授權乾淨（MIT 或本機遊戲客戶端）的備援來源補齊，嚴格排除非商業與 GPL 來源。同時在驗證閘門加入三語覆蓋率稽核，並依據實測拆出的官方繁體中文原文，將核心遊戲專有名詞補齊至專案根目錄的領域詞彙表（`GLOSSARY.md`）。
 
-**Blocked by:** 01: 跨平台 SteamCMD 引導與 Dedicated Server 探測（Probe）, 03: 技能、夥伴技能與帕魯相關道具模組
+**Blocked by:** 01: 跨平台 SteamCMD 引導與 Dedicated Server 探測（Probe）, 03: 技能、夥伴技能與帕魯相關道具模組, 03b: 數值養成公式、鞍具科技解鎖與帕魯取得方式模組
 
 **Status:** ready-for-agent
 
