@@ -200,9 +200,9 @@ public sealed class CliApp(
         stdOut.WriteLine($"  遊戲版本:        {manifest.GameVersion ?? "(未偵測)"}");
         stdOut.WriteLine($"  可遊玩帕魯數:    {manifest.Counts["pals"]}（圖鑑 {manifest.Counts["palsInPaldeck"]} / 一般池 {manifest.Counts["palsStandardBreedable"]}）");
         stdOut.WriteLine($"  特殊配種組合數:  {manifest.Counts["uniqueCombos"]}");
-        stdOut.WriteLine($"  功能蛋糕數:      {manifest.Counts["cakes"]}");
+        stdOut.WriteLine($"  配種用蛋糕數:    {manifest.Counts["cakes"]}");
         stdOut.WriteLine($"  被動技能數:      {manifest.Counts["passives"]}（支援手術台 {manifest.Counts["passivesSurgerySupported"]}）");
-        stdOut.WriteLine($"  主動技能數:      {manifest.Counts["activeSkills"]}（純蛋招 {manifest.Counts["activeSkillsEggOnly"]} / 技能果實 {manifest.Counts["activeSkillsWithFruit"]} / 專屬技 {manifest.Counts["activeSkillsExclusive"]}）");
+        stdOut.WriteLine($"  主動技能數:      {manifest.Counts["activeSkills"]}（無果實遺傳技 {manifest.Counts["activeSkillsEggOnly"]} / 技能果實 {manifest.Counts["activeSkillsWithFruit"]} / 專屬技 {manifest.Counts["activeSkillsExclusive"]}）");
         stdOut.WriteLine($"  夥伴技能數:      {manifest.Counts["partnerSkills"]}（可騎乘 {manifest.Counts["partnerSkillsMounts"]} / 滑翔傘 {manifest.Counts["partnerSkillsGliders"]}）");
         stdOut.WriteLine($"  帕魯相關道具數:  {manifest.Counts["items"]}（鞍具／裝備科技解鎖 {manifest.Counts["palGearWithTechUnlock"]}）");
         stdOut.WriteLine($"  數值養成與研究:  帕魯之魂 {manifest.Counts["palSoulUpgrades"]} 階 / 信賴度 {manifest.Counts["friendshipRanks"]} 階 / 經驗 {manifest.Counts["expLevels"]} 級 / 研究所 {manifest.Counts["labResearch"]} 項");

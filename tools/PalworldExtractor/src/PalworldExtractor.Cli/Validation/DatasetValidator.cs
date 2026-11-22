@@ -252,18 +252,18 @@ public static class DatasetValidator
         {
             if (string.IsNullOrWhiteSpace(cake.Id))
             {
-                errors.Add("功能蛋糕條目缺少主鍵 Id。");
+                errors.Add("配種用蛋糕條目缺少主鍵 Id。");
                 continue;
             }
 
             if (!seenCakes.Add(cake.Id))
             {
-                errors.Add($"功能蛋糕清單發現重複主鍵：{cake.Id}");
+                errors.Add($"配種用蛋糕清單發現重複主鍵：{cake.Id}");
             }
 
             if (cake.BreedCount < 1)
             {
-                errors.Add($"功能蛋糕 {cake.Id} 的 BreedCount 不可小於 1（實際：{cake.BreedCount}）。");
+                errors.Add($"配種用蛋糕 {cake.Id} 的 BreedCount 不可小於 1（實際：{cake.BreedCount}）。");
             }
         }
 
@@ -271,7 +271,7 @@ public static class DatasetValidator
         {
             if (!seenCakes.Contains(expectedCake))
             {
-                errors.Add($"功能蛋糕清單缺少必要項目：{expectedCake}");
+                errors.Add($"配種用蛋糕清單缺少必要項目：{expectedCake}");
             }
         }
 
@@ -628,7 +628,7 @@ public static class DatasetValidator
 
         if (progression.AwakeningItems is null || progression.AwakeningItems.Count == 0)
         {
-            errors.Add("屬性覺醒道具對照表 (progression.awakeningItems) 不可為空。");
+            errors.Add("覺醒晶石對照表 (progression.awakeningItems) 不可為空。");
         }
         else
         {
@@ -637,19 +637,19 @@ public static class DatasetValidator
             {
                 if (!seenIds.Add(item.ItemId))
                 {
-                    errors.Add($"屬性覺醒道具表發現重複道具：{item.ItemId}");
+                    errors.Add($"覺醒晶石表發現重複道具：{item.ItemId}");
                 }
 
                 if (!CoreSchemaConstants.ValidElements.Contains(item.Element))
                 {
-                    errors.Add($"屬性覺醒道具 {item.ItemId} 的屬性無效：{item.Element}");
+                    errors.Add($"覺醒晶石 {item.ItemId} 的屬性無效：{item.Element}");
                 }
             }
         }
 
         if (progression.TalentUpFruits is null || progression.TalentUpFruits.Count == 0)
         {
-            errors.Add("IV 強化果實對照表 (progression.talentUpFruits) 不可為空。");
+            errors.Add("潛力果實對照表 (progression.talentUpFruits) 不可為空。");
         }
         else
         {
@@ -658,12 +658,12 @@ public static class DatasetValidator
             {
                 if (!seenIds.Add(fruit.ItemId))
                 {
-                    errors.Add($"IV 強化果實表發現重複道具：{fruit.ItemId}");
+                    errors.Add($"潛力果實表發現重複道具：{fruit.ItemId}");
                 }
 
                 if (!CoreSchemaConstants.ValidTalentTypes.Contains(fruit.TalentType) || fruit.AddValue <= 0)
                 {
-                    errors.Add($"IV 強化果實 {fruit.ItemId} 的屬性或數值無效（{fruit.TalentType}, +{fruit.AddValue}）。");
+                    errors.Add($"潛力果實 {fruit.ItemId} 的屬性或數值無效（{fruit.TalentType}, +{fruit.AddValue}）。");
                 }
             }
         }
@@ -872,12 +872,12 @@ public static class DatasetValidator
 
             foreach (var awakening in dataset.Progression.AwakeningItems)
             {
-                ValidateProgressionItemRef(awakening.ItemId, "awakening_item", "屬性覺醒道具");
+                ValidateProgressionItemRef(awakening.ItemId, "awakening_item", "覺醒晶石");
             }
 
             foreach (var fruit in dataset.Progression.TalentUpFruits)
             {
-                ValidateProgressionItemRef(fruit.ItemId, "talent_fruit", "IV 強化果實");
+                ValidateProgressionItemRef(fruit.ItemId, "talent_fruit", "潛力果實");
             }
 
             var researchIds = dataset.Progression.LabResearch.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);

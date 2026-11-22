@@ -383,7 +383,7 @@ public sealed class CoreDataExtractor(
             localizationFallbackProvider,
             notes);
 
-        notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種屬性覺醒道具 (awakening_item) 與 3 種 IV 果實 (talent_fruit)。");
+        notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、家畜牧場產出、5 種配種用蛋糕、12 本應用技術書、35 項植入體／耗材植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋帕魯手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種覺醒晶石 (awakening_item) 與 3 種潛力果實 (talent_fruit)。");
         notes.Add("DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。");
 
         return new ExtractedCoreDataset(
@@ -668,7 +668,7 @@ public sealed class CoreDataExtractor(
 
         if (!hasRateOverride || !hasMinTalentOverride)
         {
-            notes.Add("突變機率與保底 IV 等常數於 BP_PalGameSetting CDO 未覆寫，依 v1.0.5 C++ 預設常數補齊（卵型 ID 仍直接取自 BP_PalGameSetting）。");
+            notes.Add("突然變異機率與保底潛力值等常數於 BP_PalGameSetting CDO 未覆寫，依 v1.0.5 C++ 預設常數補齊（突變帕魯蛋類型 ID 仍直接取自 BP_PalGameSetting）。");
         }
 
         return new MutationRules(
