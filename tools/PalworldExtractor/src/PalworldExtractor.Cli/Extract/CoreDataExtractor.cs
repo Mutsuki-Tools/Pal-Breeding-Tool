@@ -3,7 +3,10 @@ using static PalworldExtractor.Cli.Extract.DataTableValueHelper;
 
 namespace PalworldExtractor.Cli.Extract;
 
-public sealed class CoreDataExtractor(IAssetArchiveReader reader)
+public sealed class CoreDataExtractor(
+    IAssetArchiveReader reader,
+    ILocalizationFallbackProvider? localizationFallbackProvider = null,
+    IReadOnlyList<LocaleSourceDescriptor>? localeDescriptors = null)
 {
     private const string MonsterTableName = "DT_PalMonsterParameter";
     private const string CombiUniqueTableName = "DT_PalCombiUnique";
@@ -372,6 +375,14 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             progression,
             techUnlocksByItemId);
 
+        var localizations = LocalizationExtractor.Extract(
+            reader,
+            mountedSet,
+            new LocalizationExtractionContext(pals, passives, activeSkills, partnerSkills, items, progression),
+            localeDescriptors ?? CoreSchemaConstants.DefaultLocaleDescriptors,
+            localizationFallbackProvider,
+            notes);
+
         notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種屬性覺醒道具 (awakening_item) 與 3 種 IV 果實 (talent_fruit)。");
         notes.Add("DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。");
 
@@ -386,6 +397,7 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             PartnerSkills: partnerSkills,
             Items: items,
             Progression: progression,
+            Localizations: localizations,
             Notes: notes);
     }
 

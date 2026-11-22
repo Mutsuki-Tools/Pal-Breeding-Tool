@@ -46,18 +46,19 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe 
   --output .cache/custom-probe-report.json
 ```
 
-### 4. 抽取核心帕魯、配種／突變／蛋糕、技能／夥伴技能、道具、數值養成與取得方式（第一層跨表驗證＋原子性發布）
+### 4. 抽取核心帕魯、配種／突變／蛋糕、技能／夥伴技能、道具、數值養成、取得方式與三語本地化（第一層跨表與覆蓋率驗證＋原子性發布）
 
 ```bash
-# 使用本機快取之 Dedicated Server 抽取並發布至 data/palworld/
+# 使用本機快取之 Dedicated Server 抽取並發布至 data/palworld/（含 l10n/zh-Hant.json、l10n/en.json、l10n/ja.json）
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download
 
 # 若預期此次版本筆數會較前版縮減，明確加上 --allow-regression 放行退化防線
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download --allow-regression
 
-# 指定自訂輸出目錄或選填外部 .usmap
+# 指定自訂輸出目錄、選填外部 .usmap，或指定本機官方客戶端 Paks 目錄作為 ADR-0001 本地化缺漏備援
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract \
   --pak-dir .cache/palworld-server/Pal/Content/Paks \
+  --client-pak-dir /path/to/PalworldClient/Pal/Content/Paks \
   --output-dir data/palworld \
   --usmap /path/to/Mappings.usmap
 ```

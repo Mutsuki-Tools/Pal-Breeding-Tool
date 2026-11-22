@@ -134,6 +134,20 @@ public static class CoreSchemaConstants
         "Attack",
         "Defense",
     };
+
+    public static readonly IReadOnlyList<LocaleSourceDescriptor> DefaultLocaleDescriptors =
+    [
+        new LocaleSourceDescriptor("zh-Hant", "Pal/Content/L10N/zh-Hant/Pal/DataTable/Text/"),
+        new LocaleSourceDescriptor("en", "Pal/Content/L10N/en/Pal/DataTable/Text/"),
+        new LocaleSourceDescriptor("ja", "Pal/Content/Pal/DataTable/Text/"),
+    ];
+
+    public static readonly IReadOnlyList<string> RequiredLocales =
+        DefaultLocaleDescriptors.Select(d => d.Locale).ToList();
+
+    public const string LocalizationModuleKeyPrefix = "l10n:";
+
+    public static string GetLocaleModuleKey(string locale) => $"{LocalizationModuleKeyPrefix}{locale}";
 }
 
 public sealed record PalStats(
@@ -305,7 +319,8 @@ public sealed record ManifestDocument(
     string Source,
     IReadOnlyDictionary<string, int> Counts,
     IReadOnlyDictionary<string, ModuleManifestEntry> Modules,
-    IReadOnlyList<string> Notes);
+    IReadOnlyList<string> Notes,
+    IReadOnlyDictionary<string, string>? LocalizationSources = null);
 
 public sealed record ExtractedCoreDataset(
     string? BuildId,
@@ -318,4 +333,5 @@ public sealed record ExtractedCoreDataset(
     IReadOnlyList<PartnerSkillRecord> PartnerSkills,
     IReadOnlyList<ItemRecord> Items,
     ProgressionDocument Progression,
+    IReadOnlyDictionary<string, LocalizationLocaleDocument> Localizations,
     IReadOnlyList<string> Notes);

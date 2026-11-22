@@ -163,11 +163,19 @@ public sealed class CliApp(
         var outputDir = ResolveDataDirectory(options, "--output-dir");
         var allowRegression = flags.Contains("--allow-regression");
         var gameVersionOverride = options.GetValueOrDefault("--game-version");
+        var clientPakDir = options.GetValueOrDefault("--client-pak-dir");
 
         var (pakDir, buildId) = await PrepareServerPaksAsync(cache, options, flags, cancellationToken);
 
         using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
-        var dataset = new CoreDataExtractor(reader).Extract(buildId, gameVersionOverride);
+        using var clientReader = !string.IsNullOrWhiteSpace(clientPakDir)
+            ? archiveReaderFactory(new ArchiveOpenOptions(Path.GetFullPath(clientPakDir), usmapPath, cache.NativeLibDirectory))
+            : null;
+        ILocalizationFallbackProvider? l10nFallback = clientReader is not null
+            ? new LocalClientLocalizationFallbackProvider(clientReader)
+            : null;
+
+        var dataset = new CoreDataExtractor(reader, l10nFallback).Extract(buildId, gameVersionOverride);
 
         var publishResult = new AtomicDatasetPublisher().Publish(dataset, outputDir, allowRegression);
         foreach (var warning in publishResult.Warnings)
@@ -198,6 +206,13 @@ public sealed class CliApp(
         stdOut.WriteLine($"  夥伴技能數:      {manifest.Counts["partnerSkills"]}（可騎乘 {manifest.Counts["partnerSkillsMounts"]} / 滑翔傘 {manifest.Counts["partnerSkillsGliders"]}）");
         stdOut.WriteLine($"  帕魯相關道具數:  {manifest.Counts["items"]}（鞍具／裝備科技解鎖 {manifest.Counts["palGearWithTechUnlock"]}）");
         stdOut.WriteLine($"  數值養成與研究:  帕魯之魂 {manifest.Counts["palSoulUpgrades"]} 階 / 信賴度 {manifest.Counts["friendshipRanks"]} 階 / 經驗 {manifest.Counts["expLevels"]} 級 / 研究所 {manifest.Counts["labResearch"]} 項");
+        if (manifest.LocalizationSources is { Count: > 0 })
+        {
+            var localeSummary = string.Join(" / ", manifest.LocalizationSources.Keys
+                .OrderBy(k => k, StringComparer.Ordinal)
+                .Select(loc => $"{loc}: {manifest.Counts.GetValueOrDefault(CoreSchemaConstants.GetLocaleModuleKey(loc))} 條"));
+            stdOut.WriteLine($"  三語本地化:      {localeSummary}");
+        }
         foreach (var note in manifest.Notes)
         {
             stdOut.WriteLine($"  備註: {note}");
@@ -383,12 +398,13 @@ public sealed class CliApp(
               build-id         引導 SteamCMD 並查詢 Palworld Dedicated Server (2394010) 遠端與本機 Build ID
               download         引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
               probe            掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
-              extract          抽取帕魯、配種／突變／蛋糕、技能／道具、養成公式、鞍具科技與取得方式，通過第一層跨表驗證後原子性發布
+              extract          抽取帕魯、配種／突變／蛋糕、技能／道具、養成公式、取得方式與三語本地化，通過第一層跨表與覆蓋率驗證後原子性發布
               verify-breeding  以內建配種公式求解全配對，並與 tylercamp/palcalc 黃金基準進行交叉驗證
 
             常用參數：
-              --cache-dir <dir>    指定本機快取目錄（預設為專案根目錄下的 .cache）
-              --pak-dir <dir>      probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
+              --cache-dir <dir>       指定本機快取目錄（預設為專案根目錄下的 .cache）
+              --pak-dir <dir>         probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
+              --client-pak-dir <dir>  extract：選填本機官方客戶端 Paks 目錄，作為 ADR-0001 本地化缺漏備援來源
               --usmap <file>       probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
               --output <file>      probe / verify-breeding：JSON 報告輸出路徑
               --output-dir <dir>   extract：正式資料庫輸出目錄（預設 <repo-root>/data/palworld）

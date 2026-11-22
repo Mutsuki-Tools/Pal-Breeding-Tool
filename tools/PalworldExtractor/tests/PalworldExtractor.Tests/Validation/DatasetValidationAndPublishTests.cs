@@ -41,6 +41,9 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.True(File.Exists(Path.Combine(outputDir, "partner-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "items.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "progression.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "zh-Hant.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "en.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "ja.json")));
 
         string[] allFiles =
         [
@@ -52,11 +55,18 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
             "partner-skills.json",
             "items.json",
             "progression.json",
+            Path.Combine("l10n", "zh-Hant.json"),
+            Path.Combine("l10n", "en.json"),
+            Path.Combine("l10n", "ja.json"),
         ];
 
         foreach (var file in allFiles)
         {
-            var raw = File.ReadAllText(Path.Combine(outputDir, file));
+            var fullPath = Path.Combine(outputDir, file);
+            var bytes = File.ReadAllBytes(fullPath);
+            // Ensure UTF-8 without BOM
+            Assert.False(bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF, $"{file} must not have UTF-8 BOM");
+            var raw = File.ReadAllText(fullPath);
             // Ensure pure LF line endings across all platforms for clean Git diffs and identical SHA-256 hashes
             Assert.DoesNotContain("\r\n", raw);
         }
@@ -84,10 +94,20 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.Equal(4, counts.GetProperty("palGearWithTechUnlock").GetInt32());
 
         var modules = manifestDoc.RootElement.GetProperty("modules");
-        foreach (var modKey in new[] { "pals", "breeding", "passives", "activeSkills", "partnerSkills", "items", "progression" })
+        foreach (var modKey in new[] { "pals", "breeding", "passives", "activeSkills", "partnerSkills", "items", "progression", "l10n:zh-Hant", "l10n:en", "l10n:ja" })
         {
             Assert.False(string.IsNullOrWhiteSpace(modules.GetProperty(modKey).GetProperty("sha256").GetString()));
         }
+
+        Assert.Equal("l10n/zh-Hant.json", modules.GetProperty("l10n:zh-Hant").GetProperty("file").GetString());
+        Assert.True(counts.GetProperty("l10n:zh-Hant").GetInt32() > 0);
+        Assert.Equal(counts.GetProperty("l10n:zh-Hant").GetInt32(), counts.GetProperty("l10n:en").GetInt32());
+        Assert.Equal(counts.GetProperty("l10n:zh-Hant").GetInt32(), counts.GetProperty("l10n:ja").GetInt32());
+
+        var l10nSources = manifestDoc.RootElement.GetProperty("localizationSources");
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("zh-Hant").GetString());
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("en").GetString());
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("ja").GetString());
     }
 
     [Fact]
@@ -345,5 +365,130 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.True(allowed.Succeeded, string.Join("; ", allowed.Errors));
         Assert.Equal("101", allowed.Manifest!.BuildId);
         Assert.Equal(6, allowed.Manifest.Counts["pals"]);
+    }
+
+    [Fact]
+    public void Validate_DetectsMissingLocaleBlankAndPlaceholderTranslationsWithKeyAndLocaleNames()
+    {
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+
+        // Break zh-Hant: blank element, missing pal, placeholder item name, missing passive override desc, blank lab research override desc
+        var zh = valid.Localizations["zh-Hant"];
+        var brokenZh = zh with
+        {
+            Elements = zh.Elements.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Fire" ? "   " : kv.Value,
+                StringComparer.Ordinal),
+            WorkSuitabilities = zh.WorkSuitabilities
+                .Where(kv => kv.Key != "Mining")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            Pals = zh.Pals
+                .Where(kv => kv.Key != "Anubis")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            Passives = zh.Passives.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Legend" ? kv.Value with { Description = null } : kv.Value,
+                StringComparer.Ordinal),
+            ActiveSkills = zh.ActiveSkills.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "PowerShot" ? kv.Value with { Description = "zh-hant text" } : kv.Value,
+                StringComparer.Ordinal),
+            PartnerSkills = zh.PartnerSkills.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Alpaca" ? kv.Value with { Name = "-" } : kv.Value,
+                StringComparer.Ordinal),
+            Items = zh.Items.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Fruit__defense_01" ? kv.Value with { Name = "" } : kv.Value,
+                StringComparer.Ordinal),
+            LabResearch = zh.LabResearch.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Handcraft1_2" ? kv.Value with { EffectDescription = "   " } : kv.Value,
+                StringComparer.Ordinal),
+        };
+
+        // Also omit "ja" completely to verify required-locale presence check
+        var brokenLocalizations = new Dictionary<string, LocalizationLocaleDocument>(StringComparer.Ordinal)
+        {
+            ["zh-Hant"] = brokenZh,
+            ["en"] = valid.Localizations["en"],
+        };
+
+        var broken = valid with { Localizations = brokenLocalizations };
+
+        var report = DatasetValidator.Validate(broken, previousManifest: null, allowRegression: false);
+
+        Assert.False(report.IsValid);
+        Assert.Contains(report.Errors, e => e.Contains("ja"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Fire"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Mining"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Anubis"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Legend"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("PowerShot"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Alpaca"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Fruit__defense_01"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Handcraft1_2"));
+    }
+
+    [Fact]
+    public void Publish_WhenLocalizationFailsOrRegresses_PreservesExistingPublishedL10nAndBlocksUnlessAllowed()
+    {
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var outputDir = Path.Combine(_tempRoot, "published");
+        var publisher = new AtomicDatasetPublisher();
+
+        Assert.True(publisher.Publish(initial, outputDir, allowRegression: false).Succeeded);
+        var originalZh = File.ReadAllText(Path.Combine(outputDir, "l10n", "zh-Hant.json"));
+
+        // 1. Missing translation fails gate and preserves l10n/zh-Hant.json untouched
+        var brokenZh = initial.Localizations["zh-Hant"] with
+        {
+            Pals = initial.Localizations["zh-Hant"].Pals
+                .Where(kv => kv.Key != "Anubis")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+        };
+        var broken = initial with
+        {
+            BuildId = "101",
+            Localizations = new Dictionary<string, LocalizationLocaleDocument>(initial.Localizations)
+            {
+                ["zh-Hant"] = brokenZh,
+            },
+        };
+
+        var failed = publisher.Publish(broken, outputDir, allowRegression: false);
+        Assert.False(failed.Succeeded);
+        Assert.Contains(failed.Errors, e => e.Contains("zh-Hant") && e.Contains("Anubis"));
+        Assert.Equal(originalZh, File.ReadAllText(Path.Combine(outputDir, "l10n", "zh-Hant.json")));
+
+        // 2. Dropping a labResearch entry (and its matching l10n entry across all locales) triggers l10n:* regression guard
+        var shrunkLocs = initial.Localizations.ToDictionary(
+            kv => kv.Key,
+            kv => kv.Value with
+            {
+                LabResearch = kv.Value.LabResearch
+                    .Where(lr => lr.Key == "Handcraft1")
+                    .ToDictionary(lr => lr.Key, lr => lr.Value, StringComparer.Ordinal),
+            },
+            StringComparer.Ordinal);
+        var shrunk = initial with
+        {
+            BuildId = "102",
+            Progression = initial.Progression with
+            {
+                LabResearch = [initial.Progression.LabResearch.Single(r => r.Id == "Handcraft1")],
+            },
+            Localizations = shrunkLocs,
+        };
+
+        var blocked = publisher.Publish(shrunk, outputDir, allowRegression: false);
+        Assert.False(blocked.Succeeded);
+        Assert.Contains(blocked.Errors, e => e.Contains("l10n:zh-Hant"));
+        Assert.Equal(originalZh, File.ReadAllText(Path.Combine(outputDir, "l10n", "zh-Hant.json")));
+
+        var allowed = publisher.Publish(shrunk, outputDir, allowRegression: true);
+        Assert.True(allowed.Succeeded, string.Join("; ", allowed.Errors));
+        Assert.Equal("102", allowed.Manifest!.BuildId);
     }
 }

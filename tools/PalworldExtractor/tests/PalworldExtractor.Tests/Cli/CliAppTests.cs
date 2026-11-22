@@ -120,6 +120,9 @@ public sealed class CliAppTests : IDisposable
         Assert.True(File.Exists(Path.Combine(outputDir, "partner-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "items.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "progression.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "zh-Hant.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "en.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "l10n", "ja.json")));
 
         // Simulate a regression by inflating previous manifest count above 8
         var manifestPath = Path.Combine(outputDir, "manifest.json");
@@ -159,6 +162,42 @@ public sealed class CliAppTests : IDisposable
         ]);
         Assert.Equal(0, allowedCode);
         Assert.Contains("25247048", await File.ReadAllTextAsync(manifestPath));
+    }
+
+    [Fact]
+    public async Task RunAsync_ExtractWithClientPakDirFallback_FillsMissingLocaleAndMarksManifestSource()
+    {
+        var serverPakDir = Path.Combine(_tempRoot, "server-paks");
+        var clientPakDir = Path.Combine(_tempRoot, "client-paks");
+        var outputDir = Path.Combine(_tempRoot, "data-fallback");
+        Directory.CreateDirectory(serverPakDir);
+        Directory.CreateDirectory(clientPakDir);
+
+        var stdOut = new StringWriter();
+        var stdErr = new StringWriter();
+        var app = CreateApp(
+            stdOut: stdOut,
+            stdErr: stdErr,
+            readerFactory: openOptions =>
+                openOptions.PakDirectory.Equals(Path.GetFullPath(clientPakDir), StringComparison.OrdinalIgnoreCase)
+                    ? CoreDataExtractorTests.CreateFixtureReader()
+                    : CoreDataExtractorTests.CreateFixtureReader(omitLocale: "zh-Hant"));
+
+        var exitCode = await app.RunAsync([
+            "extract",
+            "--pak-dir", serverPakDir,
+            "--client-pak-dir", clientPakDir,
+            "--build-id", "25247047",
+            "--output-dir", outputDir,
+        ]);
+
+        Assert.Equal(0, exitCode);
+        Assert.Equal("", stdErr.ToString());
+
+        using var manifestDoc = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(outputDir, "manifest.json")));
+        var sources = manifestDoc.RootElement.GetProperty("localizationSources");
+        Assert.Contains("Palworld Local Steam Client", sources.GetProperty("zh-Hant").GetString());
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, sources.GetProperty("en").GetString());
     }
 
     [Fact]

@@ -648,9 +648,194 @@ public sealed class CoreDataExtractorTests
         Assert.Equal(35, yakushima.Acquisition.WildLevelMax);
     }
 
+    [Fact]
+    public void Extract_ExtractsTrilingualLocalizationsWithOverridesAndRichTextResolution()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+
+        Assert.Equal(["en", "ja", "zh-Hant"], dataset.Localizations.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList());
+
+        var zh = dataset.Localizations["zh-Hant"];
+        var en = dataset.Localizations["en"];
+        var ja = dataset.Localizations["ja"];
+
+        Assert.Equal("zh-Hant", zh.Locale);
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, zh.Source);
+
+        // Elements (9) & Work Suitabilities (12)
+        Assert.Equal(9, zh.Elements.Count);
+        Assert.Equal("火屬性", zh.Elements["Fire"]);
+        Assert.Equal("Neutral", en.Elements["Normal"]);
+        Assert.Equal("炎属性", ja.Elements["Fire"]);
+
+        Assert.Equal(12, zh.WorkSuitabilities.Count);
+        Assert.Equal("手工作業", zh.WorkSuitabilities["Handcraft"].Name);
+        Assert.Contains("生產", zh.WorkSuitabilities["Handcraft"].Description);
+        Assert.Equal("Handiwork", en.WorkSuitabilities["Handcraft"].Name);
+        Assert.Equal("手作業", ja.WorkSuitabilities["Handcraft"].Name);
+
+        // Pals + rich text resolution (<characterName>, \r\n -> \n)
+        Assert.Equal(8, zh.Pals.Count);
+        Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
+        Assert.Equal("Anubis", en.Pals["Anubis"].Name);
+        Assert.Equal("アヌビス", ja.Pals["Anubis"].Name);
+        Assert.DoesNotContain("<characterName", zh.Pals["Anubis"].Description!);
+        Assert.Contains("阿努比斯", zh.Pals["Anubis"].Description!);
+        Assert.DoesNotContain("\r\n", zh.Pals["Anubis"].Description!);
+
+        // Passives (with OverrideDescMsgId & pure numeric passive with null desc)
+        Assert.Equal(9, zh.Passives.Count);
+        Assert.Equal("傳說", zh.Passives["Legend"].Name);
+        Assert.NotNull(zh.Passives["Legend"].Description);
+        Assert.Equal("勇敢", zh.Passives["PAL_ALLAttack_up1"].Name);
+        Assert.Null(zh.Passives["PAL_ALLAttack_up1"].Description);
+
+        // Active skills
+        Assert.Equal(4, zh.ActiveSkills.Count);
+        Assert.Equal("能量射擊", zh.ActiveSkills["PowerShot"].Name);
+        Assert.False(string.IsNullOrWhiteSpace(zh.ActiveSkills["PowerShot"].Description));
+
+        // Partner skills (desc from DT_PalFirstActivatedInfoText with rich tags resolved)
+        Assert.Equal(8, zh.PartnerSkills.Count);
+        Assert.Equal("蓬蓬羊毛", zh.PartnerSkills["Alpaca"].Name);
+        Assert.Contains("羊毛", zh.PartnerSkills["Alpaca"].Description!);
+        Assert.Contains("家畜牧場", zh.PartnerSkills["Alpaca"].Description!);
+        Assert.DoesNotContain("<itemName", zh.PartnerSkills["Alpaca"].Description!);
+        Assert.DoesNotContain("<mapObjectName", zh.PartnerSkills["Alpaca"].Description!);
+        Assert.DoesNotContain("<img", zh.PartnerSkills["Anubis"].Description!);
+        Assert.DoesNotContain("<Status_Up>", zh.PartnerSkills["Anubis"].Description!);
+
+        // Items (including Cake, WorkBook with <uiCommon>, double-underscore Fruit__defense_01, SkillUnlock_Alpaca)
+        Assert.Equal(dataset.Items.Count, zh.Items.Count);
+        Assert.Equal("堅壁之果", zh.Items["Fruit__defense_01"].Name);
+        Assert.Equal("手工學Ⅰ", zh.Items["WorkSuitability_AddTicket_Handcraft"].Name);
+        Assert.Contains("手工作業", zh.Items["WorkSuitability_AddTicket_Handcraft"].Description!);
+        Assert.Equal("美露帕專用鞍具", zh.Items["SkillUnlock_Alpaca"].Name);
+        Assert.Contains("配種牧場", zh.Items["Cake"].Description!);
+
+        // Lab research (including textId + effectDescriptionTextIdOverride)
+        Assert.Equal(2, zh.LabResearch.Count);
+        Assert.Equal("手工作業速度1", zh.LabResearch["Handcraft1"].Name);
+        Assert.Null(zh.LabResearch["Handcraft1"].EffectDescription);
+        Assert.Equal("手工作業速度2", zh.LabResearch["Handcraft1_2"].Name);
+        Assert.Equal("手工進階效果說明", zh.LabResearch["Handcraft1_2"].EffectDescription);
+    }
+
+    [Fact]
+    public void Extract_WhenLocaleMissingInServer_UsesCompliantFallbackAndMarksProvenance()
+    {
+        var serverReaderMissingZh = CreateFixtureReader(omitLocale: "zh-Hant");
+        var fallbackTables = BuildFixtureLocaleRawTables("zh-Hant", FixtureItemIds);
+        var mitFallback = new InMemoryLocalizationFallbackProvider(
+            sourceName: "Community-MIT-L10n",
+            licenseId: "MIT",
+            tablesByLocale: new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>>
+            {
+                ["zh-Hant"] = fallbackTables,
+                // Even if fallback also has "en", server already has 100% of "en" so "en" must stay pure server source
+                ["en"] = BuildFixtureLocaleRawTables("en", FixtureItemIds),
+            });
+
+        var dataset = new CoreDataExtractor(serverReaderMissingZh, mitFallback).Extract(buildId: "25247047");
+
+        var zh = dataset.Localizations["zh-Hant"];
+        Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
+        Assert.Contains("Community-MIT-L10n", zh.Source);
+        Assert.Contains("MIT", zh.Source);
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["en"].Source);
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["ja"].Source);
+        Assert.Contains(dataset.Notes, n => n.Contains("zh-Hant") && n.Contains("Community-MIT-L10n"));
+    }
+
+    [Fact]
+    public void Extract_WhenFallbackHasDisallowedLicense_RejectsPerAdr0001()
+    {
+        var reader = CreateFixtureReader(omitLocale: "zh-Hant");
+
+        var gplFallback = new InMemoryLocalizationFallbackProvider("SomeGplRepo", "GPL-3.0", new());
+        var gplEx = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(reader, gplFallback).Extract("25247047"));
+        Assert.Contains("ADR-0001", gplEx.Message);
+
+        var ncFallback = new InMemoryLocalizationFallbackProvider("NonCommercialWiki", "CC-BY-NC-4.0", new());
+        var ncEx = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(reader, ncFallback).Extract("25247047"));
+        Assert.Contains("ADR-0001", ncEx.Message);
+    }
+
+    [Fact]
+    public void Extract_SupportsPartialFallbackOnlyForMissingKeysWithoutOverwritingServerText()
+    {
+        var reader = CreateFixtureReader(omitPalNameKeyInLocale: ("zh-Hant", "PAL_NAME_Anubis"));
+        var partialFallback = new InMemoryLocalizationFallbackProvider(
+            sourceName: "Palworld Local Steam Client",
+            licenseId: "Official-Local-Client",
+            tablesByLocale: new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>>
+            {
+                ["zh-Hant"] = new Dictionary<string, IReadOnlyDictionary<string, string>>
+                {
+                    [LocalizationTableNames.PalName] = new Dictionary<string, string>
+                    {
+                        ["PAL_NAME_Anubis"] = "阿努比斯（客戶端補齊）",
+                        // Must NOT overwrite server's existing SheepBall name
+                        ["PAL_NAME_SheepBall"] = "不應覆蓋伺服器原文",
+                    },
+                },
+            });
+
+        var dataset = new CoreDataExtractor(reader, partialFallback).Extract("25247047");
+        var zh = dataset.Localizations["zh-Hant"];
+
+        Assert.Equal("棉悠悠", zh.Pals["SheepBall"].Name);
+        Assert.Equal("阿努比斯（客戶端補齊）", zh.Pals["Anubis"].Name);
+        Assert.Contains(CoreSchemaConstants.OfficialServerSource, zh.Source);
+        Assert.Contains("Palworld Local Steam Client", zh.Source);
+    }
+
+    [Fact]
+    public void Extract_WhenServerContainsPlaceholderText_TriggersFallbackInsteadOfReturningPlaceholder()
+    {
+        var reader = CreateFixtureReader(overridePalNameValueInLocale: ("zh-Hant", "PAL_NAME_Anubis", "zh-hant text"));
+        var clientFallback = new LocalClientLocalizationFallbackProvider(CreateFixtureReader());
+
+        var dataset = new CoreDataExtractor(reader, clientFallback).Extract("25247047");
+        var zh = dataset.Localizations["zh-Hant"];
+
+        Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
+        Assert.Contains("Palworld Local Steam Client", zh.Source);
+        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["en"].Source);
+    }
+
+    [Fact]
+    public void Extract_ResolvesPalOverrideNamePassiveOverrideNameSummaryAndSupportsCustomLocaleExtension()
+    {
+        var reader = CreateFixtureReader(
+            palOverrideName: ("CatMage_Fire", "PAL_NAME_CatMage"),
+            passiveOverrides: ("Witch", "PASSIVE_CUSTOM_WITCH_NAME", "PASSIVE_CUSTOM_WITCH_SUMMARY"),
+            extraLocale: "ko");
+
+        var descriptors = CoreSchemaConstants.DefaultLocaleDescriptors
+            .Append(new LocaleSourceDescriptor("ko", "Pal/Content/L10N/ko/Pal/DataTable/Text/"))
+            .ToList();
+
+        var dataset = new CoreDataExtractor(reader, localeDescriptors: descriptors).Extract("25247047");
+
+        Assert.True(dataset.Localizations.ContainsKey("ko"));
+        var zh = dataset.Localizations["zh-Hant"];
+        Assert.Equal("暗巫貓", zh.Pals["CatMage_Fire"].Name);
+        Assert.Equal("自訂魔女名", zh.Passives["Witch"].Name);
+        Assert.Equal("自訂魔女摘要", zh.Passives["Witch"].Summary);
+    }
+
     internal static InMemoryArchiveReader CreateFixtureReader(
         string? omitMonsterColumn = null,
-        string? omitGameSettingProperty = null)
+        string? omitGameSettingProperty = null,
+        string? omitLocale = null,
+        (string Locale, string RowKey)? omitPalNameKeyInLocale = null,
+        (string Locale, string RowKey, string Value)? overridePalNameValueInLocale = null,
+        (string PalId, string OverrideNameTextId)? palOverrideName = null,
+        (string PassiveId, string OverrideNameTextId, string OverrideSummaryTextId)? passiveOverrides = null,
+        string? extraLocale = null)
     {
         var monsters = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
         {
@@ -677,6 +862,11 @@ public sealed class CoreDataExtractorTests
             {
                 ((Dictionary<string, object?>)row).Remove(omitMonsterColumn);
             }
+        }
+
+        if (palOverrideName is { } palOverride && monsters.TryGetValue(palOverride.PalId, out var palRow))
+        {
+            ((Dictionary<string, object?>)palRow)["OverrideNameTextID"] = palOverride.OverrideNameTextId;
         }
 
         var combiUnique = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
@@ -809,6 +999,13 @@ public sealed class CoreDataExtractorTests
             ["Rare"] = PassiveRow(rank: 4, addRarePal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 15, effectType2: "EPalPassiveSkillEffectType::CraftSpeed", effectValue2: 15),
             ["ElementBoost_Earth_2_PAL"] = PassiveRow(rank: 3, effectType1: "EPalPassiveSkillEffectType::ElementBoost_Earth", effectValue1: 30),
         };
+
+        if (passiveOverrides is { } po && passiveSkills.TryGetValue(po.PassiveId, out var passiveRow))
+        {
+            var dict = (Dictionary<string, object?>)passiveRow;
+            dict["OverrideNameTextId"] = po.OverrideNameTextId;
+            dict["OverrideSummaryTextId"] = po.OverrideSummaryTextId;
+        }
 
         var operatingTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
         {
@@ -958,7 +1155,7 @@ public sealed class CoreDataExtractorTests
                 ["EffectValue"] = 5.0f,
                 ["EffectOptionWorkSuitability"] = "EPalWorkSuitability::Handcraft",
                 ["EffectOptionItemType"] = "EPalPassiveSkillEffectTargetItemType::None",
-                ["EffectDescriptionTextIdOverwrite"] = "None",
+                ["EffectDescriptionTextIdOverwrite"] = "DESC_HANDCRAFT2_OVERRIDE",
                 ["bIsEssential"] = false,
             },
         };
@@ -1422,6 +1619,8 @@ public sealed class CoreDataExtractorTests
             ]),
         };
 
+        AddFixtureLocalizationTables(tables, items.Keys, omitLocale, omitPalNameKeyInLocale, overridePalNameValueInLocale, extraLocale);
+
         var textFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["Pal/Config/DefaultGame.ini"] = "[/Script/EngineSettings.GeneralProjectSettings]\nProjectVersion=1.0.5.102999\n",
@@ -1429,6 +1628,252 @@ public sealed class CoreDataExtractorTests
 
         var mountedFiles = tables.Keys.Concat(assets.Keys).Concat(textFiles.Keys).ToList();
         return new InMemoryArchiveReader(mountedFiles, tables, assets, textFiles);
+    }
+
+    internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> BuildFixtureLocaleRawTables(
+        string locale,
+        IEnumerable<string> allItemIds)
+    {
+        var isZh = locale == "zh-Hant";
+        var isEn = locale == "en";
+
+        string Pick(string zh, string en, string ja) => isZh ? zh : isEn ? en : ja;
+
+        var palNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PAL_NAME_SheepBall"] = Pick("棉悠悠", "Lamball", "モコロン"),
+            ["PAL_NAME_Alpaca"] = Pick("美露帕", "Melpaca", "メルパカ"),
+            ["PAL_NAME_Anubis"] = Pick("阿努比斯", "Anubis", "アヌビス"),
+            ["PAL_NAME_CatMage"] = Pick("暗巫貓", "Katress", "クレメーオ"),
+            ["PAL_NAME_CatMage_Fire"] = Pick("熾巫貓", "Katress Ignis", "ヒメーオ"),
+            ["PAL_NAME_FoxMage"] = Pick("焰巫狐", "Wixen", "ソルレイス"),
+            ["PAL_NAME_FoxMage_Dark"] = Pick("幽巫狐", "Wixen Noct", "ヤミレイス"),
+            ["PAL_NAME_YakushimaMonster001"] = Pick("綠色史萊姆", "Green Slime", "グリーンスライム"),
+        };
+
+        var palLongDescs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PAL_LONG_DESC_SheepBall"] = Pick("毛茸茸的帕魯。", "A fluffy Pal.", "ふわふわのパル。"),
+            ["PAL_LONG_DESC_Alpaca"] = Pick("溫馴的帕魯。", "A gentle Pal.", "おとなしいパル。"),
+            ["PAL_LONG_DESC_Anubis"] = Pick("古人敬畏<characterName id=|Anubis|/>。\r\n守護沙漠。", "Ancients revered <characterName id=|Anubis|/>.\r\nGuardian of the desert.", "古人は<characterName id=|Anubis|/>を敬った。\r\n砂漠の守護者。"),
+            ["PAL_LONG_DESC_CatMage"] = Pick("擅長暗屬性法術。", "Uses dark magic.", "闇の魔術を使う。"),
+            ["PAL_LONG_DESC_CatMage_Fire"] = Pick("擅長火屬性法術。", "Uses fire magic.", "炎の魔術を使う。"),
+            ["PAL_LONG_DESC_FoxMage"] = Pick("操縱火焰的狐狸。", "Controls flames.", "炎を操る狐。"),
+            ["PAL_LONG_DESC_FoxMage_Dark"] = Pick("操縱暗影的狐狸。", "Controls shadows.", "闇を操る狐。"),
+            ["PAL_LONG_DESC_YakushimaMonster001"] = Pick("異界史萊姆。", "Otherworldly slime.", "異界のスライム。"),
+        };
+
+        var firstActivated = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PAL_FIRST_SPAWN_DESC_SheepBall"] = Pick("化為盾牌保護玩家。", "Becomes a shield.", "盾になって守る。"),
+            ["PAL_FIRST_SPAWN_DESC_Alpaca"] = Pick("可騎乘移動。分派到<mapObjectName id=|MonsterFarm|/>可掉落<itemName id=|Wool| style=|Status_Keyword|/>。", "Can be ridden. Drops <itemName id=|Wool| style=|Status_Keyword|/> at <mapObjectName id=|MonsterFarm|/>.", "ライド可能。<mapObjectName id=|MonsterFarm|/>で<itemName id=|Wool| style=|Status_Keyword|/>を落とす。"),
+            ["PAL_FIRST_SPAWN_DESC_Anubis"] = Pick("攻擊賦予<img id=|ElemIcon_Ground|/><uiCommon id=|COMMON_ELEMENT_NAME_Earth| style=|Elem_Earth|/>並提升<Status_Up>20%</>。", "Applies <img id=|ElemIcon_Ground|/><uiCommon id=|COMMON_ELEMENT_NAME_Earth| style=|Elem_Earth|/> and boosts by <Status_Up>20%</>.", "<img id=|ElemIcon_Ground|/><uiCommon id=|COMMON_ELEMENT_NAME_Earth| style=|Elem_Earth|/>を付与し<Status_Up>20%</>上昇。"),
+            ["PAL_FIRST_SPAWN_DESC_CatMage"] = Pick("可騎乘飛行並增加掉落。", "Flying mount that boosts drops.", "飛行ライドできドロップ増加。"),
+            ["PAL_FIRST_SPAWN_DESC_CatMage_Fire"] = Pick("提升火屬性掉落。", "Boosts fire drops.", "炎ドロップ増加。"),
+            ["PAL_FIRST_SPAWN_DESC_FoxMage"] = Pick("可在水上騎乘移動。", "Water mount.", "水上ライド可能。"),
+            ["PAL_FIRST_SPAWN_DESC_FoxMage_Dark"] = Pick("可作為滑翔傘使用。", "Can be used as a glider.", "グライダーとして使用可能。"),
+            ["PAL_FIRST_SPAWN_DESC_YakushimaMonster001"] = Pick("協助玩家戰鬥。", "Assists in combat.", "戦闘を支援する。"),
+        };
+
+        var skillNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PASSIVE_PAL_ALLAttack_up1"] = Pick("勇敢", "Brave", "勇敢"),
+            ["PASSIVE_Noukin"] = Pick("腦筋", "Musclehead", "脳筋"),
+            ["PASSIVE_PAL_ALLAttack_up3"] = Pick("鬼神", "Demon God", "鬼神"),
+            ["PASSIVE_WorldTree_Attack"] = Pick("世界樹之力", "World Tree Might", "世界樹の力"),
+            ["PASSIVE_Mutation_Defense"] = Pick("突變防禦", "Mutant Guard", "突然変異防御"),
+            ["PASSIVE_Legend"] = Pick("傳說", "Legend", "伝説"),
+            ["PASSIVE_Witch"] = Pick("魔女", "Siren of the Void", "魔女"),
+            ["PASSIVE_CUSTOM_WITCH_NAME"] = Pick("自訂魔女名", "Custom Siren", "カスタム魔女"),
+            ["PASSIVE_Rare"] = Pick("稀有", "Lucky", "希少"),
+            ["PASSIVE_ElementBoost_Earth_2_PAL"] = Pick("岩帝", "Earth Emperor", "岩帝"),
+            ["ACTION_SKILL_PowerShot"] = Pick("能量射擊", "Power Shot", "パワーショット"),
+            ["ACTION_SKILL_DarkBall"] = Pick("暗黑球", "Shadow Burst", "ダークボール"),
+            ["ACTION_SKILL_Unique_Anubis_Tackle"] = Pick("沙漠衝鋒", "Forceful Charge", "デザートチャージ"),
+            ["ACTION_SKILL_Psychokinesis"] = Pick("念力", "Psychokinesis", "サイコキネシス"),
+            ["PARTNERSKILL_SheepBall"] = Pick("毛茸茸盾牌", "Fluffy Shield", "もこもこシールド"),
+            ["PARTNERSKILL_Alpaca"] = Pick("蓬蓬羊毛", "Pacapaca Wool", "パカパカウール"),
+            ["PARTNERSKILL_Anubis"] = Pick("沙漠守護神", "Guardian of the Desert", "砂漠の守護神"),
+            ["PARTNERSKILL_CatMage"] = Pick("黑魔法書", "Grimoire Collector", "黒魔導書"),
+            ["PARTNERSKILL_CatMage_Fire"] = Pick("炎魔法書", "Flame Grimoire", "炎魔導書"),
+            ["PARTNERSKILL_FoxMage"] = Pick("狐火", "Lord Fox", "狐火"),
+            ["PARTNERSKILL_FoxMage_Dark"] = Pick("幽火", "Shadow Fox", "幽火"),
+            ["PARTNERSKILL_YakushimaMonster001"] = Pick("黏液彈跳", "Slime Bounce", "スライムバウンス"),
+        };
+
+        var skillDescs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PASSIVE_Legend_DESC"] = Pick("攻擊、防禦與移動速度提升。", "Boosts Attack, Defense, and Move Speed.", "攻撃・防御・移動速度が上昇。"),
+            ["PASSIVE_CUSTOM_WITCH_SUMMARY"] = Pick("自訂魔女摘要", "Custom Siren summary", "カスタム魔女要約"),
+            ["ACTION_SKILL_PowerShot"] = Pick("凝聚能量向前發射。", "Charges energy into a focused blast.", "エネルギーを凝縮して放つ。"),
+            ["ACTION_SKILL_DarkBall"] = Pick("釋放暗屬性球體。", "Fires a dark orb.", "闇の玉を放つ。"),
+            ["ACTION_SKILL_Unique_Anubis_Tackle"] = Pick("阿努比斯專屬衝鋒。", "Anubis signature charge.", "アヌビス専用突進。"),
+            ["ACTION_SKILL_Psychokinesis"] = Pick("以念力衝擊敵人。", "Strikes foes with psychic force.", "念力で敵を攻撃。"),
+        };
+
+        var uiCommon = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["COMMON_ELEMENT_NAME_Normal"] = Pick("無屬性", "Neutral", "無属性"),
+            ["COMMON_ELEMENT_NAME_Fire"] = Pick("火屬性", "Fire", "炎属性"),
+            ["COMMON_ELEMENT_NAME_Water"] = Pick("水屬性", "Water", "水属性"),
+            ["COMMON_ELEMENT_NAME_Leaf"] = Pick("草屬性", "Grass", "草属性"),
+            ["COMMON_ELEMENT_NAME_Electricity"] = Pick("雷屬性", "Electric", "雷属性"),
+            ["COMMON_ELEMENT_NAME_Ice"] = Pick("冰屬性", "Ice", "氷属性"),
+            ["COMMON_ELEMENT_NAME_Earth"] = Pick("地屬性", "Ground", "地属性"),
+            ["COMMON_ELEMENT_NAME_Dark"] = Pick("暗屬性", "Dark", "闇属性"),
+            ["COMMON_ELEMENT_NAME_Dragon"] = Pick("龍屬性", "Dragon", "竜属性"),
+            ["COMMON_WORK_SUITABILITY_Collection"] = Pick("採集", "Gathering", "採集"),
+            ["COMMON_WORK_SUITABILITY_Collection_DESC"] = Pick("可採收農園作物。", "Harvests crops.", "作物を収穫できる。"),
+            ["COMMON_WORK_SUITABILITY_Cool"] = Pick("冷卻", "Cooling", "冷却"),
+            ["COMMON_WORK_SUITABILITY_Cool_DESC"] = Pick("可調節氣溫與保存食材。", "Cools facilities.", "冷却作業ができる。"),
+            ["COMMON_WORK_SUITABILITY_Deforest"] = Pick("採伐", "Lumbering", "伐採"),
+            ["COMMON_WORK_SUITABILITY_Deforest_DESC"] = Pick("可以伐木。", "Chops trees.", "木を伐採できる。"),
+            ["COMMON_WORK_SUITABILITY_EmitFlame"] = Pick("生火", "Kindling", "火おこし"),
+            ["COMMON_WORK_SUITABILITY_EmitFlame_DESC"] = Pick("可烹飪與冶煉。", "Cooks and smelts.", "火を使う作業ができる。"),
+            ["COMMON_WORK_SUITABILITY_GenerateElectricity"] = Pick("發電", "Generating Electricity", "発電"),
+            ["COMMON_WORK_SUITABILITY_GenerateElectricity_DESC"] = Pick("可為發電機蓄電。", "Powers generators.", "発電できる。"),
+            ["COMMON_WORK_SUITABILITY_Handcraft"] = Pick("手工作業", "Handiwork", "手作業"),
+            ["COMMON_WORK_SUITABILITY_Handcraft_DESC"] = Pick("可生產道具或建造。", "Crafts and builds.", "生産や建築ができる。"),
+            ["COMMON_WORK_SUITABILITY_Mining"] = Pick("挖掘", "Mining", "採掘"),
+            ["COMMON_WORK_SUITABILITY_Mining_DESC"] = Pick("可以採礦。", "Mines ore.", "鉱石を採掘できる。"),
+            ["COMMON_WORK_SUITABILITY_MonsterFarm"] = Pick("牧場", "Farming", "牧場"),
+            ["COMMON_WORK_SUITABILITY_MonsterFarm_DESC"] = Pick("在牧場生產道具。", "Produces items in Ranch.", "牧場でアイテムを生む。"),
+            ["COMMON_WORK_SUITABILITY_ProductMedicine"] = Pick("製藥", "Medicine Production", "製薬"),
+            ["COMMON_WORK_SUITABILITY_ProductMedicine_DESC"] = Pick("可製作藥物。", "Crafts medicine.", "薬を作成できる。"),
+            ["COMMON_WORK_SUITABILITY_Seeding"] = Pick("播種", "Planting", "種まき"),
+            ["COMMON_WORK_SUITABILITY_Seeding_DESC"] = Pick("可在農園播種。", "Plants seeds.", "種をまくことができる。"),
+            ["COMMON_WORK_SUITABILITY_Transport"] = Pick("搬運", "Transporting", "運搬"),
+            ["COMMON_WORK_SUITABILITY_Transport_DESC"] = Pick("可搬運道具至箱子。", "Transports items.", "アイテムを運搬できる。"),
+            ["COMMON_WORK_SUITABILITY_Watering"] = Pick("澆水", "Watering", "水やり"),
+            ["COMMON_WORK_SUITABILITY_Watering_DESC"] = Pick("可為農園澆水。", "Waters crops.", "水やりができる。"),
+        };
+
+        var mapObjects = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["MAPOBJECT_NAME_BreedFarm"] = Pick("配種牧場", "Breeding Farm", "配合牧場"),
+            ["MAPOBJECT_NAME_MonsterFarm"] = Pick("家畜牧場", "Ranch", "家畜牧場"),
+        };
+
+        var itemNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var itemDescs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var itemId in allItemIds)
+        {
+            var (name, desc) = itemId switch
+            {
+                "Cake" => (Pick("蛋糕", "Cake", "ケーキ"), Pick("放入「<mapObjectName id=|BreedFarm|/>」使用。", "Place in <mapObjectName id=|BreedFarm|/>.", "<mapObjectName id=|BreedFarm|/>に入れる。")),
+                "Wool" => (Pick("羊毛", "Wool", "羊毛"), Pick("柔軟的羊毛。", "Soft wool.", "柔らかい羊毛。")),
+                "WorkSuitability_AddTicket_Handcraft" => (Pick("手工學Ⅰ", "Applied Handiwork Handbook I", "応用手作業学Ⅰ"), Pick("提升<uiCommon id=|COMMON_WORK_SUITABILITY_Handcraft|/>適應性1級。", "Raises <uiCommon id=|COMMON_WORK_SUITABILITY_Handcraft|/> by 1.", "<uiCommon id=|COMMON_WORK_SUITABILITY_Handcraft|/>適性を1上げる。")),
+                "Fruit__defense_01" => (Pick("堅壁之果", "Stout Fruit", "堅壁の実"), Pick("提升防禦潛力值。", "Increases Defense potential.", "防御ポテンシャルを上げる。")),
+                "SkillUnlock_Alpaca" => (Pick("美露帕專用鞍具", "Melpaca Saddle", "メルパカのサドル"), Pick("解鎖騎乘美露帕。", "Unlocks Melpaca riding.", "メルパカにライド可能。")),
+                _ => (Pick($"道具_{itemId}", $"Item {itemId}", $"アイテム_{itemId}"), Pick($"道具說明_{itemId}", $"Description for {itemId}", $"アイテム説明_{itemId}")),
+            };
+            itemNames[$"ITEM_NAME_{itemId}"] = name;
+            itemDescs[$"ITEM_DESC_{itemId}"] = desc;
+        }
+
+        var labText = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["NAME_HANDCRAFT1"] = Pick("手工作業速度1", "Handiwork Speed I", "手作業速度1"),
+            ["NAME_HANDCRAFT2"] = Pick("手工作業速度2", "Handiwork Speed II", "手作業速度2"),
+            ["DESC_HANDCRAFT2_OVERRIDE"] = Pick("手工進階效果說明", "Advanced handiwork effect", "手作業の上級効果説明"),
+        };
+
+        return new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)
+        {
+            [LocalizationTableNames.PalName] = palNames,
+            [LocalizationTableNames.PalLongDesc] = palLongDescs,
+            [LocalizationTableNames.PalFirstActivatedInfo] = firstActivated,
+            [LocalizationTableNames.ItemName] = itemNames,
+            [LocalizationTableNames.ItemDesc] = itemDescs,
+            [LocalizationTableNames.SkillName] = skillNames,
+            [LocalizationTableNames.SkillDesc] = skillDescs,
+            [LocalizationTableNames.LabResearch] = labText,
+            [LocalizationTableNames.UiCommon] = uiCommon,
+            [LocalizationTableNames.MapObjectName] = mapObjects,
+        };
+    }
+
+    private static readonly string[] FixtureItemIds =
+    [
+        "Cake", "Cake02", "Cake03", "Cake04", "Cake05",
+        "Bone", "PalAwakening_Material_Ground", "Wool",
+        "PalEgg_Normal_01", "PalEgg_Leaf_01", "PalEgg_Dark_03", "PalEgg_Fire_03", "PalEgg_Earth_05", "PalEgg_MutationPal_01",
+        "WorkSuitability_AddTicket_Handcraft", "WorkSuitability_AddTicket_Mining",
+        "PalPassiveSkillChange_Noukin", "PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3",
+        "PalPassiveSkillChange_Consumable_WorldTree_Attack", "PalPassiveSkillChange_Consumable_Mutation_Defense",
+        "PalGenderReverse",
+        "SkillCard_PowerShot", "SkillCard_Psychokinesis",
+        "SkillUnlock_Alpaca", "SkillUnlock_CatMage", "SkillUnlock_FoxMage", "SkillUnlock_SheepBall",
+        "PalUpgradeStone", "PalUpgradeStone2", "PalUpgradeStone3", "PalUpgradeStone4",
+        "PalAwakening_Water", "PalAwakening_Electric", "PalAwakening_Ground", "PalAwakening_Grass",
+        "PalAwakening_Fire", "PalAwakening_Ice", "PalAwakening_Dragon", "PalAwakening_Dark", "PalAwakening_Neutral",
+        "Fruit_hp_01", "Fruit_attack_01", "Fruit__defense_01",
+        "BossDefeatReward_Anubis",
+        "AssaultRifle_Default1", "Wood",
+    ];
+
+    private sealed class InMemoryLocalizationFallbackProvider(
+        string sourceName,
+        string licenseId,
+        Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>> tablesByLocale) : ILocalizationFallbackProvider
+    {
+        public string SourceName => sourceName;
+        public string LicenseId => licenseId;
+
+        public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? TryLoadLocaleTables(string locale) =>
+            tablesByLocale.TryGetValue(locale, out var tables) ? tables : null;
+    }
+
+    private static void AddFixtureLocalizationTables(
+        Dictionary<string, TableReadResult> tables,
+        IEnumerable<string> allItemIds,
+        string? omitLocale,
+        (string Locale, string RowKey)? omitPalNameKeyInLocale = null,
+        (string Locale, string RowKey, string Value)? overridePalNameValueInLocale = null,
+        string? extraLocale = null)
+    {
+        var itemIdList = allItemIds.ToList();
+        var descriptors = CoreSchemaConstants.DefaultLocaleDescriptors.ToList();
+        if (!string.IsNullOrWhiteSpace(extraLocale))
+        {
+            descriptors.Add(new LocaleSourceDescriptor(extraLocale, $"Pal/Content/L10N/{extraLocale}/Pal/DataTable/Text/"));
+        }
+
+        foreach (var descriptor in descriptors)
+        {
+            if (!string.IsNullOrEmpty(omitLocale) &&
+                descriptor.Locale.Equals(omitLocale, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var rawTables = BuildFixtureLocaleRawTables(descriptor.Locale, itemIdList);
+            foreach (var (tableName, entries) in rawTables)
+            {
+                var rows = entries
+                    .Where(kv => !(omitPalNameKeyInLocale is { } omit &&
+                                   descriptor.Locale.Equals(omit.Locale, StringComparison.OrdinalIgnoreCase) &&
+                                   tableName.Equals(LocalizationTableNames.PalName, StringComparison.OrdinalIgnoreCase) &&
+                                   kv.Key.Equals(omit.RowKey, StringComparison.OrdinalIgnoreCase)))
+                    .ToDictionary(
+                        kv => kv.Key,
+                        kv =>
+                        {
+                            var val = overridePalNameValueInLocale is { } ov &&
+                                      descriptor.Locale.Equals(ov.Locale, StringComparison.OrdinalIgnoreCase) &&
+                                      tableName.Equals(LocalizationTableNames.PalName, StringComparison.OrdinalIgnoreCase) &&
+                                      kv.Key.Equals(ov.RowKey, StringComparison.OrdinalIgnoreCase)
+                                ? ov.Value
+                                : kv.Value;
+                            return (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?>(StringComparer.Ordinal)
+                            {
+                                ["TextData"] = val,
+                            };
+                        },
+                        StringComparer.Ordinal);
+                tables[$"{descriptor.TextTablePrefix}{tableName}.uasset"] = TableReadResult.Ok(rows);
+            }
+        }
     }
 
     private static Dictionary<string, object?> MonsterRow(

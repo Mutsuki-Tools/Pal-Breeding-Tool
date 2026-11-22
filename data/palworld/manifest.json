@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "buildId": "25247047",
   "gameVersion": "1.0.5.102999",
-  "extractedAtUtc": "2026-11-22T16:48:17.4777012+00:00",
+  "extractedAtUtc": "2026-11-22T17:53:21.5056892+00:00",
   "usedUsmap": false,
   "source": "Palworld Dedicated Server (Steam App 2394010)",
   "counts": {
@@ -15,6 +15,9 @@
     "expLevels": 100,
     "friendshipRanks": 14,
     "items": 449,
+    "l10n:en": 1671,
+    "l10n:ja": 1671,
+    "l10n:zh-Hant": 1671,
     "labResearch": 168,
     "palGearWithTechUnlock": 124,
     "palSoulUpgrades": 20,
@@ -46,6 +49,21 @@
       "count": 449,
       "sha256": "d79a5ddbaa9fd6c417e279d5470069cfa2fc3c8d7c4c3598f4ce2d0746eabc02"
     },
+    "l10n:en": {
+      "file": "l10n/en.json",
+      "count": 1671,
+      "sha256": "d2969c9dfc5eba50e274ace1fcbbc4e65082d6f943af9d4c358d018634709de5"
+    },
+    "l10n:ja": {
+      "file": "l10n/ja.json",
+      "count": 1671,
+      "sha256": "a7287008122c3730dbbf61dfb645d0a8e82a94a76e602455f90095f818610867"
+    },
+    "l10n:zh-Hant": {
+      "file": "l10n/zh-Hant.json",
+      "count": 1671,
+      "sha256": "6c2a7d9f7d52b4133c8acd7cddbc00b3d3ed4d645cdc29f32b5968f2b142aa39"
+    },
     "pals": {
       "file": "pals.json",
       "count": 299,
@@ -74,5 +92,10 @@
     "帕魯取得方式 (acquisition) 已整合隕石／空投事件表 (DT_SupplyIncident_Pal_*) 與場景專屬可捕獲頭目定義（補充 16 隻地圖配置頭目之 field_boss 標籤），並對 DT_PaldexDistributionData 僅擷取日夜分布布林標記而不輸出 3D 座標。",
     "帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種屬性覺醒道具 (awakening_item) 與 3 種 IV 果實 (talent_fruit)。",
     "DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。"
-  ]
+  ],
+  "localizationSources": {
+    "en": "Palworld Dedicated Server (Steam App 2394010)",
+    "ja": "Palworld Dedicated Server (Steam App 2394010)",
+    "zh-Hant": "Palworld Dedicated Server (Steam App 2394010)"
+  }
 }

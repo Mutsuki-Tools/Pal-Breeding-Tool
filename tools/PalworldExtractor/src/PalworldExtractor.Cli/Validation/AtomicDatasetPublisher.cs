@@ -22,6 +22,9 @@ public sealed class AtomicDatasetPublisher
     public const string PartnerSkillsFileName = "partner-skills.json";
     public const string ItemsFileName = "items.json";
     public const string ProgressionFileName = "progression.json";
+    public const string L10nDirectoryName = "l10n";
+
+    public static string GetLocaleManifestPath(string locale) => $"{L10nDirectoryName}/{locale}.json";
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
@@ -89,6 +92,28 @@ public sealed class AtomicDatasetPublisher
             ["progression"] = new ModuleManifestEntry(ProgressionFileName, dataset.Progression.LabResearch.Count, ComputeSha256(progressionJson)),
         };
 
+        var localizationSources = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        var stagedFiles = new List<(string RelativePath, string Content)>
+        {
+            (PalsFileName, palsJson),
+            (BreedingFileName, breedingJson),
+            (PassivesFileName, passivesJson),
+            (ActiveSkillsFileName, activeSkillsJson),
+            (PartnerSkillsFileName, partnerSkillsJson),
+            (ItemsFileName, itemsJson),
+            (ProgressionFileName, progressionJson),
+        };
+
+        foreach (var (locale, doc) in dataset.Localizations.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+        {
+            var localeJson = JsonSerializer.Serialize(doc, JsonDefaults.PrettyUtf8) + "\n";
+            var manifestRelPath = GetLocaleManifestPath(locale);
+            var osRelPath = Path.Combine(L10nDirectoryName, $"{locale}.json");
+            modules[CoreSchemaConstants.GetLocaleModuleKey(locale)] = new ModuleManifestEntry(manifestRelPath, doc.ComputeEntryCount(), ComputeSha256(localeJson));
+            localizationSources[locale] = doc.Source;
+            stagedFiles.Add((osRelPath, localeJson));
+        }
+
         var manifest = new ManifestDocument(
             SchemaVersion: CoreSchemaConstants.SchemaVersion,
             BuildId: dataset.BuildId,
@@ -98,9 +123,11 @@ public sealed class AtomicDatasetPublisher
             Source: CoreSchemaConstants.OfficialServerSource,
             Counts: counts,
             Modules: modules,
-            Notes: dataset.Notes);
+            Notes: dataset.Notes,
+            LocalizationSources: localizationSources);
 
         var manifestJson = JsonSerializer.Serialize(manifest, JsonDefaults.PrettyUtf8) + "\n";
+        stagedFiles.Add((ManifestFileName, manifestJson));
 
         var parentDir = Path.GetDirectoryName(fullOutputDir) ?? fullOutputDir;
         Directory.CreateDirectory(parentDir);
@@ -109,25 +136,15 @@ public sealed class AtomicDatasetPublisher
         var stagingDir = Path.Combine(parentDir, $"{dirName}.staging-{Guid.NewGuid():N}");
         var backupDir = Path.Combine(parentDir, $"{dirName}.backup-{Guid.NewGuid():N}");
 
-        var stagedFiles = new (string FileName, string Content)[]
-        {
-            (PalsFileName, palsJson),
-            (BreedingFileName, breedingJson),
-            (PassivesFileName, passivesJson),
-            (ActiveSkillsFileName, activeSkillsJson),
-            (PartnerSkillsFileName, partnerSkillsJson),
-            (ItemsFileName, itemsJson),
-            (ProgressionFileName, progressionJson),
-            (ManifestFileName, manifestJson),
-        };
-
         var backedUpFiles = new List<string>();
         try
         {
             Directory.CreateDirectory(stagingDir);
-            foreach (var (fileName, content) in stagedFiles)
+            foreach (var (relativePath, content) in stagedFiles)
             {
-                File.WriteAllText(Path.Combine(stagingDir, fileName), content, Utf8NoBom);
+                var stagedFile = Path.Combine(stagingDir, relativePath);
+                EnsureParentDirectory(stagedFile);
+                File.WriteAllText(stagedFile, content, Utf8NoBom);
             }
 
             if (!Directory.Exists(fullOutputDir))
@@ -137,13 +154,15 @@ public sealed class AtomicDatasetPublisher
             else
             {
                 Directory.CreateDirectory(backupDir);
-                foreach (var (fileName, _) in stagedFiles)
+                foreach (var (relativePath, _) in stagedFiles)
                 {
-                    var targetFile = Path.Combine(fullOutputDir, fileName);
+                    var targetFile = Path.Combine(fullOutputDir, relativePath);
                     if (File.Exists(targetFile))
                     {
-                        File.Copy(targetFile, Path.Combine(backupDir, fileName), overwrite: true);
-                        backedUpFiles.Add(fileName);
+                        var backupFile = Path.Combine(backupDir, relativePath);
+                        EnsureParentDirectory(backupFile);
+                        File.Copy(targetFile, backupFile, overwrite: true);
+                        backedUpFiles.Add(relativePath);
                     }
                 }
 
@@ -151,24 +170,26 @@ public sealed class AtomicDatasetPublisher
                 var movedFiles = new List<string>();
                 try
                 {
-                    foreach (var (fileName, _) in stagedFiles)
+                    foreach (var (relativePath, _) in stagedFiles)
                     {
-                        var stagedFile = Path.Combine(stagingDir, fileName);
-                        var targetFile = Path.Combine(fullOutputDir, fileName);
+                        var stagedFile = Path.Combine(stagingDir, relativePath);
+                        var targetFile = Path.Combine(fullOutputDir, relativePath);
+                        EnsureParentDirectory(targetFile);
                         File.Move(stagedFile, targetFile, overwrite: true);
-                        movedFiles.Add(fileName);
+                        movedFiles.Add(relativePath);
                     }
                 }
                 catch
                 {
-                    foreach (var fileName in movedFiles)
+                    foreach (var relativePath in movedFiles)
                     {
-                        var targetFile = Path.Combine(fullOutputDir, fileName);
-                        if (backedUpSet.Contains(fileName))
+                        var targetFile = Path.Combine(fullOutputDir, relativePath);
+                        if (backedUpSet.Contains(relativePath))
                         {
-                            var backupFile = Path.Combine(backupDir, fileName);
+                            var backupFile = Path.Combine(backupDir, relativePath);
                             if (File.Exists(backupFile))
                             {
+                                EnsureParentDirectory(targetFile);
                                 File.Copy(backupFile, targetFile, overwrite: true);
                             }
                         }
@@ -193,6 +214,15 @@ public sealed class AtomicDatasetPublisher
             Manifest: manifest,
             Errors: [],
             Warnings: validation.Warnings);
+    }
+
+    private static void EnsureParentDirectory(string filePath)
+    {
+        var dir = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(dir))
+        {
+            Directory.CreateDirectory(dir);
+        }
     }
 
     private static string ComputeSha256(string utf8Text)

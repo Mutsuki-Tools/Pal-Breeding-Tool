@@ -27,13 +27,15 @@ public static class DatasetValidator
         ValidateItems(dataset.Items, errors);
         ValidateProgression(dataset.Progression, dataset.Breeding.Rules.WorkSuitabilityMaxRank, errors);
         ValidateCrossTableReferences(dataset, errors);
+        ValidateLocalizations(dataset, errors);
         ValidateRegression(dataset, previousManifest, allowRegression, errors, warnings);
 
         return new ValidationReport(errors.Count == 0, errors, warnings);
     }
 
-    public static IReadOnlyDictionary<string, int> ComputeCounts(ExtractedCoreDataset dataset) =>
-        new SortedDictionary<string, int>(StringComparer.Ordinal)
+    public static IReadOnlyDictionary<string, int> ComputeCounts(ExtractedCoreDataset dataset)
+    {
+        var counts = new SortedDictionary<string, int>(StringComparer.Ordinal)
         {
             ["activeSkills"] = dataset.ActiveSkills.Skills.Count,
             ["activeSkillsEggOnly"] = dataset.ActiveSkills.Skills.Count(s => s.IsEggOnlyMove),
@@ -59,6 +61,17 @@ public static class DatasetValidator
             ["talentUpFruits"] = dataset.Progression.TalentUpFruits.Count,
             ["uniqueCombos"] = dataset.Breeding.UniqueCombos.Count,
         };
+
+        if (dataset.Localizations is not null)
+        {
+            foreach (var (locale, doc) in dataset.Localizations)
+            {
+                counts[CoreSchemaConstants.GetLocaleModuleKey(locale)] = doc.ComputeEntryCount();
+            }
+        }
+
+        return counts;
+    }
 
     private static void ValidatePals(IReadOnlyList<PalRecord> pals, List<string> errors)
     {
@@ -888,6 +901,202 @@ public static class DatasetValidator
         }
     }
 
+    private static void ValidateLocalizations(ExtractedCoreDataset dataset, List<string> errors)
+    {
+        if (dataset.Localizations is null || dataset.Localizations.Count == 0)
+        {
+            errors.Add("三語本地化資料 (localizations) 不可為空。");
+            return;
+        }
+
+        foreach (var requiredLocale in CoreSchemaConstants.RequiredLocales)
+        {
+            if (!dataset.Localizations.ContainsKey(requiredLocale))
+            {
+                errors.Add($"本地化資料缺少必要語系：{requiredLocale}");
+            }
+        }
+
+        foreach (var (localeKey, doc) in dataset.Localizations.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+        {
+            if (doc is null)
+            {
+                errors.Add($"本地化語系 {localeKey} 的文件為空。");
+                continue;
+            }
+
+            if (!string.Equals(doc.Locale, localeKey, StringComparison.Ordinal))
+            {
+                errors.Add($"本地化語系鍵 {localeKey} 與文件內 Locale 欄位 ({doc.Locale}) 不一致。");
+            }
+
+            if (string.IsNullOrWhiteSpace(doc.Source))
+            {
+                errors.Add($"本地化語系 {localeKey} 缺少資料出處標記 (Source)。");
+            }
+
+            // 1. Elements (9)
+            foreach (var element in CoreSchemaConstants.ValidElements.OrderBy(e => e, StringComparer.Ordinal))
+            {
+                if (doc.Elements is null ||
+                    !doc.Elements.TryGetValue(element, out var text) ||
+                    LocalizationTextQuality.IsMissingOrPlaceholder(text))
+                {
+                    errors.Add($"本地化 [{localeKey}] 缺少或空白屬性翻譯：elements.{element}");
+                }
+            }
+
+            // 2. Work Suitabilities (12), 3. Pals, 6. Partner Skills, 7. Items (shared LocalizedNameDesc check)
+            ValidateNameDescEntries(
+                localeKey,
+                "workSuitabilities",
+                "工作適應性",
+                CoreSchemaConstants.ImplementedWorkSuitabilities.OrderBy(w => w, StringComparer.Ordinal),
+                doc.WorkSuitabilities,
+                errors);
+            ValidateNameDescEntries(
+                localeKey,
+                "pals",
+                "帕魯",
+                dataset.Pals.Select(p => p.Id),
+                doc.Pals,
+                errors);
+
+            // 4. Passives
+            foreach (var passive in dataset.Passives)
+            {
+                if (doc.Passives is null || !doc.Passives.TryGetValue(passive.Id, out var entry))
+                {
+                    errors.Add($"本地化 [{localeKey}] 缺少被動技能翻譯：passives.{passive.Id}");
+                    continue;
+                }
+
+                if (LocalizationTextQuality.IsMissingOrPlaceholder(entry.Name))
+                {
+                    errors.Add($"本地化 [{localeKey}] 被動技能名稱空白或為佔位符：passives.{passive.Id}.name");
+                }
+
+                if (!string.IsNullOrWhiteSpace(passive.OverrideDescMsgId) && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Description))
+                {
+                    errors.Add($"本地化 [{localeKey}] 被動技能覆寫說明缺漏或為佔位符：passives.{passive.Id}.description ({passive.OverrideDescMsgId})");
+                }
+                else if (entry.Description is not null && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Description))
+                {
+                    errors.Add($"本地化 [{localeKey}] 被動技能說明為空白或佔位符：passives.{passive.Id}.description");
+                }
+
+                if (!string.IsNullOrWhiteSpace(passive.OverrideSummaryTextId) && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Summary))
+                {
+                    errors.Add($"本地化 [{localeKey}] 被動技能摘要覆寫缺漏或為佔位符：passives.{passive.Id}.summary ({passive.OverrideSummaryTextId})");
+                }
+                else if (entry.Summary is not null && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Summary))
+                {
+                    errors.Add($"本地化 [{localeKey}] 被動技能摘要為空白或佔位符：passives.{passive.Id}.summary");
+                }
+            }
+
+            // 5. Active Skills
+            if (dataset.ActiveSkills is not null)
+            {
+                foreach (var skill in dataset.ActiveSkills.Skills)
+                {
+                    if (doc.ActiveSkills is null || !doc.ActiveSkills.TryGetValue(skill.Id, out var entry))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 缺少主動技能翻譯：activeSkills.{skill.Id}");
+                        continue;
+                    }
+
+                    if (LocalizationTextQuality.IsMissingOrPlaceholder(entry.Name))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 主動技能名稱空白或為佔位符：activeSkills.{skill.Id}.name");
+                    }
+
+                    var requiresDescription = skill.LearnedByPalIds.Count > 0 || skill.HasSkillFruit;
+                    if (requiresDescription && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Description))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 主動技能說明缺漏或為佔位符：activeSkills.{skill.Id}.description");
+                    }
+                    else if (entry.Description is not null && LocalizationTextQuality.IsMissingOrPlaceholder(entry.Description))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 主動技能說明為空白或佔位符：activeSkills.{skill.Id}.description");
+                    }
+                }
+            }
+
+            // 6. Partner Skills & 7. Items
+            ValidateNameDescEntries(
+                localeKey,
+                "partnerSkills",
+                "夥伴技能",
+                dataset.PartnerSkills.Select(ps => ps.Id),
+                doc.PartnerSkills,
+                errors);
+            ValidateNameDescEntries(
+                localeKey,
+                "items",
+                "道具",
+                dataset.Items.Select(i => i.Id),
+                doc.Items,
+                errors);
+
+            // 8. Lab Research
+            if (dataset.Progression is not null)
+            {
+                foreach (var research in dataset.Progression.LabResearch)
+                {
+                    if (doc.LabResearch is null || !doc.LabResearch.TryGetValue(research.Id, out var entry))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 缺少研究所條目翻譯：labResearch.{research.Id}");
+                        continue;
+                    }
+
+                    if (LocalizationTextQuality.IsMissingOrPlaceholder(entry.Name))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 研究所名稱空白或為佔位符：labResearch.{research.Id}.name ({research.TextId})");
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(research.EffectDescriptionTextIdOverride) &&
+                        LocalizationTextQuality.IsMissingOrPlaceholder(entry.EffectDescription))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 研究所覆寫效果說明缺漏或為佔位符：labResearch.{research.Id}.effectDescription ({research.EffectDescriptionTextIdOverride})");
+                    }
+                    else if (entry.EffectDescription is not null && LocalizationTextQuality.IsMissingOrPlaceholder(entry.EffectDescription))
+                    {
+                        errors.Add($"本地化 [{localeKey}] 研究所效果說明為空白或佔位符：labResearch.{research.Id}.effectDescription");
+                    }
+                }
+            }
+        }
+    }
+
+    private static void ValidateNameDescEntries(
+        string localeKey,
+        string sectionKey,
+        string sectionLabel,
+        IEnumerable<string> expectedIds,
+        IReadOnlyDictionary<string, LocalizedNameDesc>? entries,
+        List<string> errors)
+    {
+        foreach (var id in expectedIds)
+        {
+            if (entries is null || !entries.TryGetValue(id, out var entry))
+            {
+                errors.Add($"本地化 [{localeKey}] 缺少{sectionLabel}翻譯：{sectionKey}.{id}");
+                continue;
+            }
+
+            if (LocalizationTextQuality.IsMissingOrPlaceholder(entry.Name))
+            {
+                errors.Add($"本地化 [{localeKey}] {sectionLabel}名稱空白或為佔位符：{sectionKey}.{id}.name");
+            }
+
+            if (LocalizationTextQuality.IsMissingOrPlaceholder(entry.Description))
+            {
+                errors.Add($"本地化 [{localeKey}] {sectionLabel}說明空白或為佔位符：{sectionKey}.{id}.description");
+            }
+        }
+    }
+
     private static void ValidateRegression(
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
@@ -901,8 +1110,8 @@ public static class DatasetValidator
         }
 
         var currentCounts = ComputeCounts(dataset);
-        string[] guardedKeys =
-        [
+        var guardedKeys = new List<string>
+        {
             "pals",
             "uniqueCombos",
             "cakes",
@@ -918,7 +1127,16 @@ public static class DatasetValidator
             "expLevels",
             "labResearch",
             "palGearWithTechUnlock",
-        ];
+        };
+
+        foreach (var prevKey in previousManifest.Counts.Keys.OrderBy(k => k, StringComparer.Ordinal))
+        {
+            if (prevKey.StartsWith(CoreSchemaConstants.LocalizationModuleKeyPrefix, StringComparison.Ordinal) &&
+                !guardedKeys.Contains(prevKey))
+            {
+                guardedKeys.Add(prevKey);
+            }
+        }
 
         foreach (var key in guardedKeys)
         {
