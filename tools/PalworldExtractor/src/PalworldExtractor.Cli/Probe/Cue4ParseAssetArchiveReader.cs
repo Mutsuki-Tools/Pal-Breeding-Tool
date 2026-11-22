@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider;
 using CUE4Parse.MappingsProvider;
@@ -88,6 +89,55 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
         }
     }
 
+    public AssetExportsReadResult ReadAssetExports(string virtualPath)
+    {
+        try
+        {
+            var package = _provider.LoadPackage(virtualPath);
+            var exports = new List<AssetExportData>();
+            foreach (var export in package.GetExports())
+            {
+                var properties = new Dictionary<string, object?>(StringComparer.Ordinal);
+                foreach (var property in export.Properties)
+                {
+                    properties[property.Name.Text] = ConvertStructuredValue(property.Tag?.GenericValue);
+                }
+
+                string? superStructPath = null;
+                if (export is UStruct ueStruct && ueStruct.SuperStruct?.ResolvedObject is { } resolvedSuper)
+                {
+                    superStructPath = resolvedSuper.GetPathName();
+                }
+
+                exports.Add(new AssetExportData(
+                    Name: export.Name,
+                    ExportType: export.ExportType,
+                    SuperStructPath: superStructPath,
+                    Properties: properties));
+            }
+
+            return AssetExportsReadResult.Ok(exports);
+        }
+        catch (Exception ex)
+        {
+            return AssetExportsReadResult.Fail($"{ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
+    public string? ReadTextFile(string virtualPath)
+    {
+        try
+        {
+            return _provider.TrySaveAsset(virtualPath, out var bytes) && bytes is not null
+                ? Encoding.UTF8.GetString(bytes)
+                : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
     public TextureProbeInfo InspectTexture(string virtualPath)
     {
         try
@@ -167,25 +217,86 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
 
     private static object? ConvertValue(object? raw)
     {
-        if (raw is null)
+        if (TryConvertPrimitive(raw, resolvePackagePath: false, out var primitive))
         {
-            return null;
+            return primitive;
         }
 
         return raw switch
         {
-            bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal => raw,
-            string s => s,
-            FName name => name.Text,
-            FText text => text.Text,
-            FPackageIndex packageIndex => packageIndex.Name,
-            FSoftObjectPath softPath => softPath.AssetPathName.Text,
             FStructFallback structFallback => SummarizeStruct(structFallback),
+            FScriptStruct scriptStruct => ConvertValue(scriptStruct.StructType),
             UScriptArray array => SummarizeEnumerable(array.Properties.Select(p => ConvertValue(p.GenericValue))),
             FPropertyTagType tagType => ConvertValue(tagType.GenericValue),
             IEnumerable enumerable => SummarizeEnumerable(enumerable.Cast<object?>().Select(ConvertValue)),
-            _ => raw.ToString(),
+            _ => raw!.ToString(),
         };
+    }
+
+    private static object? ConvertStructuredValue(object? raw)
+    {
+        if (TryConvertPrimitive(raw, resolvePackagePath: true, out var primitive))
+        {
+            return primitive;
+        }
+
+        return raw switch
+        {
+            FPropertyTagType tagType => ConvertStructuredValue(tagType.GenericValue),
+            FScriptStruct scriptStruct => ConvertStructuredValue(scriptStruct.StructType),
+            FStructFallback structFallback => ConvertStructFallback(structFallback),
+            UScriptArray array => array.Properties.Select(p => ConvertStructuredValue(p.GenericValue)).ToList(),
+            UScriptSet set => set.Properties.Select(p => ConvertStructuredValue(p.GenericValue)).ToList(),
+            UScriptMap map => map.Properties
+                .Select(kv => new KeyValuePair<object?, object?>(
+                    ConvertStructuredValue(kv.Key?.GenericValue),
+                    ConvertStructuredValue(kv.Value?.GenericValue)))
+                .ToList(),
+            IEnumerable enumerable => enumerable.Cast<object?>().Select(ConvertStructuredValue).ToList(),
+            _ => raw!.ToString(),
+        };
+    }
+
+    private static bool TryConvertPrimitive(object? raw, bool resolvePackagePath, out object? converted)
+    {
+        switch (raw)
+        {
+            case null:
+                converted = null;
+                return true;
+            case bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal:
+            case string:
+                converted = raw;
+                return true;
+            case FName name:
+                converted = name.Text;
+                return true;
+            case FText text:
+                converted = text.Text;
+                return true;
+            case FPackageIndex packageIndex:
+                converted = resolvePackagePath
+                    ? packageIndex.ResolvedObject?.GetPathName() ?? packageIndex.Name
+                    : packageIndex.Name;
+                return true;
+            case FSoftObjectPath softPath:
+                converted = softPath.AssetPathName.Text;
+                return true;
+            default:
+                converted = null;
+                return false;
+        }
+    }
+
+    private static Dictionary<string, object?> ConvertStructFallback(FStructFallback structFallback)
+    {
+        var dict = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var prop in structFallback.Properties)
+        {
+            dict[prop.Name.Text] = ConvertStructuredValue(prop.Tag?.GenericValue);
+        }
+
+        return dict;
     }
 
     private static string SummarizeStruct(FStructFallback structFallback)

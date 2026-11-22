@@ -376,6 +376,11 @@ public sealed class ServerProberTests
                 ? result
                 : TableReadResult.Fail($"Not found: {virtualPath}");
 
+        public AssetExportsReadResult ReadAssetExports(string virtualPath) =>
+            AssetExportsReadResult.Fail($"Not found: {virtualPath}");
+
+        public string? ReadTextFile(string virtualPath) => null;
+
         public TextureProbeInfo InspectTexture(string virtualPath) =>
             textures is not null && textures.TryGetValue(virtualPath, out var info)
                 ? info

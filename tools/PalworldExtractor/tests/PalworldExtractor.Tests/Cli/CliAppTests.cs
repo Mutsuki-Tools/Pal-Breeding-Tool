@@ -1,9 +1,12 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using PalworldExtractor.Cli.Breeding;
 using PalworldExtractor.Cli.Cli;
 using PalworldExtractor.Cli.Common;
+using PalworldExtractor.Cli.Extract;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Tests.Extract;
 
 namespace PalworldExtractor.Tests.Cli;
 
@@ -89,6 +92,110 @@ public sealed class CliAppTests : IDisposable
         Assert.Contains("unknown-cmd", stdErr.ToString());
     }
 
+    [Fact]
+    public async Task RunAsync_ExtractWithPakDir_WritesValidatedDatasetAndHandlesRegressionFlag()
+    {
+        var outputDir = Path.Combine(_tempRoot, "data-out");
+        var stdOut = new StringWriter();
+        var stdErr = new StringWriter();
+        var app = CreateApp(
+            stdOut: stdOut,
+            stdErr: stdErr,
+            readerFactory: _ => CoreDataExtractorTests.CreateFixtureReader());
+
+        var exitCode = await app.RunAsync([
+            "extract",
+            "--pak-dir", _tempRoot,
+            "--build-id", "25247047",
+            "--output-dir", outputDir,
+        ]);
+
+        Assert.Equal(0, exitCode);
+        Assert.Equal("", stdErr.ToString());
+        Assert.True(File.Exists(Path.Combine(outputDir, "manifest.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "pals.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "breeding.json")));
+
+        // Simulate a regression by inflating previous manifest count above 8
+        var manifestPath = Path.Combine(outputDir, "manifest.json");
+        var originalText = await File.ReadAllTextAsync(manifestPath);
+        var inflatedText = originalText.Replace("\"pals\": 8", "\"pals\": 10");
+        await File.WriteAllTextAsync(manifestPath, inflatedText);
+
+        var errBlocked = new StringWriter();
+        var appBlocked = CreateApp(
+            stdOut: new StringWriter(),
+            stdErr: errBlocked,
+            readerFactory: _ => CoreDataExtractorTests.CreateFixtureReader());
+
+        var blockedCode = await appBlocked.RunAsync([
+            "extract",
+            "--pak-dir", _tempRoot,
+            "--build-id", "25247048",
+            "--output-dir", outputDir,
+        ]);
+        Assert.Equal(1, blockedCode);
+        Assert.Contains("--allow-regression", errBlocked.ToString());
+        Assert.Equal(inflatedText, await File.ReadAllTextAsync(manifestPath));
+
+        var outAllowed = new StringWriter();
+        var errAllowed = new StringWriter();
+        var appAllowed = CreateApp(
+            stdOut: outAllowed,
+            stdErr: errAllowed,
+            readerFactory: _ => CoreDataExtractorTests.CreateFixtureReader());
+
+        var allowedCode = await appAllowed.RunAsync([
+            "extract",
+            "--pak-dir", _tempRoot,
+            "--build-id", "25247048",
+            "--output-dir", outputDir,
+            "--allow-regression",
+        ]);
+        Assert.Equal(0, allowedCode);
+        Assert.Contains("25247048", await File.ReadAllTextAsync(manifestPath));
+    }
+
+    [Fact]
+    public async Task RunAsync_VerifyBreeding_Returns0OnExactMatchAnd1OnMismatch()
+    {
+        var outputDir = Path.Combine(_tempRoot, "data-out");
+        var extractApp = CreateApp(
+            stdOut: new StringWriter(),
+            stdErr: new StringWriter(),
+            readerFactory: _ => CoreDataExtractorTests.CreateFixtureReader());
+        Assert.Equal(0, await extractApp.RunAsync(["extract", "--pak-dir", _tempRoot, "--build-id", "25247047", "--output-dir", outputDir]));
+
+        // Build matching golden json from extracted files
+        var pals = JsonSerializer.Deserialize<List<PalRecord>>(await File.ReadAllTextAsync(Path.Combine(outputDir, "pals.json")), JsonDefaults.PrettyUtf8)!;
+        var breeding = JsonSerializer.Deserialize<BreedingDocument>(await File.ReadAllTextAsync(Path.Combine(outputDir, "breeding.json")), JsonDefaults.PrettyUtf8)!;
+        var pairs = new BreedingSolver(pals, breeding.UniqueCombos).GenerateAllPairs();
+
+        var goldenPath = Path.Combine(_tempRoot, "golden-ok.json");
+        var entries = pairs.Select(p =>
+            $$"""{"Parent1InternalName":"{{p.Parent1Id}}","Parent1Gender":"{{(p.Parent1Gender == BreedingGender.Male ? "MALE" : p.Parent1Gender == BreedingGender.Female ? "FEMALE" : "WILDCARD")}}","Parent2InternalName":"{{p.Parent2Id}}","Parent2Gender":"{{(p.Parent2Gender == BreedingGender.Male ? "MALE" : p.Parent2Gender == BreedingGender.Female ? "FEMALE" : "WILDCARD")}}","ChildInternalName":"{{p.ChildId}}"}""");
+        await File.WriteAllTextAsync(goldenPath, $$"""{"Breeding":[{{string.Join(",", entries)}}]}""");
+
+        var stdOut = new StringWriter();
+        var stdErr = new StringWriter();
+        var verifyApp = CreateApp(stdOut: stdOut, stdErr: stdErr);
+
+        var okCode = await verifyApp.RunAsync(["verify-breeding", "--data-dir", outputDir, "--golden", goldenPath]);
+        Assert.Equal(0, okCode);
+        Assert.Contains("PASS", stdOut.ToString());
+
+        // Mismatched golden file returns exit code 1
+        var badGoldenPath = Path.Combine(_tempRoot, "golden-bad.json");
+        await File.WriteAllTextAsync(badGoldenPath, """{"Breeding":[{"Parent1InternalName":"SheepBall","Parent1Gender":"WILDCARD","Parent2InternalName":"SheepBall","Parent2Gender":"WILDCARD","ChildInternalName":"Anubis"}]}""");
+
+        var failOut = new StringWriter();
+        var failErr = new StringWriter();
+        var failApp = CreateApp(stdOut: failOut, stdErr: failErr);
+        var failCode = await failApp.RunAsync(["verify-breeding", "--data-dir", outputDir, "--golden", badGoldenPath]);
+        Assert.Equal(1, failCode);
+        Assert.Contains("FAIL", failOut.ToString());
+    }
+
     private static CliApp CreateApp(
         TextWriter stdOut,
         TextWriter stdErr,
@@ -129,6 +236,8 @@ public sealed class CliAppTests : IDisposable
         public string? UsmapPath => usmapPath;
         public IReadOnlyCollection<string> ListMountedFiles() => [];
         public TableReadResult ReadDataTable(string virtualPath) => TableReadResult.Fail("Empty stub");
+        public AssetExportsReadResult ReadAssetExports(string virtualPath) => AssetExportsReadResult.Fail("Empty stub");
+        public string? ReadTextFile(string virtualPath) => null;
         public TextureProbeInfo InspectTexture(string virtualPath) => new(false, 0, 0, null, 0, false, "Empty stub");
         public LocresProbeInfo InspectLocres(string virtualPath) => new(false, 0, 0, [], "Empty stub");
         public void Dispose() { }

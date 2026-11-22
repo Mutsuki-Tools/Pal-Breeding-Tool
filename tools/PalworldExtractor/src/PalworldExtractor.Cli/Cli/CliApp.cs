@@ -1,8 +1,11 @@
 using System.Text;
 using System.Text.Json;
+using PalworldExtractor.Cli.Breeding;
 using PalworldExtractor.Cli.Common;
+using PalworldExtractor.Cli.Extract;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Validation;
 
 namespace PalworldExtractor.Cli.Cli;
 
@@ -42,10 +45,12 @@ public sealed class CliApp(
                 "build-id" => await RunBuildIdAsync(options, flags, cancellationToken),
                 "download" => await RunDownloadAsync(options, flags, cancellationToken),
                 "probe" => await RunProbeAsync(options, flags, cancellationToken),
+                "extract" => await RunExtractAsync(options, flags, cancellationToken),
+                "verify-breeding" => await RunVerifyBreedingAsync(options, flags, cancellationToken),
                 _ => UnknownCommand(command),
             };
         }
-        catch (Exception ex) when (ex is SteamCmdBootstrapException or SteamCmdException or FileNotFoundException or DirectoryNotFoundException or ArgumentException)
+        catch (Exception ex) when (ex is SteamCmdBootstrapException or SteamCmdException or FileNotFoundException or DirectoryNotFoundException or ArgumentException or InvalidDataException)
         {
             stdErr.WriteLine($"錯誤：{ex.Message}");
             return 1;
@@ -127,41 +132,7 @@ public sealed class CliApp(
         var usmapPath = options.GetValueOrDefault("--usmap") ?? options.GetValueOrDefault("--mappings");
         var outputPath = options.GetValueOrDefault("--output", cache.DefaultProbeReportPath);
 
-        string pakDir;
-        string? buildId = options.GetValueOrDefault("--build-id");
-
-        if (options.TryGetValue("--pak-dir", out var explicitPakDir))
-        {
-            pakDir = Path.GetFullPath(explicitPakDir);
-        }
-        else
-        {
-            pakDir = cache.ServerPaksDirectory;
-            var skipDownload = flags.Contains("--skip-download") && Directory.Exists(pakDir);
-            if (!skipDownload)
-            {
-                var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
-                var validate = !flags.Contains("--no-validate");
-                stdOut.WriteLine($"準備 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId})...");
-                await steamClient.DownloadOrUpdateServerAsync(
-                    steamCmdExe,
-                    cache.ServerDirectory,
-                    validate: validate,
-                    onProgressLine: line => stdOut.WriteLine($"[steamcmd] {line}"),
-                    cancellationToken: cancellationToken);
-
-                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
-                if (buildId is null)
-                {
-                    var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, cancellationToken: cancellationToken);
-                    buildId = remoteInfo.BuildId;
-                }
-            }
-            else
-            {
-                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
-            }
-        }
+        var (pakDir, buildId) = await PrepareServerPaksAsync(cache, options, flags, cancellationToken);
 
         using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
         var report = new ServerProber(reader).Probe(pakDir, buildId);
@@ -182,6 +153,212 @@ public sealed class CliApp(
         return 0;
     }
 
+    private async Task<int> RunExtractAsync(
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        CancellationToken cancellationToken)
+    {
+        var cache = ResolveCacheLayout(options);
+        var usmapPath = options.GetValueOrDefault("--usmap") ?? options.GetValueOrDefault("--mappings");
+        var outputDir = ResolveDataDirectory(options, "--output-dir");
+        var allowRegression = flags.Contains("--allow-regression");
+        var gameVersionOverride = options.GetValueOrDefault("--game-version");
+
+        var (pakDir, buildId) = await PrepareServerPaksAsync(cache, options, flags, cancellationToken);
+
+        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
+        var dataset = new CoreDataExtractor(reader).Extract(buildId, gameVersionOverride);
+
+        var publishResult = new AtomicDatasetPublisher().Publish(dataset, outputDir, allowRegression);
+        foreach (var warning in publishResult.Warnings)
+        {
+            stdOut.WriteLine($"警告：{warning}");
+        }
+
+        if (!publishResult.Succeeded)
+        {
+            stdErr.WriteLine("第一層驗證閘門未通過，已中止發布（既有正式輸出未被覆蓋）：");
+            foreach (var error in publishResult.Errors)
+            {
+                stdErr.WriteLine($"  - {error}");
+            }
+
+            return 1;
+        }
+
+        var manifest = publishResult.Manifest!;
+        stdOut.WriteLine($"抽取與第一層驗證完成！已原子性發布至：{outputDir}");
+        stdOut.WriteLine($"  Build ID:        {manifest.BuildId ?? "(未指定)"}");
+        stdOut.WriteLine($"  遊戲版本:        {manifest.GameVersion ?? "(未偵測)"}");
+        stdOut.WriteLine($"  可遊玩帕魯數:    {manifest.Counts["pals"]}（圖鑑 {manifest.Counts["palsInPaldeck"]} / 一般池 {manifest.Counts["palsStandardBreedable"]}）");
+        stdOut.WriteLine($"  特殊配種組合數:  {manifest.Counts["uniqueCombos"]}");
+        stdOut.WriteLine($"  功能蛋糕數:      {manifest.Counts["cakes"]}");
+        foreach (var note in manifest.Notes)
+        {
+            stdOut.WriteLine($"  備註: {note}");
+        }
+
+        return 0;
+    }
+
+    private async Task<int> RunVerifyBreedingAsync(
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        CancellationToken cancellationToken)
+    {
+        var cache = ResolveCacheLayout(options);
+        var dataDir = ResolveDataDirectory(options, "--data-dir");
+        var palsPath = Path.Combine(dataDir, AtomicDatasetPublisher.PalsFileName);
+        var breedingPath = Path.Combine(dataDir, AtomicDatasetPublisher.BreedingFileName);
+
+        if (!File.Exists(palsPath))
+        {
+            throw new FileNotFoundException($"找不到帕魯資料檔：{palsPath}（請先執行 extract 命令）", palsPath);
+        }
+
+        if (!File.Exists(breedingPath))
+        {
+            throw new FileNotFoundException($"找不到配種規則檔：{breedingPath}（請先執行 extract 命令）", breedingPath);
+        }
+
+        var pals = JsonSerializer.Deserialize<List<PalRecord>>(
+            await File.ReadAllTextAsync(palsPath, Encoding.UTF8, cancellationToken),
+            JsonDefaults.PrettyUtf8)
+            ?? throw new InvalidDataException($"無法反序列化 {palsPath}");
+
+        var breeding = JsonSerializer.Deserialize<BreedingDocument>(
+            await File.ReadAllTextAsync(breedingPath, Encoding.UTF8, cancellationToken),
+            JsonDefaults.PrettyUtf8)
+            ?? throw new InvalidDataException($"無法反序列化 {breedingPath}");
+
+        var goldenPath = await ResolveGoldenBreedingPathAsync(cache, options, flags, cancellationToken);
+        var goldenJson = await File.ReadAllTextAsync(goldenPath, Encoding.UTF8, cancellationToken);
+
+        var report = GoldenBreedingVerifier.Verify(pals, breeding, goldenJson);
+
+        if (flags.Contains("--json"))
+        {
+            stdOut.WriteLine(GoldenBreedingVerifier.FormatJson(report));
+        }
+        else
+        {
+            stdOut.WriteLine(GoldenBreedingVerifier.FormatTextSummary(report));
+        }
+
+        if (options.TryGetValue("--output", out var outputPath))
+        {
+            var fullOutput = Path.GetFullPath(outputPath);
+            var outDir = Path.GetDirectoryName(fullOutput);
+            if (!string.IsNullOrEmpty(outDir))
+            {
+                Directory.CreateDirectory(outDir);
+            }
+
+            await File.WriteAllTextAsync(
+                fullOutput,
+                GoldenBreedingVerifier.FormatJson(report),
+                new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+                cancellationToken);
+            stdOut.WriteLine($"驗證報告 JSON 已寫入：{fullOutput}");
+        }
+
+        return report.IsExactMatch ? 0 : 1;
+    }
+
+    private async Task<(string PakDir, string? BuildId)> PrepareServerPaksAsync(
+        CacheLayout cache,
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        CancellationToken cancellationToken)
+    {
+        string? buildId = options.GetValueOrDefault("--build-id");
+
+        if (options.TryGetValue("--pak-dir", out var explicitPakDir))
+        {
+            return (Path.GetFullPath(explicitPakDir), buildId);
+        }
+
+        var pakDir = cache.ServerPaksDirectory;
+        var skipDownload = flags.Contains("--skip-download") && Directory.Exists(pakDir);
+        if (!skipDownload)
+        {
+            var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
+            var validate = !flags.Contains("--no-validate");
+            stdOut.WriteLine($"準備 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId})...");
+            await steamClient.DownloadOrUpdateServerAsync(
+                steamCmdExe,
+                cache.ServerDirectory,
+                validate: validate,
+                onProgressLine: line => stdOut.WriteLine($"[steamcmd] {line}"),
+                cancellationToken: cancellationToken);
+
+            buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
+            if (buildId is null)
+            {
+                var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, cancellationToken: cancellationToken);
+                buildId = remoteInfo.BuildId;
+            }
+        }
+        else
+        {
+            buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
+        }
+
+        return (pakDir, buildId);
+    }
+
+    private async Task<string> ResolveGoldenBreedingPathAsync(
+        CacheLayout cache,
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        CancellationToken cancellationToken)
+    {
+        if (options.TryGetValue("--golden", out var explicitGolden))
+        {
+            var fullPath = Path.GetFullPath(explicitGolden);
+            if (!File.Exists(fullPath))
+            {
+                throw new FileNotFoundException($"找不到指定的黃金基準檔案：{fullPath}", fullPath);
+            }
+
+            return fullPath;
+        }
+
+        var cachedPath = cache.DefaultGoldenBreedingPath;
+        var shouldDownload = flags.Contains("--refresh-golden") || !File.Exists(cachedPath);
+        if (shouldDownload)
+        {
+            var goldenUrl = options.GetValueOrDefault("--golden-url", GoldenBreedingVerifier.DefaultPalCalcBreedingUrl);
+            var dir = Path.GetDirectoryName(cachedPath);
+            if (!string.IsNullOrEmpty(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            stdOut.WriteLine($"下載 PalCalc 黃金配種基準：{goldenUrl}");
+            using var http = new HttpClient();
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("PalworldExtractor/1.0");
+            using var response = await http.GetAsync(goldenUrl, cancellationToken);
+            response.EnsureSuccessStatusCode();
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            await using var file = File.Create(cachedPath);
+            await stream.CopyToAsync(file, cancellationToken);
+        }
+
+        return cachedPath;
+    }
+
+    private static string ResolveDataDirectory(Dictionary<string, string> options, string optionName)
+    {
+        if (options.TryGetValue(optionName, out var explicitDir))
+        {
+            return Path.GetFullPath(explicitDir);
+        }
+
+        var root = FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
+        return Path.Combine(root, "data", "palworld");
+    }
+
     private int UnknownCommand(string command)
     {
         stdErr.WriteLine($"未知命令：{command}");
@@ -198,19 +375,26 @@ public sealed class CliApp(
               dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- <command> [options]
 
             命令：
-              build-id   引導 SteamCMD 並查詢 Palworld Dedicated Server (2394010) 遠端與本機 Build ID
-              download   引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
-              probe      掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
+              build-id         引導 SteamCMD 並查詢 Palworld Dedicated Server (2394010) 遠端與本機 Build ID
+              download         引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
+              probe            掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
+              extract          抽取核心帕魯、配種／突變／蛋糕規則與版本清單，通過第一層驗證後原子性發布
+              verify-breeding  以內建配種公式求解全配對，並與 tylercamp/palcalc 黃金基準進行交叉驗證
 
             常用參數：
-              --cache-dir <dir>   指定本機快取目錄（預設為專案根目錄下的 .cache）
-              --pak-dir <dir>     probe 專用：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
-              --usmap <file>      probe 專用：選填外部 .usmap 映射檔路徑（未指定時驗證無 .usmap 裸讀）
-              --output <file>     probe 專用：JSON 探測報告輸出路徑（預設 <cache-dir>/probe-report.json）
-              --skip-download     probe 專用：若快取目錄已存在伺服器封裝檔則略過下載更新
-              --no-validate       download / probe 專用：更新伺服器時略過 SteamCMD validate 校驗
-              --branch <name>     build-id 專用：指定 Steam 分支（預設 public）
-              --json              build-id 專用：以 JSON 格式輸出查詢結果
+              --cache-dir <dir>    指定本機快取目錄（預設為專案根目錄下的 .cache）
+              --pak-dir <dir>      probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
+              --usmap <file>       probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
+              --output <file>      probe / verify-breeding：JSON 報告輸出路徑
+              --output-dir <dir>   extract：正式資料庫輸出目錄（預設 <repo-root>/data/palworld）
+              --data-dir <dir>     verify-breeding：已發布資料庫目錄（預設 <repo-root>/data/palworld）
+              --golden <file>      verify-breeding：本地 PalCalc breeding.json 路徑（省略時自動快取下載）
+              --refresh-golden     verify-breeding：強制重新下載最新 PalCalc 黃金基準檔
+              --allow-regression   extract：明確允許模組筆數相對前版 manifest 縮減
+              --skip-download      probe / extract：若快取目錄已存在伺服器封裝檔則略過下載更新
+              --no-validate        download / probe / extract：更新伺服器時略過 SteamCMD validate 校驗
+              --branch <name>      build-id：指定 Steam 分支（預設 public）
+              --json               build-id / verify-breeding：以 JSON 格式輸出結果
             """);
     }
 
@@ -260,6 +444,8 @@ public sealed class CliApp(
             "--json",
             "--no-validate",
             "--skip-download",
+            "--allow-regression",
+            "--refresh-golden",
             "--help",
             "-h",
         };

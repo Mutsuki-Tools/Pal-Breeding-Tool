@@ -6,8 +6,27 @@
 
 **Status:** ready-for-agent
 
-- [ ] 物種收錄規則與 Ticket 01 實證結果一致（只收錄可放入帕魯箱的物種並以旗標區分是否登錄圖鑑與是否可配種），且輸出鍵序穩定、Git diff 乾淨
-- [ ] 成功自真實 Dedicated Server 產出帕魯本體、配種／突變／蛋糕規則與版本清單 JSON，工作適應性完整涵蓋 v1.0 擴張後之等級（不截斷於 Lv 5），食量等數值以官方伺服器為準
-- [ ] 實作第一層結構與退化防線：欄位缺失、主鍵重複或相對前版筆數異常驟降時會中止且不覆蓋既有正式輸出；加上明確允許旗標時可放行預期的清理縮減
-- [ ] 內建配種公式求解器通過離線單元／整合測試（涵蓋具性別條件之特殊配種組合、同種繁殖、排除特殊專屬子代、同分優先序平手決勝）
-- [ ] 執行黃金交叉驗證命令，以實測拆出資料計算全配對結果並與 `tylercamp/palcalc` 的全配對基準比對，達成 100% 吻合（或明確列出可證實之官方版本差異）
+- [x] 物種收錄規則與 Ticket 01 實證結果一致（只收錄可放入帕魯箱的物種並以旗標區分是否登錄圖鑑與是否可配種），且輸出鍵序穩定、Git diff 乾淨
+- [x] 成功自真實 Dedicated Server 產出帕魯本體、配種／突變／蛋糕規則與版本清單 JSON，工作適應性完整涵蓋 v1.0 擴張後之等級（不截斷於 Lv 5），食量等數值以官方伺服器為準
+- [x] 實作第一層結構與退化防線：欄位缺失、主鍵重複或相對前版筆數異常驟降時會中止且不覆蓋既有正式輸出；加上明確允許旗標時可放行預期的清理縮減
+- [x] 內建配種公式求解器通過離線單元／整合測試（涵蓋具性別條件之特殊配種組合、同種繁殖、排除特殊專屬子代、同分優先序平手決勝）
+- [x] 執行黃金交叉驗證命令，以實測拆出資料計算全配對結果並與 `tylercamp/palcalc` 的全配對基準比對，達成 100% 吻合（或明確列出可證實之官方版本差異）
+
+## Comments
+
+### 2026-11-22 實機抽取與黃金交叉驗證結果
+
+- **對應伺服器建置**：Steam Build ID `25247047`（無 `.usmap` 裸讀全數通過，包含 `DA_BreedingItemEffectData` 與 `BP_PalGameSetting`）。
+- **物種收錄邊界實證**：
+  - 條件：`IsPal && !IsBoss && !IsTowerBoss && !IsRaidBoss && !IsUncapturable && CombiRank > 0 && CombiRank < 9999 && existsIn(DT_PalBPClass)`。
+  - 結果：精準收錄 **299** 隻可放入帕魯箱物種（圖鑑登錄 `isInPaldeck=true` 共 288 隻、非圖鑑 Terraria 聯動 `Yakushima*` 共 11 隻；一般配種池 `isStandardBreedable=true` 共 184 隻），與 `tylercamp/palcalc` `db.json`（299 隻）0 缺失、0 多餘完全對齊。
+  - 完整過濾掉未實裝廢案（24 筆 `CombiRank=9999`）、油田敵人（6 筆 `*_Oilrig`）、任務分身（`Quest_Farmer03_*` 不在 `DT_PalBPClass`）、召喚怪（`SUMMON_*`）、不可捕獲之 `WorldTreeDragon`（枯星龍）與塔主／野外頭目。
+- **官方表細節確認**：
+  - `DT_PalCombiUnique`（258 筆）：去除 7 筆未實裝廢案自配組合（`PinkKangaroo`、`BeardedDragon`、`BlackFurDragon`、`WaterLizard`、`ElecLion`、`GrassDragon`、`DarkMutant`）與 1 筆官方重複列（Row 111 重複之 `HerculesBeetle_Ground + HerculesBeetle_Ground -> HerculesBeetle_Ground`，即多出 `palcalc`/257 的 1 筆）後，輸出 250 筆有效特殊組合（含 `CatMage + FoxMage` 雙向性別條件組合）。
+  - 牧場產出：透過 `DT_PalBPClass` → Blueprint `StaticCharacterParameterComponent.SpawnItem`（含子 Blueprint 如 `BP_Alpaca_Normal` 沿 `SuperStruct` 回溯 `BP_Alpaca`）→ `DT_ItemLotteryDataTable`，29/29 牧場帕魯全數自動解析完成。
+  - 工作適應性：輸出 12 項實裝適應性（排除全 0 之 `OilExtraction`），完整保留 v1.0 等級（59 隻高於 Lv 5、最高 Lv 8，如空渦龍採集 8、阿努比斯手工作業 6／挖掘 6／食量 8／飽食度 540）。
+  - 蛋糕與突變規則：`DA_BreedingItemEffectData` 完整無 `.usmap` 讀出 `Cake02`–`Cake05`（併入基準 `Cake` 共 5 種）；`BP_PalGameSetting` 讀出 `Combi_*`、`WorkSuitabilityMaxRank=10`、`CharacterRankUpRequiredNumMap=[4,8,12,24]`、`PalEggRankInfoArray`、`PalEggMapObjectIdMap` 與 `PalEggMapObjectId_Mutation`，未於 CDO 覆寫之突變機率／保底 IV 常數以 v1.0.5 C++ 預設值補齊並標註於 `manifest.json`。
+- **黃金交叉驗證結果（`verify-breeding`）**：
+  - 基準配對總數（`tylercamp/palcalc` `breeding.json`）：**44,851**
+  - 本管線實測求解總數：**44,851**
+  - 完全吻合筆數：**44,851 / 44,851（100.0000%，0 不一致、0 缺漏、0 多出）**。

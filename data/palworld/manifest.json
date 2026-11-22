@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "buildId": "25247047",
+  "gameVersion": "1.0.5.102999",
+  "extractedAtUtc": "2026-11-22T13:48:51.9785038+00:00",
+  "usedUsmap": false,
+  "source": "Palworld Dedicated Server (Steam App 2394010)",
+  "counts": {
+    "cakes": 5,
+    "pals": 299,
+    "palsBreedable": 299,
+    "palsInPaldeck": 288,
+    "palsStandardBreedable": 184,
+    "uniqueCombos": 250
+  },
+  "modules": {
+    "breeding": {
+      "file": "breeding.json",
+      "count": 250,
+      "sha256": "bf8775793caa28c9c646eea57208660a74bc7b8bc2b8ec8d0ea85810a5b805cc"
+    },
+    "pals": {
+      "file": "pals.json",
+      "count": 299,
+      "sha256": "6a6181e8c4ba840d35275d4a896973d47fb828f8832c8c6fef5851d288446712"
+    }
+  },
+  "notes": [
+    "突變機率與保底 IV 等常數於 BP_PalGameSetting CDO 未覆寫，依 v1.0.5 C++ 預設常數補齊（卵型 ID 仍直接取自 BP_PalGameSetting）。",
+    "DT_PalCombiUnique 已過濾 7 筆未實裝或不可收錄物種之特殊配種組合。",
+    "DT_PalCombiUnique 已去除 1 筆官方資料表重複配種組合。"
+  ]
+}

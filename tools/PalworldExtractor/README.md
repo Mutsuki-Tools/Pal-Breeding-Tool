@@ -46,7 +46,36 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe 
   --output .cache/custom-probe-report.json
 ```
 
-### 4. 執行自動化測試
+### 4. 抽取核心帕魯、配種／突變／蛋糕規則與版本清單（第一層驗證＋原子性發布）
+
+```bash
+# 使用本機快取之 Dedicated Server 抽取並發布至 data/palworld/
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download
+
+# 若預期此次版本筆數會較前版縮減，明確加上 --allow-regression 放行退化防線
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download --allow-regression
+
+# 指定自訂輸出目錄或選填外部 .usmap
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract \
+  --pak-dir .cache/palworld-server/Pal/Content/Paks \
+  --output-dir data/palworld \
+  --usmap /path/to/Mappings.usmap
+```
+
+### 5. 配種公式黃金交叉驗證（第二層驗證 vs `tylercamp/palcalc`）
+
+```bash
+# 以 data/palworld/ 計算全配對，並自動下載快取或使用既有的 PalCalc breeding.json 比對
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding
+
+# 指定本地黃金基準檔案並輸出 JSON 報告
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding \
+  --data-dir data/palworld \
+  --golden .cache/golden/palcalc/breeding.json \
+  --output .cache/breeding-verify-report.json
+```
+
+### 6. 執行自動化測試
 
 ```bash
 dotnet test tools/PalworldExtractor/PalworldExtractor.sln

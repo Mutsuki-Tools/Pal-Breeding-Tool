@@ -9,6 +9,7 @@ public static class JsonDefaults
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
+        NewLine = "\n",
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 }
@@ -36,6 +37,7 @@ public sealed record CacheLayout(string RootDirectory)
     public string ServerPaksDirectory => Path.Combine(ServerDirectory, "Pal", "Content", "Paks");
     public string NativeLibDirectory => Path.Combine(RootDirectory, "native");
     public string DefaultProbeReportPath => Path.Combine(RootDirectory, "probe-report.json");
+    public string DefaultGoldenBreedingPath => Path.Combine(RootDirectory, "golden", "palcalc", "breeding.json");
 }
 
 public sealed record ArchiveOpenOptions(
