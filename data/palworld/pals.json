@@ -83,7 +83,30 @@
     "ranchDrops": [
       "Wool"
     ],
-    "partnerSkillId": "Alpaca"
+    "partnerSkillId": "Alpaca",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 3.5,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 17
+    }
   },
   {
     "id": "AmaterasuWolf",
@@ -167,7 +190,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "AmaterasuWolf"
+    "partnerSkillId": "AmaterasuWolf",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 34,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "AmaterasuWolf_Dark",
@@ -258,7 +301,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "AmaterasuWolf_Dark"
+    "partnerSkillId": "AmaterasuWolf_Dark",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.9,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 56,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "Anubis",
@@ -412,7 +477,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Anubis"
+    "partnerSkillId": "Anubis",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BadCatgirl",
@@ -489,7 +574,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BadCatgirl"
+    "partnerSkillId": "BadCatgirl",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "Baphomet",
@@ -574,7 +682,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Baphomet"
+    "partnerSkillId": "Baphomet",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "Baphomet_Dark",
@@ -658,7 +788,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Baphomet_Dark"
+    "partnerSkillId": "Baphomet_Dark",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 37,
+      "wildLevelMax": 39
+    }
   },
   {
     "id": "Bastet",
@@ -744,7 +894,27 @@
     "ranchDrops": [
       "Money"
     ],
-    "partnerSkillId": "Bastet"
+    "partnerSkillId": "Bastet",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 4.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 15
+    }
   },
   {
     "id": "Bastet_Ice",
@@ -830,7 +1000,29 @@
     "ranchDrops": [
       "IceOrgan"
     ],
-    "partnerSkillId": "Bastet_Ice"
+    "partnerSkillId": "Bastet_Ice",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "BerryGoat",
@@ -923,7 +1115,29 @@
     "ranchDrops": [
       "Berries"
     ],
-    "partnerSkillId": "BerryGoat"
+    "partnerSkillId": "BerryGoat",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 3.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 6,
+      "wildLevelMax": 28
+    }
   },
   {
     "id": "BerryGoat_Dark",
@@ -1023,7 +1237,30 @@
     "ranchDrops": [
       "Venom"
     ],
-    "partnerSkillId": "BerryGoat_Dark"
+    "partnerSkillId": "BerryGoat_Dark",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 3.5,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 23,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "BirdDragon",
@@ -1115,7 +1352,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BirdDragon"
+    "partnerSkillId": "BirdDragon",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 63
+    }
   },
   {
     "id": "BirdDragon_Ice",
@@ -1207,7 +1466,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BirdDragon_Ice"
+    "partnerSkillId": "BirdDragon_Ice",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.7,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 23,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "BlackCentaur",
@@ -1298,7 +1578,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlackCentaur"
+    "partnerSkillId": "BlackCentaur",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "BlackGriffon",
@@ -1466,7 +1764,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlackGriffon"
+    "partnerSkillId": "BlackGriffon",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.7,
+      "defense": 1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BlackMetalDragon",
@@ -1607,7 +1922,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlackMetalDragon"
+    "partnerSkillId": "BlackMetalDragon",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.5,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BlackPuppy",
@@ -1684,7 +2019,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlackPuppy"
+    "partnerSkillId": "BlackPuppy",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.9,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "BlackPuppy_Ice",
@@ -1769,7 +2127,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlackPuppy_Ice"
+    "partnerSkillId": "BlackPuppy_Ice",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 62,
+      "wildLevelMax": 64
+    }
   },
   {
     "id": "BlueDragon",
@@ -1910,7 +2288,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlueDragon"
+    "partnerSkillId": "BlueDragon",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 35,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BlueDragon_Ice",
@@ -2065,7 +2465,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlueDragon_Ice"
+    "partnerSkillId": "BlueDragon_Ice",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BluePlatypus",
@@ -2149,7 +2569,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BluePlatypus"
+    "partnerSkillId": "BluePlatypus",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.3,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 6,
+      "wildLevelMax": 14
+    }
   },
   {
     "id": "BluePlatypus_Fire",
@@ -2241,7 +2684,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BluePlatypus_Fire"
+    "partnerSkillId": "BluePlatypus_Fire",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.1,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 36
+    }
   },
   {
     "id": "BlueSkyDragon",
@@ -2403,7 +2869,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlueSkyDragon"
+    "partnerSkillId": "BlueSkyDragon",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 1.1,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 76,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "BlueThunderHorse",
@@ -2529,7 +3012,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlueThunderHorse"
+    "partnerSkillId": "BlueThunderHorse",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.7,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 57,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "BlueberryFairy",
@@ -2621,7 +3125,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BlueberryFairy"
+    "partnerSkillId": "BlueberryFairy",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "Boar",
@@ -2712,7 +3239,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Boar"
+    "partnerSkillId": "Boar",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "BrownRabbit",
@@ -2789,7 +3338,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "BrownRabbit"
+    "partnerSkillId": "BrownRabbit",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "CactusDoll",
@@ -2866,7 +3436,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CactusDoll"
+    "partnerSkillId": "CactusDoll",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "CactusDoll_Dark",
@@ -2951,7 +3542,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CactusDoll_Dark"
+    "partnerSkillId": "CactusDoll_Dark",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 2.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_night"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 36
+    }
   },
   {
     "id": "CandleGhost",
@@ -3045,7 +3654,28 @@
     "ranchDrops": [
       "Bone"
     ],
-    "partnerSkillId": "CandleGhost"
+    "partnerSkillId": "CandleGhost",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.5,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 45,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "CaptainPenguin",
@@ -3130,7 +3760,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CaptainPenguin"
+    "partnerSkillId": "CaptainPenguin",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.7,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 15,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "CaptainPenguin_Black",
@@ -3215,7 +3868,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CaptainPenguin_Black"
+    "partnerSkillId": "CaptainPenguin_Black",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "Carbunclo",
@@ -3299,7 +3972,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Carbunclo"
+    "partnerSkillId": "Carbunclo",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 0.9,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 14
+    }
   },
   {
     "id": "CatBat",
@@ -3383,7 +4079,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CatBat"
+    "partnerSkillId": "CatBat",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "CatMage",
@@ -3474,7 +4192,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CatMage"
+    "partnerSkillId": "CatMage",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.3,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 46
+    }
   },
   {
     "id": "CatMage_Fire",
@@ -3566,7 +4307,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CatMage_Fire"
+    "partnerSkillId": "CatMage_Fire",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "recruit"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 52
+    }
   },
   {
     "id": "CatVampire",
@@ -3650,7 +4411,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CatVampire"
+    "partnerSkillId": "CatVampire",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "ChickenPal",
@@ -3736,7 +4520,30 @@
     "ranchDrops": [
       "Egg"
     ],
-    "partnerSkillId": "ChickenPal"
+    "partnerSkillId": "ChickenPal",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 4.1,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.5,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "ClioneTwins",
@@ -3813,7 +4620,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ClioneTwins"
+    "partnerSkillId": "ClioneTwins",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.7,
+      "defense": 3.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 9,
+      "wildLevelMax": 65
+    }
   },
   {
     "id": "CloverFairy",
@@ -3891,7 +4718,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CloverFairy"
+    "partnerSkillId": "CloverFairy",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.9,
+      "defense": 3.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 3,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "ClownRabbit",
@@ -4038,7 +4886,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ClownRabbit"
+    "partnerSkillId": "ClownRabbit",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.1,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 74
+    }
   },
   {
     "id": "ColorfulBird",
@@ -4122,7 +4989,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ColorfulBird"
+    "partnerSkillId": "ColorfulBird",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 47
+    }
   },
   {
     "id": "CowPal",
@@ -4208,7 +5098,28 @@
     "ranchDrops": [
       "Milk"
     ],
-    "partnerSkillId": "CowPal"
+    "partnerSkillId": "CowPal",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 4.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 9,
+      "wildLevelMax": 19
+    }
   },
   {
     "id": "CubeTurtle",
@@ -4348,7 +5259,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CubeTurtle"
+    "partnerSkillId": "CubeTurtle",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.5,
+      "defense": 1.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 48,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "CubeTurtle_Neutral",
@@ -4495,7 +5427,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CubeTurtle_Neutral"
+    "partnerSkillId": "CubeTurtle_Neutral",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.5,
+      "defense": 1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "CuteButterfly",
@@ -4586,7 +5539,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CuteButterfly"
+    "partnerSkillId": "CuteButterfly",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 16,
+      "wildLevelMax": 29
+    }
   },
   {
     "id": "CuteFox",
@@ -4678,7 +5652,30 @@
       "PalSphere_Mega",
       "PalSphere_Tera"
     ],
-    "partnerSkillId": "CuteFox"
+    "partnerSkillId": "CuteFox",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.3,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "CuteMole",
@@ -4755,7 +5752,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "CuteMole"
+    "partnerSkillId": "CuteMole",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.3,
+      "defense": 4.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "DandelionGirl",
@@ -4832,7 +5852,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DandelionGirl"
+    "partnerSkillId": "DandelionGirl",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "DarkAlien",
@@ -4909,7 +5950,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DarkAlien"
+    "partnerSkillId": "DarkAlien",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "cage",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 13,
+      "wildLevelMax": 65
+    }
   },
   {
     "id": "DarkCrow",
@@ -5002,7 +6062,29 @@
     "ranchDrops": [
       "Bone"
     ],
-    "partnerSkillId": "DarkCrow"
+    "partnerSkillId": "DarkCrow",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 2.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 57
+    }
   },
   {
     "id": "DarkFlameFox",
@@ -5150,7 +6232,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DarkFlameFox"
+    "partnerSkillId": "DarkFlameFox",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 35,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "DarkMechaDragon",
@@ -5228,7 +6329,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DarkMechaDragon"
+    "partnerSkillId": "DarkMechaDragon",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.7,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "raid_egg"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "DarkScorpion",
@@ -5313,7 +6430,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DarkScorpion"
+    "partnerSkillId": "DarkScorpion",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.5,
+      "defense": 1.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "DarkScorpion_Ground",
@@ -5397,7 +6536,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DarkScorpion_Ground"
+    "partnerSkillId": "DarkScorpion_Ground",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.3,
+      "defense": 1.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 48,
+      "wildLevelMax": 55
+    }
   },
   {
     "id": "Deer",
@@ -5551,7 +6711,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Deer"
+    "partnerSkillId": "Deer",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 6,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Deer_Ground",
@@ -5705,7 +6887,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Deer_Ground"
+    "partnerSkillId": "Deer_Ground",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "DomeArmorDragon",
@@ -5909,7 +7110,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DomeArmorDragon"
+    "partnerSkillId": "DomeArmorDragon",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.5,
+      "defense": 1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 79,
+      "wildLevelMax": 79
+    }
   },
   {
     "id": "DreamDemon",
@@ -5993,7 +7214,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DreamDemon"
+    "partnerSkillId": "DreamDemon",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 16
+    }
   },
   {
     "id": "DrillGame",
@@ -6077,7 +7318,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "DrillGame"
+    "partnerSkillId": "DrillGame",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.7,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 17,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "Eagle",
@@ -6161,7 +7424,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Eagle"
+    "partnerSkillId": "Eagle",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 11,
+      "wildLevelMax": 29
+    }
   },
   {
     "id": "ElecCat",
@@ -6240,7 +7525,27 @@
     "ranchDrops": [
       "ElectricOrgan"
     ],
-    "partnerSkillId": "ElecCat"
+    "partnerSkillId": "ElecCat",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 12
+    }
   },
   {
     "id": "ElecLizard",
@@ -6324,7 +7629,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ElecLizard"
+    "partnerSkillId": "ElecLizard",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "ElecPanda",
@@ -6527,7 +7853,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ElecPanda"
+    "partnerSkillId": "ElecPanda",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "ElecPomeranian",
@@ -6604,7 +7948,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ElecPomeranian"
+    "partnerSkillId": "ElecPomeranian",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 18,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "ElecSnail",
@@ -6688,7 +8054,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ElecSnail"
+    "partnerSkillId": "ElecSnail",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.7,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "ElecSnail_Ground",
@@ -6843,7 +8231,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ElecSnail_Ground"
+    "partnerSkillId": "ElecSnail_Ground",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 74,
+      "wildLevelMax": 76
+    }
   },
   {
     "id": "FairyDragon",
@@ -6969,7 +8376,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FairyDragon"
+    "partnerSkillId": "FairyDragon",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 3.3,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FairyDragon_Water",
@@ -7096,7 +8526,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FairyDragon_Water"
+    "partnerSkillId": "FairyDragon_Water",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 3.3,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FeatherOstrich",
@@ -7173,7 +8623,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FeatherOstrich"
+    "partnerSkillId": "FeatherOstrich",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "FengyunDeeper",
@@ -7313,7 +8785,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FengyunDeeper"
+    "partnerSkillId": "FengyunDeeper",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 25,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FengyunDeeper_Electric",
@@ -7467,7 +8960,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FengyunDeeper_Electric"
+    "partnerSkillId": "FengyunDeeper_Electric",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 57,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FireKirin",
@@ -7607,7 +9121,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FireKirin"
+    "partnerSkillId": "FireKirin",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 29,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FireKirin_Dark",
@@ -7748,7 +9285,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FireKirin_Dark"
+    "partnerSkillId": "FireKirin_Dark",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FlameBambi",
@@ -7834,7 +9391,29 @@
     "ranchDrops": [
       "FireOrgan"
     ],
-    "partnerSkillId": "FlameBambi"
+    "partnerSkillId": "FlameBambi",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.7,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 14
+    }
   },
   {
     "id": "FlameBuffalo",
@@ -7918,7 +9497,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlameBuffalo"
+    "partnerSkillId": "FlameBuffalo",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.7,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "FlowerDinosaur",
@@ -8003,7 +9606,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerDinosaur"
+    "partnerSkillId": "FlowerDinosaur",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "FlowerDinosaur_Electric",
@@ -8088,7 +9714,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerDinosaur_Electric"
+    "partnerSkillId": "FlowerDinosaur_Electric",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 34,
+      "wildLevelMax": 47
+    }
   },
   {
     "id": "FlowerDoll",
@@ -8172,7 +9822,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerDoll"
+    "partnerSkillId": "FlowerDoll",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 28,
+      "wildLevelMax": 57
+    }
   },
   {
     "id": "FlowerDoll_Fire",
@@ -8320,7 +9993,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerDoll_Fire"
+    "partnerSkillId": "FlowerDoll_Fire",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 71,
+      "wildLevelMax": 73
+    }
   },
   {
     "id": "FlowerPrince",
@@ -8475,7 +10168,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerPrince"
+    "partnerSkillId": "FlowerPrince",
+    "friendshipGrowth": {
+      "hp": 2.8,
+      "shotAttack": 1.1,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "FlowerRabbit",
@@ -8559,7 +10268,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlowerRabbit"
+    "partnerSkillId": "FlowerRabbit",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 22,
+      "wildLevelMax": 29
+    }
   },
   {
     "id": "FluffyBird",
@@ -8636,7 +10367,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FluffyBird"
+    "partnerSkillId": "FluffyBird",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.3,
+      "defense": 4.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 15,
+      "wildLevelMax": 65
+    }
   },
   {
     "id": "FlyingManta",
@@ -8713,7 +10465,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlyingManta"
+    "partnerSkillId": "FlyingManta",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 14
+    }
   },
   {
     "id": "FlyingManta_Thunder",
@@ -8791,7 +10566,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FlyingManta_Thunder"
+    "partnerSkillId": "FlyingManta_Thunder",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 26,
+      "wildLevelMax": 29
+    }
   },
   {
     "id": "FoxExorcist",
@@ -8938,7 +10735,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FoxExorcist"
+    "partnerSkillId": "FoxExorcist",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.5,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 68,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "FoxMage",
@@ -9022,7 +10841,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FoxMage"
+    "partnerSkillId": "FoxMage",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 23,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "FoxMage_Dark",
@@ -9107,7 +10950,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "FoxMage_Dark"
+    "partnerSkillId": "FoxMage_Dark",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.1,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 46,
+      "wildLevelMax": 55
+    }
   },
   {
     "id": "Ganesha",
@@ -9184,7 +11048,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Ganesha"
+    "partnerSkillId": "Ganesha",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 4.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.3,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "Garm",
@@ -9275,7 +11161,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Garm"
+    "partnerSkillId": "Garm",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.9,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 6,
+      "wildLevelMax": 14
+    }
   },
   {
     "id": "GhostAnglerfish",
@@ -9360,7 +11268,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostAnglerfish"
+    "partnerSkillId": "GhostAnglerfish",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.5,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "GhostAnglerfish_Fire",
@@ -9445,7 +11376,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostAnglerfish_Fire"
+    "partnerSkillId": "GhostAnglerfish_Fire",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "GhostBeast",
@@ -9536,7 +11487,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostBeast"
+    "partnerSkillId": "GhostBeast",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 38,
+      "wildLevelMax": 59
+    }
   },
   {
     "id": "GhostBlackCat",
@@ -9683,7 +11656,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostBlackCat"
+    "partnerSkillId": "GhostBlackCat",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 11,
+      "wildLevelMax": 73
+    }
   },
   {
     "id": "GhostDragon",
@@ -9824,7 +11818,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostDragon"
+    "partnerSkillId": "GhostDragon",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 1.5,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GhostDragon_Fire",
@@ -9986,7 +12001,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostDragon_Fire"
+    "partnerSkillId": "GhostDragon_Fire",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 1.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "GhostRabbit",
@@ -10063,7 +12097,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostRabbit"
+    "partnerSkillId": "GhostRabbit",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.7,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "GhostRabbit_Grass",
@@ -10140,7 +12196,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GhostRabbit_Grass"
+    "partnerSkillId": "GhostRabbit_Grass",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.7,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 54
+    }
   },
   {
     "id": "GoldenHorse",
@@ -10217,7 +12293,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GoldenHorse"
+    "partnerSkillId": "GoldenHorse",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.1,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 53,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "Gorilla",
@@ -10357,7 +12455,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Gorilla"
+    "partnerSkillId": "Gorilla",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 22,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Gorilla_Ground",
@@ -10497,7 +12616,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Gorilla_Ground"
+    "partnerSkillId": "Gorilla_Ground",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.5,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 35,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassGolem",
@@ -10701,7 +12843,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassGolem"
+    "partnerSkillId": "GrassGolem",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 46,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassGolem_Dark",
@@ -10849,7 +13013,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassGolem_Dark"
+    "partnerSkillId": "GrassGolem_Dark",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.1,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 70,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "GrassMammoth",
@@ -11004,7 +13188,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassMammoth"
+    "partnerSkillId": "GrassMammoth",
+    "friendshipGrowth": {
+      "hp": 1.5,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 26,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassMammoth_Ice",
@@ -11159,7 +13365,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassMammoth_Ice"
+    "partnerSkillId": "GrassMammoth_Ice",
+    "friendshipGrowth": {
+      "hp": 1.5,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassMinotaur",
@@ -11299,7 +13527,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassMinotaur"
+    "partnerSkillId": "GrassMinotaur",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 24,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassMinotaur_Ice",
@@ -11460,7 +13709,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassMinotaur_Ice"
+    "partnerSkillId": "GrassMinotaur_Ice",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.5,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "GrassPanda",
@@ -11614,7 +13882,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassPanda"
+    "partnerSkillId": "GrassPanda",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 27,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassPanda_Electric",
@@ -11838,7 +14128,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassPanda_Electric"
+    "partnerSkillId": "GrassPanda_Electric",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GrassRabbitMan",
@@ -11922,7 +14234,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrassRabbitMan"
+    "partnerSkillId": "GrassRabbitMan",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 35,
+      "wildLevelMax": 53
+    }
   },
   {
     "id": "GrimGirl",
@@ -12048,7 +14381,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GrimGirl"
+    "partnerSkillId": "GrimGirl",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 1.9,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 52,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "GuardianDog",
@@ -12125,7 +14480,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "GuardianDog"
+    "partnerSkillId": "GuardianDog",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 3.1,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 56
+    }
   },
   {
     "id": "HadesBird",
@@ -12265,7 +14642,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HadesBird"
+    "partnerSkillId": "HadesBird",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 24,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "HadesBird_Electric",
@@ -12406,7 +14804,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HadesBird_Electric"
+    "partnerSkillId": "HadesBird_Electric",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 47,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "HawkBird",
@@ -12483,7 +14902,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HawkBird"
+    "partnerSkillId": "HawkBird",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 12,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "Hedgehog",
@@ -12560,7 +15002,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Hedgehog"
+    "partnerSkillId": "Hedgehog",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.2,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "Hedgehog_Ice",
@@ -12637,7 +15100,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Hedgehog_Ice"
+    "partnerSkillId": "Hedgehog_Ice",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 24
+    }
   },
   {
     "id": "HerculesBeetle",
@@ -12764,7 +15249,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HerculesBeetle"
+    "partnerSkillId": "HerculesBeetle",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.5,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 34,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "HerculesBeetle_Ground",
@@ -12841,7 +15348,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HerculesBeetle_Ground"
+    "partnerSkillId": "HerculesBeetle_Ground",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 53,
+      "wildLevelMax": 64
+    }
   },
   {
     "id": "HoodGhost",
@@ -12925,7 +15455,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "HoodGhost"
+    "partnerSkillId": "HoodGhost",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "Horus",
@@ -13107,7 +15658,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Horus"
+    "partnerSkillId": "Horus",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.1,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 76,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Horus_Water",
@@ -13289,7 +15857,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Horus_Water"
+    "partnerSkillId": "Horus_Water",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.1,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 56,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "IceCrocodile",
@@ -13381,7 +15969,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceCrocodile"
+    "partnerSkillId": "IceCrocodile",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.3,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "IceDeer",
@@ -13549,7 +16160,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceDeer"
+    "partnerSkillId": "IceDeer",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 3.1,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "IceFox",
@@ -13635,7 +16267,29 @@
     "ranchDrops": [
       "IceOrgan"
     ],
-    "partnerSkillId": "IceFox"
+    "partnerSkillId": "IceFox",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.7,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 15,
+      "wildLevelMax": 37
+    }
   },
   {
     "id": "IceHorse",
@@ -13719,7 +16373,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceHorse"
+    "partnerSkillId": "IceHorse",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 1,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "IceHorse_Dark",
@@ -13803,7 +16475,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceHorse_Dark"
+    "partnerSkillId": "IceHorse_Dark",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 1,
+      "defense": 1.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 65
+    }
   },
   {
     "id": "IceNarwhal",
@@ -13972,7 +16663,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceNarwhal"
+    "partnerSkillId": "IceNarwhal",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.9,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "IceNarwhal_Fire",
@@ -14211,7 +16924,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceNarwhal_Fire"
+    "partnerSkillId": "IceNarwhal_Fire",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.7,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 58,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "IceSeal",
@@ -14289,7 +17023,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceSeal"
+    "partnerSkillId": "IceSeal",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "IceSeal_Ground",
@@ -14374,7 +17131,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceSeal_Ground"
+    "partnerSkillId": "IceSeal_Ground",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "IceWitch",
@@ -14451,7 +17228,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "IceWitch"
+    "partnerSkillId": "IceWitch",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 1.9,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 39,
+      "wildLevelMax": 48
+    }
   },
   {
     "id": "JellyfishFairy",
@@ -14535,7 +17333,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "JellyfishFairy"
+    "partnerSkillId": "JellyfishFairy",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 2.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 6,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "JellyfishGhost",
@@ -14620,7 +17441,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "JellyfishGhost"
+    "partnerSkillId": "JellyfishGhost",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 3.5,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 63
+    }
   },
   {
     "id": "JetDragon",
@@ -14718,7 +17562,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "JetDragon"
+    "partnerSkillId": "JetDragon",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 1,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 70
+    }
   },
   {
     "id": "KabukiMan",
@@ -14921,7 +17783,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KabukiMan"
+    "partnerSkillId": "KabukiMan",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 78,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Kelpie",
@@ -15007,7 +17889,30 @@
     "ranchDrops": [
       "PalFluid"
     ],
-    "partnerSkillId": "Kelpie"
+    "partnerSkillId": "Kelpie",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 9,
+      "wildLevelMax": 19
+    }
   },
   {
     "id": "Kelpie_Fire",
@@ -15093,7 +17998,31 @@
     "ranchDrops": [
       "FireOrgan"
     ],
-    "partnerSkillId": "Kelpie_Fire"
+    "partnerSkillId": "Kelpie_Fire",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "KendoFrog",
@@ -15177,7 +18106,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KendoFrog"
+    "partnerSkillId": "KendoFrog",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "KendoFrog_Dark",
@@ -15269,7 +18221,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KendoFrog_Dark"
+    "partnerSkillId": "KendoFrog_Dark",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 61,
+      "wildLevelMax": 62
+    }
   },
   {
     "id": "KingAlpaca",
@@ -15395,7 +18369,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingAlpaca"
+    "partnerSkillId": "KingAlpaca",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 23,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "KingAlpaca_Ice",
@@ -15479,7 +18474,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingAlpaca_Ice"
+    "partnerSkillId": "KingAlpaca_Ice",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 46,
+      "wildLevelMax": 46
+    }
   },
   {
     "id": "KingBahamut",
@@ -15619,7 +18635,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingBahamut"
+    "partnerSkillId": "KingBahamut",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.5,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 46,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "KingBahamut_Dragon",
@@ -15760,7 +18797,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingBahamut_Dragon"
+    "partnerSkillId": "KingBahamut_Dragon",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.3,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "raid_egg"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "KingSunfish",
@@ -15844,7 +18897,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingSunfish"
+    "partnerSkillId": "KingSunfish",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 66,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "KingSunfish_Thunder",
@@ -15992,7 +19065,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingSunfish_Thunder"
+    "partnerSkillId": "KingSunfish_Thunder",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.7,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 76,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "KingWhale",
@@ -16076,7 +19169,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "KingWhale"
+    "partnerSkillId": "KingWhale",
+    "friendshipGrowth": {
+      "hp": 0.1,
+      "shotAttack": 1.7,
+      "defense": 1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "Kirin",
@@ -16230,7 +19339,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Kirin"
+    "partnerSkillId": "Kirin",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 0.9,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Kirin_Ice",
@@ -16391,7 +19522,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Kirin_Ice"
+    "partnerSkillId": "Kirin_Ice",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 0.9,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "Kitsunebi",
@@ -16475,7 +19626,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Kitsunebi"
+    "partnerSkillId": "Kitsunebi",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 18
+    }
   },
   {
     "id": "Kitsunebi_Ice",
@@ -16559,7 +19733,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Kitsunebi_Ice"
+    "partnerSkillId": "Kitsunebi_Ice",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 15,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "LanternButler",
@@ -16721,7 +19919,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LanternButler"
+    "partnerSkillId": "LanternButler",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.5,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "LavaGirl",
@@ -16807,7 +20024,30 @@
     "ranchDrops": [
       "FireOrgan"
     ],
-    "partnerSkillId": "LavaGirl"
+    "partnerSkillId": "LavaGirl",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "LazyCatfish",
@@ -16894,7 +20134,32 @@
     "ranchDrops": [
       "PalOil"
     ],
-    "partnerSkillId": "LazyCatfish"
+    "partnerSkillId": "LazyCatfish",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 3.7,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 39
+    }
   },
   {
     "id": "LazyCatfish_Gold",
@@ -16989,7 +20254,30 @@
       "Money",
       "PalOil"
     ],
-    "partnerSkillId": "LazyCatfish_Gold"
+    "partnerSkillId": "LazyCatfish_Gold",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 3.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 25,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "LazyDragon",
@@ -17130,7 +20418,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LazyDragon"
+    "partnerSkillId": "LazyDragon",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.9,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "LazyDragon_Electric",
@@ -17285,7 +20594,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LazyDragon_Electric"
+    "partnerSkillId": "LazyDragon_Electric",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.7,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 48,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "LeafMomonga",
@@ -17370,7 +20701,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LeafMomonga"
+    "partnerSkillId": "LeafMomonga",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 50
+    }
   },
   {
     "id": "LeafPrincess",
@@ -17454,7 +20807,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LeafPrincess"
+    "partnerSkillId": "LeafPrincess",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 57
+    }
   },
   {
     "id": "LegendDeer",
@@ -17545,7 +20920,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LegendDeer"
+    "partnerSkillId": "LegendDeer",
+    "friendshipGrowth": {
+      "hp": 2.3,
+      "shotAttack": 1.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "raid_egg"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "LilyQueen",
@@ -17769,7 +21160,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LilyQueen"
+    "partnerSkillId": "LilyQueen",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.7,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 58,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "LilyQueen_Dark",
@@ -17993,7 +21402,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LilyQueen_Dark"
+    "partnerSkillId": "LilyQueen_Dark",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 1.7,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 49,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "LittleBriarRose",
@@ -18077,7 +21505,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LittleBriarRose"
+    "partnerSkillId": "LittleBriarRose",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 16,
+      "wildLevelMax": 29
+    }
   },
   {
     "id": "LizardMan",
@@ -18168,7 +21619,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LizardMan"
+    "partnerSkillId": "LizardMan",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.3,
+      "defense": 4.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 21,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "LizardMan_Fire",
@@ -18259,7 +21732,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LizardMan_Fire"
+    "partnerSkillId": "LizardMan_Fire",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.3,
+      "defense": 4.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 28,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "LongCat",
@@ -18336,7 +21832,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LongCat"
+    "partnerSkillId": "LongCat",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "LotusDragon",
@@ -18477,7 +21994,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "LotusDragon"
+    "partnerSkillId": "LotusDragon",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.9,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 69,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Manticore",
@@ -18603,7 +22140,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Manticore"
+    "partnerSkillId": "Manticore",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Manticore_Dark",
@@ -18730,7 +22290,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Manticore_Dark"
+    "partnerSkillId": "Manticore_Dark",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 34,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "MimicDog",
@@ -18989,7 +22570,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MimicDog"
+    "partnerSkillId": "MimicDog",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 4.1,
+      "defense": 1.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 0.8,
+    "expRatio": 10,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "dungeon",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Monkey",
@@ -19066,7 +22665,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Monkey"
+    "partnerSkillId": "Monkey",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "Monkey_Fire",
@@ -19150,7 +22771,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Monkey_Fire"
+    "partnerSkillId": "Monkey_Fire",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 12
+    }
   },
   {
     "id": "MonochromeQueen",
@@ -19298,7 +22939,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MonochromeQueen"
+    "partnerSkillId": "MonochromeQueen",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.9,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 76,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "MoonChild",
@@ -19445,7 +23105,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MoonChild"
+    "partnerSkillId": "MoonChild",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.9,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 66,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "MoonQueen",
@@ -19649,7 +23329,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MoonQueen"
+    "partnerSkillId": "MoonQueen",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.9,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "MopBaby",
@@ -19733,7 +23431,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MopBaby"
+    "partnerSkillId": "MopBaby",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 4.1,
+      "defense": 4.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 7,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "MopKing",
@@ -19810,7 +23532,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MopKing"
+    "partnerSkillId": "MopKing",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 11,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "Mothman",
@@ -19957,7 +23702,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Mothman"
+    "partnerSkillId": "Mothman",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 1.7,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "MummyPal",
@@ -20042,7 +23803,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MummyPal"
+    "partnerSkillId": "MummyPal",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.7,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 39,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "MushroomDragon",
@@ -20192,7 +23974,30 @@
       "CaveMushroom",
       "Mushroom"
     ],
-    "partnerSkillId": "MushroomDragon"
+    "partnerSkillId": "MushroomDragon",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 3.3,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 39,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "MushroomDragon_Dark",
@@ -20277,7 +24082,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MushroomDragon_Dark"
+    "partnerSkillId": "MushroomDragon_Dark",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 39,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "MushroomLady",
@@ -20424,7 +24251,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MushroomLady"
+    "partnerSkillId": "MushroomLady",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "Mutant",
@@ -20501,7 +24348,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Mutant"
+    "partnerSkillId": "Mutant",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.5,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 25,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "MysteryMask",
@@ -20578,7 +24449,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "MysteryMask"
+    "partnerSkillId": "MysteryMask",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "NaughtyCat",
@@ -20655,7 +24548,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NaughtyCat"
+    "partnerSkillId": "NaughtyCat",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 17,
+      "wildLevelMax": 48
+    }
   },
   {
     "id": "NegativeKoala",
@@ -20734,7 +24649,28 @@
     "ranchDrops": [
       "Venom"
     ],
-    "partnerSkillId": "NegativeKoala"
+    "partnerSkillId": "NegativeKoala",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 24
+    }
   },
   {
     "id": "NegativeOctopus",
@@ -20826,7 +24762,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NegativeOctopus"
+    "partnerSkillId": "NegativeOctopus",
+    "friendshipGrowth": {
+      "hp": 6,
+      "shotAttack": 4.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 62
+    }
   },
   {
     "id": "NegativeOctopus_Neutral",
@@ -20911,7 +24870,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NegativeOctopus_Neutral"
+    "partnerSkillId": "NegativeOctopus_Neutral",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 4.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 24,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "NightBlueHorse",
@@ -21051,7 +25033,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NightBlueHorse"
+    "partnerSkillId": "NightBlueHorse",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "NightBlueHorse_Neutral",
@@ -21198,7 +25202,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NightBlueHorse_Neutral"
+    "partnerSkillId": "NightBlueHorse_Neutral",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 74,
+      "wildLevelMax": 76
+    }
   },
   {
     "id": "NightFox",
@@ -21282,7 +25306,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NightFox"
+    "partnerSkillId": "NightFox",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 19
+    }
   },
   {
     "id": "NightLady",
@@ -21359,7 +25405,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NightLady"
+    "partnerSkillId": "NightLady",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "raid_egg"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "NightLady_Dark",
@@ -21443,7 +25506,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "NightLady_Dark"
+    "partnerSkillId": "NightLady_Dark",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "raid_egg"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "OctopusGirl",
@@ -21528,7 +25607,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "OctopusGirl"
+    "partnerSkillId": "OctopusGirl",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 10,
+      "wildLevelMax": 62
+    }
   },
   {
     "id": "OctopusGirl_Neutral",
@@ -21613,7 +25715,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "OctopusGirl_Neutral"
+    "partnerSkillId": "OctopusGirl_Neutral",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "OniGhostGirl",
@@ -21704,7 +25827,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "OniGhostGirl"
+    "partnerSkillId": "OniGhostGirl",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "PandaGirl",
@@ -21781,7 +25925,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PandaGirl"
+    "partnerSkillId": "PandaGirl",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 1.9,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 28,
+      "wildLevelMax": 68
+    }
   },
   {
     "id": "Penguin",
@@ -21866,7 +26031,32 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Penguin"
+    "partnerSkillId": "Penguin",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "Penguin_Electric",
@@ -21951,7 +26141,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Penguin_Electric"
+    "partnerSkillId": "Penguin_Electric",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 0.9,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "PinkCat",
@@ -22028,7 +26239,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PinkCat"
+    "partnerSkillId": "PinkCat",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.5,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "PinkLizard",
@@ -22133,7 +26367,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PinkLizard"
+    "partnerSkillId": "PinkLizard",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 42
+    }
   },
   {
     "id": "PinkRabbit",
@@ -22231,7 +26486,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PinkRabbit"
+    "partnerSkillId": "PinkRabbit",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 24
+    }
   },
   {
     "id": "PinkRabbit_Grass",
@@ -22329,7 +26607,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PinkRabbit_Grass"
+    "partnerSkillId": "PinkRabbit_Grass",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.9,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 18,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "PlantSlime",
@@ -22414,7 +26715,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PlantSlime"
+    "partnerSkillId": "PlantSlime",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.3,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "PlantSlime_Flower",
@@ -22506,7 +26829,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PlantSlime_Flower"
+    "partnerSkillId": "PlantSlime_Flower",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.3,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 4
+    }
   },
   {
     "id": "Plesiosaur",
@@ -22675,7 +27017,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Plesiosaur"
+    "partnerSkillId": "Plesiosaur",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 2.7,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "PoseidonOrca",
@@ -22773,7 +27136,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PoseidonOrca"
+    "partnerSkillId": "PoseidonOrca",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "PurpleSpider",
@@ -22857,7 +27236,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "PurpleSpider"
+    "partnerSkillId": "PurpleSpider",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "QueenBee",
@@ -22941,7 +27343,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "QueenBee"
+    "partnerSkillId": "QueenBee",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 34,
+      "wildLevelMax": 39
+    }
   },
   {
     "id": "RaijinDaughter",
@@ -23025,7 +27448,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RaijinDaughter"
+    "partnerSkillId": "RaijinDaughter",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "RaijinDaughter_Water",
@@ -23117,7 +27563,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RaijinDaughter_Water"
+    "partnerSkillId": "RaijinDaughter_Water",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.3,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 50,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "RedArmorBird",
@@ -23243,7 +27712,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RedArmorBird"
+    "partnerSkillId": "RedArmorBird",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "RedFlowerBird",
@@ -23327,7 +27818,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RedFlowerBird"
+    "partnerSkillId": "RedFlowerBird",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "RobinHood",
@@ -23411,7 +27924,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RobinHood"
+    "partnerSkillId": "RobinHood",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 22,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "RobinHood_Ground",
@@ -23496,7 +28031,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RobinHood_Ground"
+    "partnerSkillId": "RobinHood_Ground",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "RockBeast",
@@ -23587,7 +28144,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RockBeast"
+    "partnerSkillId": "RockBeast",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 50
+    }
   },
   {
     "id": "RockBeast_Ice",
@@ -23678,7 +28255,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "RockBeast_Ice"
+    "partnerSkillId": "RockBeast_Ice",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.1,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 68,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "Ronin",
@@ -23762,7 +28360,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Ronin"
+    "partnerSkillId": "Ronin",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 1.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 25,
+      "wildLevelMax": 59
+    }
   },
   {
     "id": "Ronin_Dark",
@@ -23854,7 +28475,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Ronin_Dark"
+    "partnerSkillId": "Ronin_Dark",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 1.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 46,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "SaintCentaur",
@@ -23945,7 +28587,25 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SaintCentaur"
+    "partnerSkillId": "SaintCentaur",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.7,
+      "defense": 1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 60,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "SakuraSaurus",
@@ -24085,7 +28745,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SakuraSaurus"
+    "partnerSkillId": "SakuraSaurus",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 23,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SakuraSaurus_Water",
@@ -24226,7 +28907,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SakuraSaurus_Water"
+    "partnerSkillId": "SakuraSaurus_Water",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SamuraiDog",
@@ -24303,7 +29005,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SamuraiDog"
+    "partnerSkillId": "SamuraiDog",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 2,
+      "wildLevelMax": 4
+    }
   },
   {
     "id": "ScorpionMan",
@@ -24381,7 +29103,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ScorpionMan"
+    "partnerSkillId": "ScorpionMan",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 48,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "ScorpionMan_Electric",
@@ -24459,7 +29201,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ScorpionMan_Electric"
+    "partnerSkillId": "ScorpionMan_Electric",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 1.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 70
+    }
   },
   {
     "id": "Sekhmet",
@@ -24599,7 +29361,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Sekhmet"
+    "partnerSkillId": "Sekhmet",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 37,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Serpent",
@@ -24678,7 +29461,30 @@
     "ranchDrops": [
       "Leather"
     ],
-    "partnerSkillId": "Serpent"
+    "partnerSkillId": "Serpent",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 12,
+      "wildLevelMax": 35
+    }
   },
   {
     "id": "Serpent_Ground",
@@ -24762,7 +29568,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Serpent_Ground"
+    "partnerSkillId": "Serpent_Ground",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 63
+    }
   },
   {
     "id": "SharkKid",
@@ -24839,7 +29668,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SharkKid"
+    "partnerSkillId": "SharkKid",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "SharkKid_Fire",
@@ -24916,7 +29766,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SharkKid_Fire"
+    "partnerSkillId": "SharkKid_Fire",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.9,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 39
+    }
   },
   {
     "id": "SheepBall",
@@ -25002,7 +29875,30 @@
     "ranchDrops": [
       "Wool"
     ],
-    "partnerSkillId": "SheepBall"
+    "partnerSkillId": "SheepBall",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.5,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "SifuDog",
@@ -25079,7 +29975,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SifuDog"
+    "partnerSkillId": "SifuDog",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 51,
+      "wildLevelMax": 56
+    }
   },
   {
     "id": "SkyDragon",
@@ -25205,7 +30122,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SkyDragon"
+    "partnerSkillId": "SkyDragon",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SkyDragon_Grass",
@@ -25360,7 +30300,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SkyDragon_Grass"
+    "partnerSkillId": "SkyDragon_Grass",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 45,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SleeveRabbit",
@@ -25437,7 +30398,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SleeveRabbit"
+    "partnerSkillId": "SleeveRabbit",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "SmallArmadillo",
@@ -25528,7 +30511,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SmallArmadillo"
+    "partnerSkillId": "SmallArmadillo",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "SmallYeti",
@@ -25612,7 +30617,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SmallYeti"
+    "partnerSkillId": "SmallYeti",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "SnakeGirl",
@@ -25759,7 +30784,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SnakeGirl"
+    "partnerSkillId": "SnakeGirl",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.1,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "SnowPeafowl",
@@ -25836,7 +30880,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SnowPeafowl"
+    "partnerSkillId": "SnowPeafowl",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.5,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 39,
+      "wildLevelMax": 68
+    }
   },
   {
     "id": "SnowTigerBeastman",
@@ -26039,7 +31105,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SnowTigerBeastman"
+    "partnerSkillId": "SnowTigerBeastman",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 1.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SoldierBee",
@@ -26118,7 +31201,30 @@
     "ranchDrops": [
       "Honey"
     ],
-    "partnerSkillId": "SoldierBee"
+    "partnerSkillId": "SoldierBee",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.9,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 34
+    }
   },
   {
     "id": "StuffedShark",
@@ -26209,7 +31315,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "StuffedShark"
+    "partnerSkillId": "StuffedShark",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "StuffedShark_Fire",
@@ -26301,7 +31428,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "StuffedShark_Fire"
+    "partnerSkillId": "StuffedShark_Fire",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 2.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": null,
+      "wildLevelMax": null
+    }
   },
   {
     "id": "SumoDog",
@@ -26385,7 +31532,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SumoDog"
+    "partnerSkillId": "SumoDog",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 2.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 53,
+      "wildLevelMax": 56
+    }
   },
   {
     "id": "Suzaku",
@@ -26511,7 +31678,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Suzaku"
+    "partnerSkillId": "Suzaku",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Suzaku_Water",
@@ -26637,7 +31825,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Suzaku_Water"
+    "partnerSkillId": "Suzaku_Water",
+    "friendshipGrowth": {
+      "hp": 2.8,
+      "shotAttack": 2.3,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "SweetsSheep",
@@ -26723,7 +31931,29 @@
     "ranchDrops": [
       "Sweet"
     ],
-    "partnerSkillId": "SweetsSheep"
+    "partnerSkillId": "SweetsSheep",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 9,
+      "wildLevelMax": 19
+    }
   },
   {
     "id": "SweetsSheep_Ground",
@@ -26809,7 +32039,26 @@
     "ranchDrops": [
       "Sweet_Caramel"
     ],
-    "partnerSkillId": "SweetsSheep_Ground"
+    "partnerSkillId": "SweetsSheep_Ground",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 60
+    }
   },
   {
     "id": "SwordCutlassfish",
@@ -26893,7 +32142,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SwordCutlassfish"
+    "partnerSkillId": "SwordCutlassfish",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 2.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "SwordCutlassfish_Fire",
@@ -27041,7 +32311,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "SwordCutlassfish_Fire"
+    "partnerSkillId": "SwordCutlassfish_Fire",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "fishing",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "TentacleTurtle",
@@ -27125,7 +32415,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "TentacleTurtle"
+    "partnerSkillId": "TentacleTurtle",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.5,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "fishing",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 5,
+      "wildLevelMax": 39
+    }
   },
   {
     "id": "TentacleTurtle_Ground",
@@ -27210,7 +32524,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "TentacleTurtle_Ground"
+    "partnerSkillId": "TentacleTurtle_Ground",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 3.1,
+      "defense": 1.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "fishing",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 48
+    }
   },
   {
     "id": "ThiefBird",
@@ -27357,7 +32693,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThiefBird"
+    "partnerSkillId": "ThiefBird",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.9,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 74,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "ThunderBird",
@@ -27483,7 +32838,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderBird"
+    "partnerSkillId": "ThunderBird",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.9,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 30,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "ThunderBird_Ice",
@@ -27616,7 +32994,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderBird_Ice"
+    "partnerSkillId": "ThunderBird_Ice",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.9,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "ThunderDog",
@@ -27693,7 +33091,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderDog"
+    "partnerSkillId": "ThunderDog",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 31,
+      "wildLevelMax": 58
+    }
   },
   {
     "id": "ThunderDog_Ice",
@@ -27826,7 +33246,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderDog_Ice"
+    "partnerSkillId": "ThunderDog_Ice",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 35,
+      "wildLevelMax": 77
+    }
   },
   {
     "id": "ThunderDragonMan",
@@ -28016,7 +33455,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderDragonMan"
+    "partnerSkillId": "ThunderDragonMan",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.3,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 74,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "ThunderFluffyBird",
@@ -28093,7 +33549,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "ThunderFluffyBird"
+    "partnerSkillId": "ThunderFluffyBird",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 63,
+      "wildLevelMax": 69
+    }
   },
   {
     "id": "TropicalOstrich",
@@ -28184,7 +33662,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "TropicalOstrich"
+    "partnerSkillId": "TropicalOstrich",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.1,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 50
+    }
   },
   {
     "id": "Umihebi",
@@ -28311,7 +33811,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Umihebi"
+    "partnerSkillId": "Umihebi",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.7,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Umihebi_Fire",
@@ -28452,7 +33973,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Umihebi_Fire"
+    "partnerSkillId": "Umihebi_Fire",
+    "friendshipGrowth": {
+      "hp": 2.5,
+      "shotAttack": 1.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 66,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "VenusFlytrap",
@@ -28536,7 +34077,26 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "VenusFlytrap"
+    "partnerSkillId": "VenusFlytrap",
+    "friendshipGrowth": {
+      "hp": 4.8,
+      "shotAttack": 2.9,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 45,
+      "wildLevelMax": 48
+    }
   },
   {
     "id": "VioletFairy",
@@ -28634,7 +34194,29 @@
       "TomatoSeeds",
       "WheatSeeds"
     ],
-    "partnerSkillId": "VioletFairy"
+    "partnerSkillId": "VioletFairy",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.5,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 20,
+      "wildLevelMax": 57
+    }
   },
   {
     "id": "VolcanicMonster",
@@ -28712,7 +34294,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "VolcanicMonster"
+    "partnerSkillId": "VolcanicMonster",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 50
+    }
   },
   {
     "id": "VolcanicMonster_Ice",
@@ -28790,7 +34394,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "VolcanicMonster_Ice"
+    "partnerSkillId": "VolcanicMonster_Ice",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 1.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 67
+    }
   },
   {
     "id": "VolcanoDragon",
@@ -28931,7 +34556,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "VolcanoDragon"
+    "partnerSkillId": "VolcanoDragon",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.5,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "VolcanoDragon_Ice",
@@ -29016,7 +34663,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "VolcanoDragon_Ice"
+    "partnerSkillId": "VolcanoDragon_Ice",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.5,
+      "defense": 1.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 78,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "WeaselDragon",
@@ -29157,7 +34824,31 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WeaselDragon"
+    "partnerSkillId": "WeaselDragon",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 3.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 11,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "WeaselDragon_Fire",
@@ -29298,7 +34989,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WeaselDragon_Fire"
+    "partnerSkillId": "WeaselDragon_Fire",
+    "friendshipGrowth": {
+      "hp": 4.5,
+      "shotAttack": 3.1,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Werewolf",
@@ -29375,7 +35088,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Werewolf"
+    "partnerSkillId": "Werewolf",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 14,
+      "wildLevelMax": 38
+    }
   },
   {
     "id": "Werewolf_Ice",
@@ -29452,7 +35186,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Werewolf_Ice"
+    "partnerSkillId": "Werewolf_Ice",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 2.3,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 40,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "WhiteAlienDragon",
@@ -29536,7 +35293,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteAlienDragon"
+    "partnerSkillId": "WhiteAlienDragon",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 1.7,
+      "defense": 1.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "field_boss"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 66
+    }
   },
   {
     "id": "WhiteDeer",
@@ -29690,7 +35463,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteDeer"
+    "partnerSkillId": "WhiteDeer",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.1,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 54,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "WhiteDeer_Dark",
@@ -29851,7 +35645,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteDeer_Dark"
+    "partnerSkillId": "WhiteDeer_Dark",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 1.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 79,
+      "wildLevelMax": 79
+    }
   },
   {
     "id": "WhiteMoth",
@@ -29937,7 +35751,30 @@
     "ranchDrops": [
       "Cloth2"
     ],
-    "partnerSkillId": "WhiteMoth"
+    "partnerSkillId": "WhiteMoth",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "WhiteMoth_Neutral",
@@ -30086,7 +35923,27 @@
     "ranchDrops": [
       "Cloth2"
     ],
-    "partnerSkillId": "WhiteMoth_Neutral"
+    "partnerSkillId": "WhiteMoth_Neutral",
+    "friendshipGrowth": {
+      "hp": 3.3,
+      "shotAttack": 2.9,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 75,
+      "wildLevelMax": 78
+    }
   },
   {
     "id": "WhiteShieldDragon",
@@ -30212,7 +36069,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteShieldDragon"
+    "partnerSkillId": "WhiteShieldDragon",
+    "friendshipGrowth": {
+      "hp": 3,
+      "shotAttack": 2.1,
+      "defense": 1.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 59,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "WhiteTiger",
@@ -30289,7 +36167,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteTiger"
+    "partnerSkillId": "WhiteTiger",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.5,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 49
+    }
   },
   {
     "id": "WhiteTiger_Ground",
@@ -30366,7 +36266,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WhiteTiger_Ground"
+    "partnerSkillId": "WhiteTiger_Ground",
+    "friendshipGrowth": {
+      "hp": 4,
+      "shotAttack": 2.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "dungeon",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 56,
+      "wildLevelMax": 64
+    }
   },
   {
     "id": "WindChimes",
@@ -30450,7 +36372,30 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WindChimes"
+    "partnerSkillId": "WindChimes",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.7,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "cage",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 9,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "WindChimes_Ice",
@@ -30534,7 +36479,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WindChimes_Ice"
+    "partnerSkillId": "WindChimes_Ice",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.3,
+      "defense": 3.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "cage",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 32,
+      "wildLevelMax": 40
+    }
   },
   {
     "id": "WingGolem",
@@ -30716,7 +36681,28 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WingGolem"
+    "partnerSkillId": "WingGolem",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.1,
+      "defense": 1.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 55,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "WingGolem_Fire",
@@ -30863,7 +36849,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WingGolem_Fire"
+    "partnerSkillId": "WingGolem_Fire",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 1.9,
+      "defense": 1.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_unique",
+        "field_boss",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 65,
+      "wildLevelMax": 73
+    }
   },
   {
     "id": "WizardOwl",
@@ -30947,7 +36953,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "WizardOwl"
+    "partnerSkillId": "WizardOwl",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "recruit",
+        "wild_night"
+      ],
+      "wildLevelMin": 4,
+      "wildLevelMax": 22
+    }
   },
   {
     "id": "WoolFox",
@@ -31026,7 +37052,29 @@
     "ranchDrops": [
       "Wool"
     ],
-    "partnerSkillId": "WoolFox"
+    "partnerSkillId": "WoolFox",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1.3,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 1,
+      "wildLevelMax": 13
+    }
   },
   {
     "id": "YakushimaBoss001",
@@ -31103,7 +37151,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaBoss001"
+    "partnerSkillId": "YakushimaBoss001",
+    "friendshipGrowth": {
+      "hp": 3.5,
+      "shotAttack": 2.3,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 45,
+      "wildLevelMax": 45
+    }
   },
   {
     "id": "YakushimaBoss001_Small",
@@ -31180,7 +37245,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaBoss001_Small"
+    "partnerSkillId": "YakushimaBoss001_Small",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.1,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 35
+    }
   },
   {
     "id": "YakushimaMonster001",
@@ -31257,7 +37339,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001"
+    "partnerSkillId": "YakushimaMonster001",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "dungeon"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 35
+    }
   },
   {
     "id": "YakushimaMonster001_Blue",
@@ -31334,7 +37432,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001_Blue"
+    "partnerSkillId": "YakushimaMonster001_Blue",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 33,
+      "wildLevelMax": 35
+    }
   },
   {
     "id": "YakushimaMonster001_Pink",
@@ -31411,7 +37526,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001_Pink"
+    "partnerSkillId": "YakushimaMonster001_Pink",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "YakushimaMonster001_Purple",
@@ -31488,7 +37620,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001_Purple"
+    "partnerSkillId": "YakushimaMonster001_Purple",
+    "friendshipGrowth": {
+      "hp": 5.3,
+      "shotAttack": 3.7,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 41
+    }
   },
   {
     "id": "YakushimaMonster001_Rainbow",
@@ -31565,7 +37714,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001_Rainbow"
+    "partnerSkillId": "YakushimaMonster001_Rainbow",
+    "friendshipGrowth": {
+      "hp": 3.8,
+      "shotAttack": 2.7,
+      "defense": 2.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "YakushimaMonster001_Red",
@@ -31642,7 +37808,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster001_Red"
+    "partnerSkillId": "YakushimaMonster001_Red",
+    "friendshipGrowth": {
+      "hp": 5.5,
+      "shotAttack": 3.5,
+      "defense": 3.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 41
+    }
   },
   {
     "id": "YakushimaMonster002",
@@ -31719,7 +37902,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster002"
+    "partnerSkillId": "YakushimaMonster002",
+    "friendshipGrowth": {
+      "hp": 4.3,
+      "shotAttack": 2.3,
+      "defense": 2.9,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "YakushimaMonster003",
@@ -31796,7 +37996,23 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster003"
+    "partnerSkillId": "YakushimaMonster003",
+    "friendshipGrowth": {
+      "hp": 5.8,
+      "shotAttack": 3.5,
+      "defense": 3.3,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "dungeon"
+      ],
+      "wildLevelMin": 36,
+      "wildLevelMax": 41
+    }
   },
   {
     "id": "YakushimaMonster003_Purple",
@@ -31873,7 +38089,24 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "YakushimaMonster003_Purple"
+    "partnerSkillId": "YakushimaMonster003_Purple",
+    "friendshipGrowth": {
+      "hp": 5,
+      "shotAttack": 3.3,
+      "defense": 2.7,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_unique",
+        "dungeon"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 44
+    }
   },
   {
     "id": "Yeti",
@@ -32013,7 +38246,29 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Yeti"
+    "partnerSkillId": "Yeti",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 3.3,
+      "defense": 2.5,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "dungeon",
+        "merchant",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 42,
+      "wildLevelMax": 80
+    }
   },
   {
     "id": "Yeti_Grass",
@@ -32167,6 +38422,27 @@
       }
     ],
     "ranchDrops": [],
-    "partnerSkillId": "Yeti_Grass"
+    "partnerSkillId": "Yeti_Grass",
+    "friendshipGrowth": {
+      "hp": 2,
+      "shotAttack": 3.3,
+      "defense": 2.1,
+      "craftSpeed": 0
+    },
+    "captureRateCorrect": 1,
+    "expRatio": 1,
+    "firstDefeatRewardItemId": null,
+    "acquisition": {
+      "sources": [
+        "breeding_mutation",
+        "breeding_standard",
+        "field_boss",
+        "recruit",
+        "wild_day",
+        "wild_night"
+      ],
+      "wildLevelMin": 38,
+      "wildLevelMax": 80
+    }
   }
 ]

@@ -21,6 +21,7 @@ public sealed class AtomicDatasetPublisher
     public const string ActiveSkillsFileName = "active-skills.json";
     public const string PartnerSkillsFileName = "partner-skills.json";
     public const string ItemsFileName = "items.json";
+    public const string ProgressionFileName = "progression.json";
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
@@ -74,6 +75,7 @@ public sealed class AtomicDatasetPublisher
         var activeSkillsJson = JsonSerializer.Serialize(dataset.ActiveSkills, JsonDefaults.PrettyUtf8) + "\n";
         var partnerSkillsJson = JsonSerializer.Serialize(dataset.PartnerSkills, JsonDefaults.PrettyUtf8) + "\n";
         var itemsJson = JsonSerializer.Serialize(dataset.Items, JsonDefaults.PrettyUtf8) + "\n";
+        var progressionJson = JsonSerializer.Serialize(dataset.Progression, JsonDefaults.PrettyUtf8) + "\n";
 
         var counts = DatasetValidator.ComputeCounts(dataset);
         var modules = new SortedDictionary<string, ModuleManifestEntry>(StringComparer.Ordinal)
@@ -84,6 +86,7 @@ public sealed class AtomicDatasetPublisher
             ["pals"] = new ModuleManifestEntry(PalsFileName, dataset.Pals.Count, ComputeSha256(palsJson)),
             ["partnerSkills"] = new ModuleManifestEntry(PartnerSkillsFileName, dataset.PartnerSkills.Count, ComputeSha256(partnerSkillsJson)),
             ["passives"] = new ModuleManifestEntry(PassivesFileName, dataset.Passives.Count, ComputeSha256(passivesJson)),
+            ["progression"] = new ModuleManifestEntry(ProgressionFileName, dataset.Progression.LabResearch.Count, ComputeSha256(progressionJson)),
         };
 
         var manifest = new ManifestDocument(
@@ -114,6 +117,7 @@ public sealed class AtomicDatasetPublisher
             (ActiveSkillsFileName, activeSkillsJson),
             (PartnerSkillsFileName, partnerSkillsJson),
             (ItemsFileName, itemsJson),
+            (ProgressionFileName, progressionJson),
             (ManifestFileName, manifestJson),
         };
 

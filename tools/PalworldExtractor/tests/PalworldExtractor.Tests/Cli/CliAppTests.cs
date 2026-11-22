@@ -119,6 +119,7 @@ public sealed class CliAppTests : IDisposable
         Assert.True(File.Exists(Path.Combine(outputDir, "active-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "partner-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "items.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "progression.json")));
 
         // Simulate a regression by inflating previous manifest count above 8
         var manifestPath = Path.Combine(outputDir, "manifest.json");

@@ -16,6 +16,7 @@ internal static class PartnerSkillExtractor
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> partnerSkillParamRows,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> passiveSkillRows,
         IReadOnlyDictionary<string, string> canonicalItemIds,
+        IReadOnlyDictionary<string, TechUnlockInfo> techUnlocksByItemId,
         IReadOnlyList<AssetExportData> gliderComponentExports)
     {
         var gliderPalIds = ExtractGliderPalIds(gliderComponentExports);
@@ -58,6 +59,22 @@ internal static class PartnerSkillExtractor
             var mountType = ClassifyMountType(pal, bpInfo, isGlider);
             // Only rideable mounts with a Pal Gear unlock require a saddle; non-mount Pal Gear represents weapons/harnesses/gloves.
             var requiresSaddle = bpInfo.CanRide && restrictionItems.Count > 0;
+            int? saddleUnlockLevel = null;
+            if (restrictionItems.Count > 0)
+            {
+                var levels = new List<int>(restrictionItems.Count);
+                foreach (var gearId in restrictionItems)
+                {
+                    if (!techUnlocksByItemId.TryGetValue(gearId, out var unlock))
+                    {
+                        throw new InvalidDataException($"夥伴技能 {skillId} 的裝備道具 {gearId} 在 DT_TechnologyRecipeUnlock 中找不到對應科技解鎖設定。");
+                    }
+
+                    levels.Add(unlock.Level);
+                }
+
+                saddleUnlockLevel = levels.Min();
+            }
 
             var tags = DeriveUtilityTags(
                 pal,
@@ -78,6 +95,7 @@ internal static class PartnerSkillExtractor
                 MovementType: bpInfo.MovementType,
                 IsHoverWater: bpInfo.IsHoverWater,
                 RequiresSaddle: requiresSaddle,
+                SaddleUnlockLevel: saddleUnlockLevel,
                 RestrictionItemIds: restrictionItems,
                 ActiveSkillName: activeSkillName,
                 ActiveSkillWazaId: activeSkillWazaId,

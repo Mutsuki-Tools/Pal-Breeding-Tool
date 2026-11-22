@@ -15,7 +15,9 @@ internal static class PalItemExtractor
         BreedingDocument breeding,
         IReadOnlyList<PassiveSkillRecord> passives,
         ActiveSkillsDocument activeSkills,
-        IReadOnlyList<PartnerSkillRecord> partnerSkills)
+        IReadOnlyList<PartnerSkillRecord> partnerSkills,
+        ProgressionDocument progression,
+        IReadOnlyDictionary<string, TechUnlockInfo> techUnlocksByItemId)
     {
         var implementedWorkSet = new HashSet<string>(CoreSchemaConstants.ImplementedWorkSuitabilities, StringComparer.Ordinal);
 
@@ -54,6 +56,11 @@ internal static class PalItemExtractor
             }
 
             Register(pal.Egg.ItemId, "pal_egg");
+
+            if (!string.IsNullOrWhiteSpace(pal.FirstDefeatRewardItemId))
+            {
+                Register(pal.FirstDefeatRewardItemId, "first_defeat_reward");
+            }
         }
 
         // 2. Mutation egg items if present in DT_ItemDataTable (e.g. PalEgg_MutationPal_01..05)
@@ -122,6 +129,22 @@ internal static class PalItemExtractor
             }
         }
 
+        // 8. Progression items: Pal souls, elemental awakening items, IV talent fruits
+        foreach (var soulRank in progression.PalSoulUpgrades)
+        {
+            Register(soulRank.RequiredItemId, "pal_soul");
+        }
+
+        foreach (var awakening in progression.AwakeningItems)
+        {
+            Register(awakening.ItemId, "awakening_item");
+        }
+
+        foreach (var fruit in progression.TalentUpFruits)
+        {
+            Register(fruit.ItemId, "talent_fruit");
+        }
+
         // Build deterministic ItemRecord list
         var items = new List<ItemRecord>(categoriesByItem.Count);
         foreach (var (itemId, categories) in categoriesByItem)
@@ -147,6 +170,8 @@ internal static class PalItemExtractor
             var isConsumable = !GetBool(fields, "bNotConsumed") &&
                 typeA is "Consume" or "Food";
 
+            techUnlocksByItemId.TryGetValue(itemId, out var techUnlock);
+
             items.Add(new ItemRecord(
                 Id: itemId,
                 TypeA: typeA,
@@ -163,7 +188,8 @@ internal static class PalItemExtractor
                 WazaId: wazaId,
                 PassiveSkillId: passiveSkillId,
                 WorkSuitability: workSuitability,
-                IsConsumable: isConsumable));
+                IsConsumable: isConsumable,
+                TechUnlock: techUnlock));
         }
 
         items.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));

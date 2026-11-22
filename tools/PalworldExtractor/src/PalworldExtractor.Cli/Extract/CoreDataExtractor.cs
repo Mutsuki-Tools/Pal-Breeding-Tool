@@ -18,6 +18,25 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
     private const string WazaMasterLevelTableName = "DT_WazaMasterLevel";
     private const string PartnerSkillTableName = "DT_PartnerSkill";
     private const string PartnerSkillParamTableName = "DT_PartnerSkillParameter";
+    private const string CharacterUpgradeTableName = "DT_CharacterUpgradeMasterDataTable";
+    private const string FriendshipRankTableName = "DT_FriendshipRankTable";
+    private const string AwakeningItemTableName = "DT_PalAwakeningItemElement";
+    private const string TalentUpItemTableName = "DT_TalentUpItem";
+    private const string ExpTableName = "DT_PalExpTable_V1";
+    private const string LabResearchTableName = "DT_LabResearchDataTable";
+    private const string TechnologyUnlockTableName = "DT_TechnologyRecipeUnlock";
+    private const string PaldexDistributionTableName = "DT_PaldexDistributionData";
+    private const string WildSpawnerTableName = "DT_PalWildSpawner";
+    private const string BossSpawnerLocationTableName = "DT_BossSpawnerLoactionData";
+    private const string DungeonEnemySpawnTableName = "DT_DungeonEnemySpawnDataTable";
+    private const string FishingSpotPalSpawnerTableName = "DT_PalFishingSpotPalSpawnerDataTable";
+    private const string FishPondLotteryTableName = "DT_PalFishPondLotteryDataTable";
+    private const string FishingSpotLotteryTableName = "DT_PalFishingSpotLotteryDataTable";
+    private const string FishShadowTableName = "DT_PalFishShadowDataTable";
+    private const string RaidBossTableName = "DT_PalRaidBoss";
+    private const string CapturedCagePalTableName = "DT_CapturedCagePal";
+    private const string PalShopCreateTableName = "DT_PalShopCreateData";
+    private const string PalRecruitTableName = "DT_PalRecruitDataTable";
     private const string BreedingItemEffectAssetName = "DA_BreedingItemEffectData";
     private const string GameSettingAssetName = "BP_PalGameSetting";
     private const string GliderComponentAssetName = "BP_GliderComponent";
@@ -41,6 +60,12 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         "WalkSpeed",
         "RunSpeed",
         "Stamina",
+        "Friendship_HP",
+        "Friendship_ShotAttack",
+        "Friendship_Defense",
+        "Friendship_CraftSpeed",
+        "CaptureRateCorrect",
+        "ExpRatio",
     ];
 
     public ExtractedCoreDataset Extract(string? buildId = null, string? gameVersionOverride = null)
@@ -69,6 +94,25 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         var wazaMasterLevelRows = ReadRequiredTable(uassetFiles, WazaMasterLevelTableName);
         var partnerSkillRows = ReadRequiredTable(uassetFiles, PartnerSkillTableName);
         var partnerSkillParamRows = ReadRequiredTable(uassetFiles, PartnerSkillParamTableName, structured: true);
+        var characterUpgradeRows = ReadRequiredTable(uassetFiles, CharacterUpgradeTableName);
+        var friendshipRankRows = ReadRequiredTable(uassetFiles, FriendshipRankTableName);
+        var awakeningItemRows = ReadRequiredTable(uassetFiles, AwakeningItemTableName);
+        var talentUpItemRows = ReadRequiredTable(uassetFiles, TalentUpItemTableName);
+        var expTableRows = ReadRequiredTable(uassetFiles, ExpTableName);
+        var labResearchRows = ReadRequiredTable(uassetFiles, LabResearchTableName);
+        var techUnlockRows = ReadRequiredTable(uassetFiles, TechnologyUnlockTableName, structured: true);
+        var paldexDistributionRows = ReadRequiredTable(uassetFiles, PaldexDistributionTableName, structured: true);
+        var wildSpawnerRows = ReadRequiredTable(uassetFiles, WildSpawnerTableName);
+        var bossSpawnerLocationRows = ReadRequiredTable(uassetFiles, BossSpawnerLocationTableName);
+        var dungeonEnemySpawnRows = ReadRequiredTable(uassetFiles, DungeonEnemySpawnTableName);
+        var fishingSpotPalSpawnerRows = ReadRequiredTable(uassetFiles, FishingSpotPalSpawnerTableName, structured: true);
+        var fishPondLotteryRows = ReadRequiredTable(uassetFiles, FishPondLotteryTableName);
+        var fishingSpotLotteryRows = TryReadOptionalTable(uassetFiles, FishingSpotLotteryTableName);
+        var fishShadowRows = TryReadOptionalTable(uassetFiles, FishShadowTableName);
+        var raidBossRows = ReadRequiredTable(uassetFiles, RaidBossTableName, structured: true);
+        var capturedCageRows = ReadRequiredTable(uassetFiles, CapturedCagePalTableName);
+        var palShopRows = ReadRequiredTable(uassetFiles, PalShopCreateTableName, structured: true);
+        var palRecruitIndexRows = ReadRequiredTable(uassetFiles, PalRecruitTableName, structured: true);
 
         var breedingItemEffectExports = ReadRequiredAssetExports(uassetFiles, BreedingItemEffectAssetName);
         var gameSettingExports = ReadRequiredAssetExports(uassetFiles, GameSettingAssetName);
@@ -115,6 +159,42 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         var lotteryItemsByField = BuildItemLotteryLookup(itemLotteryRows, canonicalItemIds);
         var bpExportsCache = new Dictionary<string, AssetExportsReadResult>(StringComparer.OrdinalIgnoreCase);
 
+        var breedingCapabilities = playableRows
+            .Select(row =>
+            {
+                var combiRank = GetRequiredInt(row.Fields, "CombiRank", row.RowKey);
+                var ignoreCombi = GetBool(row.Fields, "IgnoreCombi");
+                var isBreedable = combiRank > 0 && combiRank < 9999;
+                var isStandardBreedable = isBreedable && !ignoreCombi && !uniqueOnlyChildren.Contains(row.RowKey);
+                return new PalBreedingCapability(row.RowKey, combiRank, ignoreCombi, isBreedable, isStandardBreedable);
+            })
+            .ToList();
+        var capabilityByPalId = breedingCapabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
+
+        var acquisitionTables = new PalAcquisitionTables(
+            MonsterRows: monsterRows,
+            PaldexDistributionRows: paldexDistributionRows,
+            WildSpawnerRows: wildSpawnerRows,
+            BossSpawnerLocationRows: bossSpawnerLocationRows,
+            DungeonEnemySpawnRows: dungeonEnemySpawnRows,
+            FishingSpotPalSpawnerRows: fishingSpotPalSpawnerRows,
+            FishPondLotteryRows: fishPondLotteryRows,
+            FishingSpotLotteryRows: fishingSpotLotteryRows,
+            FishShadowRows: fishShadowRows,
+            RaidBossRows: raidBossRows,
+            CapturedCageRows: capturedCageRows,
+            PalShopRows: palShopRows,
+            PalRecruitIndexRows: palRecruitIndexRows);
+
+        var acquisitionByPal = PalAcquisitionExtractor.Extract(
+            reader,
+            uassetFiles,
+            mountedSet,
+            breedingCapabilities,
+            uniqueCombos,
+            acquisitionTables,
+            notes);
+
         // 5. Build PalRecord list (sorted deterministically by Id)
         var pals = new List<PalRecord>(playableRows.Count);
         foreach (var (rowKey, internalIndex, fields) in playableRows)
@@ -125,10 +205,11 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             var isInPaldeck = zukanIndex > 0;
             var zukanSuffix = NormalizeOptionalString(GetString(fields, "ZukanIndexSuffix")) ?? string.Empty;
             var overrideNameTextId = NormalizeOptionalString(GetString(fields, "OverrideNameTextID"));
-            var combiRank = GetRequiredInt(fields, "CombiRank", rowKey);
-            var ignoreCombi = GetBool(fields, "IgnoreCombi");
-            var isBreedable = combiRank > 0 && combiRank < 9999;
-            var isStandardBreedable = isBreedable && !ignoreCombi && !uniqueOnlyChildren.Contains(rowKey);
+            var breedingCap = capabilityByPalId[rowKey];
+            var combiRank = breedingCap.CombiRank;
+            var ignoreCombi = breedingCap.IgnoreCombi;
+            var isBreedable = breedingCap.IsBreedable;
+            var isStandardBreedable = breedingCap.IsStandardBreedable;
 
             var elements = ExtractElements(fields);
             var primaryElement = elements.Count > 0 ? elements[0] : "Normal";
@@ -149,6 +230,23 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             {
                 throw new InvalidDataException($"帕魯 {rowKey} 缺少必填欄位 Size。");
             }
+
+            var rawFirstDefeatReward = NormalizeOptionalString(GetString(fields, "FirstDefeatRewardItemID"));
+            string? firstDefeatRewardItemId = null;
+            if (rawFirstDefeatReward is not null &&
+                canonicalItemIds.TryGetValue(rawFirstDefeatReward, out var canonicalRewardId))
+            {
+                firstDefeatRewardItemId = canonicalRewardId;
+            }
+
+            var friendshipGrowth = new PalFriendshipGrowth(
+                Hp: Math.Round(GetRequiredDouble(fields, "Friendship_HP", rowKey), 4),
+                ShotAttack: Math.Round(GetRequiredDouble(fields, "Friendship_ShotAttack", rowKey), 4),
+                Defense: Math.Round(GetRequiredDouble(fields, "Friendship_Defense", rowKey), 4),
+                CraftSpeed: Math.Round(GetRequiredDouble(fields, "Friendship_CraftSpeed", rowKey), 4));
+            var captureRateCorrect = Math.Round(GetRequiredDouble(fields, "CaptureRateCorrect", rowKey), 4);
+            var expRatio = Math.Round(GetRequiredDouble(fields, "ExpRatio", rowKey), 4);
+            var acquisition = acquisitionByPal[rowKey];
 
             pals.Add(new PalRecord(
                 Id: rowKey,
@@ -194,7 +292,12 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
                     Stamina: GetRequiredInt(fields, "Stamina", rowKey)),
                 DefeatDrops: defeatDrops,
                 RanchDrops: ranchDrops,
-                PartnerSkillId: partnerSkillId));
+                PartnerSkillId: partnerSkillId,
+                FriendshipGrowth: friendshipGrowth,
+                CaptureRateCorrect: captureRateCorrect,
+                ExpRatio: expRatio,
+                FirstDefeatRewardItemId: firstDefeatRewardItemId,
+                Acquisition: acquisition));
         }
 
         pals.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
@@ -214,6 +317,8 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             monsterRows,
             playablePalIdSet);
 
+        var techUnlocksByItemId = TechnologyUnlockExtractor.ExtractByItemId(techUnlockRows, canonicalItemIds);
+
         var partnerSkills = PartnerSkillExtractor.Extract(
             reader,
             mountedSet,
@@ -225,6 +330,7 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             partnerSkillParamRows,
             passiveSkillRows,
             canonicalItemIds,
+            techUnlocksByItemId,
             gliderComponentExports);
 
         var partnerSkillWazaIds = partnerSkills
@@ -240,6 +346,20 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             pals,
             partnerSkillWazaIds);
 
+        var progressionTables = new ProgressionTables(
+            CharacterUpgradeRows: characterUpgradeRows,
+            FriendshipRankRows: friendshipRankRows,
+            AwakeningItemRows: awakeningItemRows,
+            TalentUpItemRows: talentUpItemRows,
+            ExpTableRows: expTableRows,
+            LabResearchRows: labResearchRows);
+
+        var progression = ProgressionExtractor.Extract(
+            gameSettingProps,
+            breedingRules.WorkSuitabilityMaxRank,
+            progressionTables,
+            canonicalItemIds);
+
         var items = PalItemExtractor.Extract(
             itemRows,
             canonicalItemIds,
@@ -248,9 +368,11 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             breeding,
             passives,
             activeSkills,
-            partnerSkills);
+            partnerSkills,
+            progression,
+            techUnlocksByItemId);
 
-        notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性功能，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear) 與帕魯性轉藥 (PalGenderReverse)。");
+        notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種屬性覺醒道具 (awakening_item) 與 3 種 IV 果實 (talent_fruit)。");
         notes.Add("DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。");
 
         return new ExtractedCoreDataset(
@@ -263,6 +385,7 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             ActiveSkills: activeSkills,
             PartnerSkills: partnerSkills,
             Items: items,
+            Progression: progression,
             Notes: notes);
     }
 
@@ -838,6 +961,23 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         }
 
         return result.Rows;
+    }
+
+    private IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>>? TryReadOptionalTable(
+        IReadOnlyList<string> uassetFiles,
+        string tableName,
+        bool structured = false)
+    {
+        var path = FindAssetPathByBaseName(uassetFiles, tableName);
+        if (path is null)
+        {
+            return null;
+        }
+
+        var result = structured
+            ? reader.ReadStructuredDataTable(path)
+            : reader.ReadDataTable(path);
+        return result.Succeeded ? result.Rows : null;
     }
 
     private IReadOnlyList<AssetExportData> ReadRequiredAssetExports(

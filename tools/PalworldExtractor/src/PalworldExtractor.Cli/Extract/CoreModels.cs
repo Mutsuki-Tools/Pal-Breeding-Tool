@@ -98,6 +98,41 @@ public static class CoreSchemaConstants
         "skill_fruit",
         "pal_egg",
         "pal_gear",
+        "pal_soul",
+        "awakening_item",
+        "talent_fruit",
+        "first_defeat_reward",
+    };
+
+    public static readonly IReadOnlySet<string> WorldAcquisitionSources = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "wild_day",
+        "wild_night",
+        "field_boss",
+        "dungeon",
+        "fishing",
+        "raid_egg",
+        "cage",
+        "merchant",
+        "recruit",
+    };
+
+    public static readonly IReadOnlySet<string> BreedingAcquisitionSources = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "breeding_standard",
+        "breeding_unique",
+        "breeding_mutation",
+    };
+
+    public static readonly IReadOnlySet<string> ValidAcquisitionSources = new HashSet<string>(
+        WorldAcquisitionSources.Concat(BreedingAcquisitionSources).Append("breeding_only"),
+        StringComparer.Ordinal);
+
+    public static readonly IReadOnlySet<string> ValidTalentTypes = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "HP",
+        "Attack",
+        "Defense",
     };
 }
 
@@ -134,6 +169,17 @@ public sealed record PalDefeatDrop(
     int MinQty,
     int MaxQty);
 
+public sealed record PalFriendshipGrowth(
+    double Hp,
+    double ShotAttack,
+    double Defense,
+    double CraftSpeed);
+
+public sealed record PalAcquisition(
+    IReadOnlyList<string> Sources,
+    int? WildLevelMin,
+    int? WildLevelMax);
+
 public sealed record PalRecord(
     string Id,
     string Tribe,
@@ -163,7 +209,12 @@ public sealed record PalRecord(
     PalMovement Movement,
     IReadOnlyList<PalDefeatDrop> DefeatDrops,
     IReadOnlyList<string> RanchDrops,
-    string? PartnerSkillId);
+    string? PartnerSkillId,
+    PalFriendshipGrowth FriendshipGrowth,
+    double CaptureRateCorrect,
+    double ExpRatio,
+    string? FirstDefeatRewardItemId,
+    PalAcquisition Acquisition);
 
 public sealed record EggRankThreshold(
     int MaxPalRarity,
@@ -266,4 +317,5 @@ public sealed record ExtractedCoreDataset(
     ActiveSkillsDocument ActiveSkills,
     IReadOnlyList<PartnerSkillRecord> PartnerSkills,
     IReadOnlyList<ItemRecord> Items,
+    ProgressionDocument Progression,
     IReadOnlyList<string> Notes);

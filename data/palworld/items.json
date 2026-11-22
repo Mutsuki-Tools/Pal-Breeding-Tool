@@ -17,7 +17,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Arrow",
@@ -38,7 +39,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 3,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Berries",
@@ -59,7 +67,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "BerrySeeds",
@@ -79,7 +88,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Bone",
@@ -100,7 +110,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Cake",
@@ -121,7 +132,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Cake02",
@@ -141,7 +153,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": {
+      "level": 30,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Cake03",
@@ -161,7 +180,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": {
+      "level": 47,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Cake04",
@@ -181,7 +207,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": {
+      "level": 60,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Cake05",
@@ -201,7 +234,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": {
+      "level": 74,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "CarbonFiber",
@@ -221,7 +261,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 35,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Carrot",
@@ -241,7 +288,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "CarrotSeeds",
@@ -262,7 +310,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "CaveMushroom",
@@ -282,7 +331,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Chromium",
@@ -302,7 +352,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Cloth",
@@ -322,7 +373,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 4,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Cloth2",
@@ -343,7 +401,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 36,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Coal",
@@ -363,7 +428,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "CopperIngot",
@@ -383,7 +449,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "CopperOre",
@@ -403,7 +470,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "CrudeOil",
@@ -423,7 +491,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Diamond",
@@ -443,7 +512,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "DogCoin",
@@ -463,7 +533,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Eemerald",
@@ -483,7 +554,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Egg",
@@ -504,7 +576,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "ElectricOrgan",
@@ -525,7 +598,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "ExpBoost_04",
@@ -545,7 +619,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Fiber",
@@ -565,7 +640,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "FireOrgan",
@@ -586,7 +662,71 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
+  },
+  {
+    "id": "Fruit__defense_01",
+    "typeA": "Consume",
+    "typeB": "ConsumePalTalentUp",
+    "categories": [
+      "talent_fruit"
+    ],
+    "rarity": 4,
+    "rank": 4,
+    "price": 10,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "Fruit__defense_01",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "Fruit_attack_01",
+    "typeA": "Consume",
+    "typeB": "ConsumePalTalentUp",
+    "categories": [
+      "talent_fruit"
+    ],
+    "rarity": 4,
+    "rank": 4,
+    "price": 10,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "Fruit_attack_01",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "Fruit_hp_01",
+    "typeA": "Consume",
+    "typeB": "ConsumePalTalentUp",
+    "categories": [
+      "talent_fruit"
+    ],
+    "rarity": 4,
+    "rank": 4,
+    "price": 10,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "Fruit_hp_01",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Gunpowder2",
@@ -606,7 +746,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 21,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "Herbs",
@@ -626,7 +773,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Honey",
@@ -647,7 +795,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Horn",
@@ -667,7 +816,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "IceOrgan",
@@ -688,7 +838,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Leather",
@@ -709,7 +860,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "LettuceSeeds",
@@ -730,7 +882,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "ManganeseOre",
@@ -750,7 +903,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Meat_BerryGoat",
@@ -770,7 +924,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_Boar",
@@ -790,7 +945,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_ChickenPal",
@@ -810,7 +966,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_CowPal",
@@ -830,7 +987,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_Deer",
@@ -850,7 +1008,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_Eagle",
@@ -870,7 +1029,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_GrassMammoth",
@@ -890,7 +1050,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_IceCrocodile",
@@ -910,7 +1071,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_IceDeer",
@@ -930,7 +1092,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_JellyfishFairy",
@@ -950,7 +1113,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_JellyfishGhost",
@@ -970,7 +1134,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_Kelpie",
@@ -990,7 +1155,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_LazyCatfish",
@@ -1010,7 +1176,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_OctopusGirl",
@@ -1030,7 +1197,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_SakuraSaurus",
@@ -1050,7 +1218,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_SheepBall",
@@ -1070,7 +1239,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Meat_SwordCutlassFish",
@@ -1090,7 +1260,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "MeteorDrop",
@@ -1110,7 +1281,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Milk",
@@ -1131,7 +1303,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Money",
@@ -1152,7 +1325,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Mushroom",
@@ -1173,7 +1347,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Narcotic",
@@ -1193,7 +1368,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "NightStone",
@@ -1213,7 +1389,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "OnionSeeds",
@@ -1234,7 +1411,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Opium",
@@ -1254,7 +1432,155 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Dark",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Dark",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Dragon",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Dragon",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Electric",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Electric",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Fire",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Fire",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Grass",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Grass",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Ground",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Ground",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Ice",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Ice",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Dark",
@@ -1274,7 +1600,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Dragon",
@@ -1294,7 +1621,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Electric",
@@ -1314,7 +1642,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Fire",
@@ -1334,7 +1663,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Grass",
@@ -1354,7 +1684,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Ground",
@@ -1374,7 +1705,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Ice",
@@ -1394,7 +1726,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Neutral",
@@ -1414,7 +1747,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalAwakening_Material_Water",
@@ -1434,7 +1768,50 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Neutral",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Neutral",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
+  },
+  {
+    "id": "PalAwakening_Water",
+    "typeA": "Consume",
+    "typeB": "ConsumePalAwakening",
+    "categories": [
+      "awakening_item"
+    ],
+    "rarity": 3,
+    "rank": 10,
+    "price": 120000,
+    "weight": 1,
+    "maxStackCount": 9999,
+    "iconName": "PalAwakening_Water",
+    "overrideNameTextId": null,
+    "overrideDescriptionTextId": null,
+    "wazaId": null,
+    "passiveSkillId": null,
+    "workSuitability": null,
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalDarkParts",
@@ -1454,7 +1831,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dark_01",
@@ -1474,7 +1852,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dark_02",
@@ -1494,7 +1873,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dark_03",
@@ -1514,7 +1894,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dark_04",
@@ -1534,7 +1915,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dark_05",
@@ -1554,7 +1936,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dragon_04",
@@ -1574,7 +1957,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Dragon_05",
@@ -1594,7 +1978,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Earth_01",
@@ -1614,7 +1999,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Earth_02",
@@ -1634,7 +2020,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Earth_03",
@@ -1654,7 +2041,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Earth_04",
@@ -1674,7 +2062,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Earth_05",
@@ -1694,7 +2083,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Electricity_01",
@@ -1714,7 +2104,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Electricity_02",
@@ -1734,7 +2125,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Electricity_03",
@@ -1754,7 +2146,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Electricity_04",
@@ -1774,7 +2167,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Electricity_05",
@@ -1794,7 +2188,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Fire_01",
@@ -1814,7 +2209,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Fire_02",
@@ -1834,7 +2230,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Fire_03",
@@ -1854,7 +2251,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Fire_04",
@@ -1874,7 +2272,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Fire_05",
@@ -1894,7 +2293,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Ice_01",
@@ -1914,7 +2314,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Ice_02",
@@ -1934,7 +2335,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Ice_03",
@@ -1954,7 +2356,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Ice_04",
@@ -1974,7 +2377,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Ice_05",
@@ -1994,7 +2398,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Leaf_01",
@@ -2014,7 +2419,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Leaf_02",
@@ -2034,7 +2440,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Leaf_03",
@@ -2054,7 +2461,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Leaf_04",
@@ -2074,7 +2482,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Leaf_05",
@@ -2094,7 +2503,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_MutationPal_01",
@@ -2114,7 +2524,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_MutationPal_02",
@@ -2134,7 +2545,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_MutationPal_03",
@@ -2154,7 +2566,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_MutationPal_04",
@@ -2174,7 +2587,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_MutationPal_05",
@@ -2194,7 +2608,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Normal_01",
@@ -2214,7 +2629,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Normal_02",
@@ -2234,7 +2650,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Normal_03",
@@ -2254,7 +2671,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Normal_04",
@@ -2274,7 +2692,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Normal_05",
@@ -2294,7 +2713,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Water_01",
@@ -2314,7 +2734,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Water_02",
@@ -2334,7 +2755,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Water_03",
@@ -2354,7 +2776,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Water_04",
@@ -2374,7 +2797,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalEgg_Water_05",
@@ -2394,7 +2818,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalFluid",
@@ -2415,7 +2840,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalGenderReverse",
@@ -2435,7 +2861,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalItem_CaptainPenguin",
@@ -2455,7 +2882,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_CatMage",
@@ -2475,7 +2903,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_ColorfulBird",
@@ -2495,7 +2924,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_LizardMan",
@@ -2515,7 +2945,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_MopBaby",
@@ -2535,7 +2966,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_NegativeOctopus",
@@ -2555,7 +2987,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_PinkRabbit",
@@ -2575,7 +3008,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_PlantSlime",
@@ -2595,7 +3029,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalItem_RaijinDaughter",
@@ -2615,7 +3050,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalOil",
@@ -2636,7 +3072,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_AutoHPRegeneRate_Passive",
@@ -2656,7 +3093,8 @@
     "wazaId": null,
     "passiveSkillId": "AutoHPRegeneRate_Passive",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_CraftSpeed_up3",
@@ -2676,7 +3114,8 @@
     "wazaId": null,
     "passiveSkillId": "CraftSpeed_up3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_Deffence_up3",
@@ -2696,7 +3135,8 @@
     "wazaId": null,
     "passiveSkillId": "Deffence_up3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_MoveSpeed_up_3",
@@ -2716,7 +3156,8 @@
     "wazaId": null,
     "passiveSkillId": "MoveSpeed_up_3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_MutationPal_Babysitter",
@@ -2736,7 +3177,8 @@
     "wazaId": null,
     "passiveSkillId": "MutationPal_Babysitter",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_MutationPal_ExplosionResist",
@@ -2756,7 +3198,8 @@
     "wazaId": null,
     "passiveSkillId": "MutationPal_ExplosionResist",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_MutationPal_Immortal",
@@ -2776,7 +3219,8 @@
     "wazaId": null,
     "passiveSkillId": "MutationPal_Immortal",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_MutationPal_Mutant",
@@ -2796,7 +3240,8 @@
     "wazaId": null,
     "passiveSkillId": "MutationPal_Mutant",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3",
@@ -2816,7 +3261,8 @@
     "wazaId": null,
     "passiveSkillId": "PAL_ALLAttack_up3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_PAL_FullStomach_Down_3",
@@ -2836,7 +3282,8 @@
     "wazaId": null,
     "passiveSkillId": "PAL_FullStomach_Down_3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_PAL_Sanity_Down_3",
@@ -2856,7 +3303,8 @@
     "wazaId": null,
     "passiveSkillId": "PAL_Sanity_Down_3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_RideJumpCount_Increase2",
@@ -2876,7 +3324,8 @@
     "wazaId": null,
     "passiveSkillId": "RideJumpCount_Increase2",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_Stamina_Up_3",
@@ -2896,7 +3345,8 @@
     "wazaId": null,
     "passiveSkillId": "Stamina_Up_3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_SwimSpeed_up_3",
@@ -2916,7 +3366,8 @@
     "wazaId": null,
     "passiveSkillId": "SwimSpeed_up_3",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_Vampire",
@@ -2936,7 +3387,8 @@
     "wazaId": null,
     "passiveSkillId": "Vampire",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_ATK",
@@ -2956,7 +3408,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_ATK",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_ATK_DEF",
@@ -2976,7 +3429,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_ATK_DEF",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_CraftSpeed",
@@ -2996,7 +3450,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_CraftSpeed",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_DEF",
@@ -3016,7 +3471,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_DEF",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_FullStomach",
@@ -3036,7 +3492,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_FullStomach",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_MoveSpeed",
@@ -3056,7 +3513,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_MoveSpeed",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Consumable_WorldTree_Sanity",
@@ -3076,7 +3534,8 @@
     "wazaId": null,
     "passiveSkillId": "WorldTree_Sanity",
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_CoolTimeReduction_Up_1",
@@ -3096,7 +3555,8 @@
     "wazaId": null,
     "passiveSkillId": "CoolTimeReduction_Up_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_CraftSpeed_up2",
@@ -3116,7 +3576,8 @@
     "wazaId": null,
     "passiveSkillId": "CraftSpeed_up2",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Deffence_up2",
@@ -3136,7 +3597,8 @@
     "wazaId": null,
     "passiveSkillId": "Deffence_up2",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_MoveSpeed_up_2",
@@ -3156,7 +3618,8 @@
     "wazaId": null,
     "passiveSkillId": "MoveSpeed_up_2",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Noukin",
@@ -3176,7 +3639,8 @@
     "wazaId": null,
     "passiveSkillId": "Noukin",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_PlayerSP_DecreaseRate_Passive",
@@ -3196,7 +3660,8 @@
     "wazaId": null,
     "passiveSkillId": "PlayerSP_DecreaseRate_Passive",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_ReloadSpeedUp_Passive",
@@ -3216,7 +3681,8 @@
     "wazaId": null,
     "passiveSkillId": "ReloadSpeedUp_Passive",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_SalePrice_Up_1",
@@ -3236,7 +3702,8 @@
     "wazaId": null,
     "passiveSkillId": "SalePrice_Up_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_Stamina_Up_1",
@@ -3256,7 +3723,8 @@
     "wazaId": null,
     "passiveSkillId": "Stamina_Up_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_SwimSpeed_up_2",
@@ -3276,7 +3744,8 @@
     "wazaId": null,
     "passiveSkillId": "SwimSpeed_up_2",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_TrainerATK_UP_1",
@@ -3296,7 +3765,8 @@
     "wazaId": null,
     "passiveSkillId": "TrainerATK_UP_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_TrainerDEF_UP_1",
@@ -3316,7 +3786,8 @@
     "wazaId": null,
     "passiveSkillId": "TrainerDEF_UP_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalPassiveSkillChange_TrainerWorkSpeed_UP_1",
@@ -3336,7 +3807,8 @@
     "wazaId": null,
     "passiveSkillId": "TrainerWorkSpeed_UP_1",
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalSphere",
@@ -3356,7 +3828,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 2,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "PalSphere_Giga",
@@ -3376,7 +3855,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 20,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "PalSphere_Mega",
@@ -3396,7 +3882,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 14,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "PalSphere_Tera",
@@ -3416,14 +3909,22 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 27,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "PalUpgradeStone",
     "typeA": "Material",
     "typeB": "MaterialMonster",
     "categories": [
-      "defeat_drop"
+      "defeat_drop",
+      "pal_soul"
     ],
     "rarity": 1,
     "rank": 2,
@@ -3436,14 +3937,16 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalUpgradeStone2",
     "typeA": "Material",
     "typeB": "MaterialMonster",
     "categories": [
-      "defeat_drop"
+      "defeat_drop",
+      "pal_soul"
     ],
     "rarity": 2,
     "rank": 2,
@@ -3456,14 +3959,16 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalUpgradeStone3",
     "typeA": "Material",
     "typeB": "MaterialMonster",
     "categories": [
-      "defeat_drop"
+      "defeat_drop",
+      "pal_soul"
     ],
     "rarity": 3,
     "rank": 2,
@@ -3476,14 +3981,16 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PalUpgradeStone4",
     "typeA": "Material",
     "typeB": "MaterialMonster",
     "categories": [
-      "defeat_drop"
+      "defeat_drop",
+      "pal_soul"
     ],
     "rarity": 4,
     "rank": 2,
@@ -3496,7 +4003,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Pal_crystal_S",
@@ -3516,7 +4024,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Plastic",
@@ -3536,7 +4045,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 50,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "PoisonMushroom",
@@ -3556,7 +4072,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Poppy",
@@ -3576,7 +4093,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "PotatoSeeds",
@@ -3597,7 +4115,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Potion_High",
@@ -3617,7 +4136,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Quartz",
@@ -3637,7 +4157,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "RainbowCrystal",
@@ -3657,7 +4178,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Ruby",
@@ -3677,7 +4199,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Sapphire",
@@ -3697,7 +4220,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_AcidRain",
@@ -3717,7 +4241,8 @@
     "wazaId": "AcidRain",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_AirBlade",
@@ -3737,7 +4262,8 @@
     "wazaId": "AirBlade",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_AirCanon",
@@ -3757,7 +4283,8 @@
     "wazaId": "AirCanon",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Apocalypse",
@@ -3777,7 +4304,8 @@
     "wazaId": "Apocalypse",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_AquaJet",
@@ -3797,7 +4325,8 @@
     "wazaId": "AquaJet",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_BeamSlicer",
@@ -3817,7 +4346,8 @@
     "wazaId": "BeamSlicer",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_BlastCanon",
@@ -3837,7 +4367,8 @@
     "wazaId": "BlastCanon",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_BlizzardLance",
@@ -3857,7 +4388,8 @@
     "wazaId": "BlizzardLance",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_BubbleShot",
@@ -3877,7 +4409,8 @@
     "wazaId": "BubbleShot",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_BubbleShower",
@@ -3897,7 +4430,8 @@
     "wazaId": "BubbleShower",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ChargeCanon",
@@ -3917,7 +4451,8 @@
     "wazaId": "ChargeCanon",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Commet",
@@ -3937,7 +4472,8 @@
     "wazaId": "Commet",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_CrossWind",
@@ -3957,7 +4493,8 @@
     "wazaId": "CrossWind",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkArrow",
@@ -3977,7 +4514,8 @@
     "wazaId": "DarkArrow",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkCanon",
@@ -3997,7 +4535,8 @@
     "wazaId": "DarkCanon",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkLaser",
@@ -4017,7 +4556,8 @@
     "wazaId": "DarkLaser",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkLegion",
@@ -4037,7 +4577,8 @@
     "wazaId": "DarkLegion",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkPulse",
@@ -4057,7 +4598,8 @@
     "wazaId": "DarkPulse",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DarkWave",
@@ -4077,7 +4619,8 @@
     "wazaId": "DarkWave",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DiamondFall",
@@ -4097,7 +4640,8 @@
     "wazaId": "DiamondFall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DiversionLaser",
@@ -4117,7 +4661,8 @@
     "wazaId": "DiversionLaser",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DragonBreath",
@@ -4137,7 +4682,8 @@
     "wazaId": "DragonBreath",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DragonCanon",
@@ -4157,7 +4703,8 @@
     "wazaId": "DragonCanon",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DragonMeteor",
@@ -4177,7 +4724,8 @@
     "wazaId": "DragonMeteor",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_DragonWave",
@@ -4197,7 +4745,8 @@
     "wazaId": "DragonWave",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ElecWave",
@@ -4217,7 +4766,8 @@
     "wazaId": "ElecWave",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Eruption",
@@ -4237,7 +4787,8 @@
     "wazaId": "Eruption",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FireBall",
@@ -4257,7 +4808,8 @@
     "wazaId": "FireBall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FireBlast",
@@ -4277,7 +4829,8 @@
     "wazaId": "FireBlast",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FireSeed",
@@ -4297,7 +4850,8 @@
     "wazaId": "FireSeed",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FlameFunnel",
@@ -4317,7 +4871,8 @@
     "wazaId": "FlameFunnel",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FlameWall",
@@ -4337,7 +4892,8 @@
     "wazaId": "FlameWall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Flamethrower",
@@ -4357,7 +4913,8 @@
     "wazaId": "Flamethrower",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FlareArrow",
@@ -4377,7 +4934,8 @@
     "wazaId": "FlareArrow",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FlareTornado",
@@ -4397,7 +4955,8 @@
     "wazaId": "FlareTornado",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_FrostBreath",
@@ -4417,7 +4976,8 @@
     "wazaId": "FrostBreath",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_GhostFlame",
@@ -4437,7 +4997,8 @@
     "wazaId": "GhostFlame",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_GrassTornado",
@@ -4457,7 +5018,8 @@
     "wazaId": "GrassTornado",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_GravityShot",
@@ -4477,7 +5039,8 @@
     "wazaId": "GravityShot",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_HolyBlast",
@@ -4497,7 +5060,8 @@
     "wazaId": "HolyBlast",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_HydroPump",
@@ -4517,7 +5081,8 @@
     "wazaId": "HydroPump",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_HydroSlicer",
@@ -4537,7 +5102,8 @@
     "wazaId": "HydroSlicer",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_HyperBeam",
@@ -4557,7 +5123,8 @@
     "wazaId": "HyperBeam",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IceAge",
@@ -4577,7 +5144,8 @@
     "wazaId": "IceAge",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IceBlade",
@@ -4597,7 +5165,8 @@
     "wazaId": "IceBlade",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IceMissile",
@@ -4617,7 +5186,8 @@
     "wazaId": "IceMissile",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IceWall",
@@ -4637,7 +5207,8 @@
     "wazaId": "IceWall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IcicleLine",
@@ -4657,7 +5228,8 @@
     "wazaId": "IcicleLine",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IciclePierce",
@@ -4677,7 +5249,8 @@
     "wazaId": "IciclePierce",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_IcicleThrow",
@@ -4697,7 +5270,8 @@
     "wazaId": "IcicleThrow",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Inferno",
@@ -4717,7 +5291,8 @@
     "wazaId": "Inferno",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_LightningStrike",
@@ -4737,7 +5312,8 @@
     "wazaId": "LightningStrike",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_LineGeyser",
@@ -4757,7 +5333,8 @@
     "wazaId": "LineGeyser",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_LineThunder",
@@ -4777,7 +5354,8 @@
     "wazaId": "LineThunder",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_LockonLaser",
@@ -4797,7 +5375,8 @@
     "wazaId": "LockonLaser",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_MudShot",
@@ -4817,7 +5396,8 @@
     "wazaId": "MudShot",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_PoisonShot",
@@ -4837,7 +5417,8 @@
     "wazaId": "PoisonShot",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_PowerBall",
@@ -4857,7 +5438,8 @@
     "wazaId": "PowerBall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_PowerShot",
@@ -4877,7 +5459,8 @@
     "wazaId": "PowerShot",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Psychokinesis",
@@ -4897,7 +5480,8 @@
     "wazaId": "Psychokinesis",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RangeThunder",
@@ -4917,7 +5501,8 @@
     "wazaId": "RangeThunder",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ReflectiveShuriken",
@@ -4937,7 +5522,8 @@
     "wazaId": "ReflectiveShuriken",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RipTide",
@@ -4957,7 +5543,8 @@
     "wazaId": "RipTide",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RockBeat",
@@ -4977,7 +5564,8 @@
     "wazaId": "RockBeat",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RockLance",
@@ -4997,7 +5585,8 @@
     "wazaId": "RockLance",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RootAttack",
@@ -5017,7 +5606,8 @@
     "wazaId": "RootAttack",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_RootLance",
@@ -5037,7 +5627,8 @@
     "wazaId": "RootLance",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SandTornado",
@@ -5057,7 +5648,8 @@
     "wazaId": "SandTornado",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SandTwister",
@@ -5077,7 +5669,8 @@
     "wazaId": "SandTwister",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SeaGush",
@@ -5097,7 +5690,8 @@
     "wazaId": "SeaGush",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SeedMachinegun",
@@ -5117,7 +5711,8 @@
     "wazaId": "SeedMachinegun",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SeedMine",
@@ -5137,7 +5732,8 @@
     "wazaId": "SeedMine",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SelfDestruct",
@@ -5157,7 +5753,8 @@
     "wazaId": "SelfDestruct",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ShadowBall",
@@ -5177,7 +5774,8 @@
     "wazaId": "ShadowBall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SolarBeam",
@@ -5197,7 +5795,8 @@
     "wazaId": "SolarBeam",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SpecialCutter",
@@ -5217,7 +5816,8 @@
     "wazaId": "SpecialCutter",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_SpreadPulse",
@@ -5237,7 +5837,8 @@
     "wazaId": "SpreadPulse",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_StoneShotgun",
@@ -5257,7 +5858,8 @@
     "wazaId": "StoneShotgun",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThreeThunder",
@@ -5277,7 +5879,8 @@
     "wazaId": "ThreeThunder",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThrowRock",
@@ -5297,7 +5900,8 @@
     "wazaId": "ThrowRock",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThunderBall",
@@ -5317,7 +5921,8 @@
     "wazaId": "ThunderBall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThunderFunnel",
@@ -5337,7 +5942,8 @@
     "wazaId": "ThunderFunnel",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThunderRain",
@@ -5357,7 +5963,8 @@
     "wazaId": "ThunderRain",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThunderSpear",
@@ -5377,7 +5984,8 @@
     "wazaId": "ThunderSpear",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_ThunderStorm",
@@ -5397,7 +6005,8 @@
     "wazaId": "ThunderStorm",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Thunderbolt",
@@ -5417,7 +6026,8 @@
     "wazaId": "Thunderbolt",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_Tremor",
@@ -5437,7 +6047,8 @@
     "wazaId": "Tremor",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_TriSpark",
@@ -5457,7 +6068,8 @@
     "wazaId": "TriSpark",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_WallSplash",
@@ -5477,7 +6089,8 @@
     "wazaId": "WallSplash",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_WaterBall",
@@ -5497,7 +6110,8 @@
     "wazaId": "WaterBall",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_WaterGun",
@@ -5517,7 +6131,8 @@
     "wazaId": "WaterGun",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_WindBurst",
@@ -5537,7 +6152,8 @@
     "wazaId": "WindBurst",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillCard_WindCutter",
@@ -5557,7 +6173,8 @@
     "wazaId": "WindCutter",
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "SkillUnlock_Alpaca",
@@ -5577,7 +6194,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 7,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_AmaterasuWolf",
@@ -5597,7 +6221,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 57,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_AmaterasuWolf_Dark",
@@ -5617,7 +6248,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 59,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BadCatgirl",
@@ -5637,7 +6275,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 52,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BirdDragon",
@@ -5657,7 +6302,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 21,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BirdDragon_Ice",
@@ -5677,7 +6329,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 22,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlackCentaur",
@@ -5697,7 +6356,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 61,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlackGriffon",
@@ -5717,7 +6383,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 47,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlackMetalDragon",
@@ -5737,7 +6410,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 39,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlackPuppy",
@@ -5757,7 +6437,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 58,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlueDragon",
@@ -5777,7 +6464,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 24,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlueDragon_Ice",
@@ -5797,7 +6491,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 27,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlueSkyDragon",
@@ -5817,7 +6518,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 77,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_BlueThunderHorse",
@@ -5837,7 +6545,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 58,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Boar",
@@ -5857,7 +6572,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 6,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Carbunclo",
@@ -5877,7 +6599,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 11,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ColorfulBird",
@@ -5897,7 +6626,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 18,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_CubeTurtle",
@@ -5917,7 +6653,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 48,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_CubeTurtle_Neutral",
@@ -5937,7 +6680,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 75,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_DarkMechaDragon",
@@ -5957,7 +6707,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 66,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Deer",
@@ -5977,7 +6734,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 12,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Deer_Ground",
@@ -5997,7 +6761,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 21,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_DomeArmorDragon",
@@ -6017,7 +6788,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 79,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ElecPanda",
@@ -6037,7 +6815,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 40,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FairyDragon",
@@ -6057,7 +6842,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 20,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FairyDragon_Water",
@@ -6077,7 +6869,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 32,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FeatherOstrich",
@@ -6097,7 +6896,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 28,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FengyunDeeper",
@@ -6117,7 +6923,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 26,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FengyunDeeper_Electric",
@@ -6137,7 +6950,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 57,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FireKirin",
@@ -6157,7 +6977,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 29,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FireKirin_Dark",
@@ -6177,7 +7004,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 34,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FlameBuffalo",
@@ -6197,7 +7031,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 15,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FlowerDinosaur",
@@ -6217,7 +7058,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 24,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_FlowerDinosaur_Electric",
@@ -6237,7 +7085,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 34,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Garm",
@@ -6257,7 +7112,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 9,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GhostAnglerfish",
@@ -6277,7 +7139,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 31,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GhostAnglerfish_Fire",
@@ -6297,7 +7166,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 42,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GhostBeast",
@@ -6317,7 +7193,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 37,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GhostDragon",
@@ -6337,7 +7220,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 68,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GhostDragon_Fire",
@@ -6357,7 +7247,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 76,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GoldenHorse",
@@ -6377,7 +7274,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 54,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassGolem",
@@ -6397,7 +7301,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 48,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassGolem_Dark",
@@ -6417,7 +7328,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 69,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassMammoth",
@@ -6437,7 +7355,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 28,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassMammoth_Ice",
@@ -6457,7 +7382,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 41,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassPanda",
@@ -6477,7 +7409,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 32,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GrassPanda_Electric",
@@ -6497,7 +7436,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 34,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_GuardianDog",
@@ -6517,7 +7463,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 41,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_HadesBird",
@@ -6537,7 +7490,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 25,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_HadesBird_Electric",
@@ -6557,7 +7517,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 47,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_HawkBird",
@@ -6577,7 +7544,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 15,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Horus",
@@ -6597,7 +7571,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 60,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Horus_Water",
@@ -6617,7 +7598,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 60,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceDeer",
@@ -6637,7 +7625,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 31,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceHorse",
@@ -6657,7 +7652,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 62,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceHorse_Dark",
@@ -6677,7 +7679,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 62,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceNarwhal",
@@ -6697,7 +7706,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 42,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceNarwhal_Fire",
@@ -6717,7 +7733,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 71,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceSeal",
@@ -6737,7 +7760,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 26,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_IceSeal_Ground",
@@ -6757,7 +7787,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 55,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_JetDragon",
@@ -6777,7 +7814,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 70,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingAlpaca",
@@ -6797,7 +7841,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 23,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingAlpaca_Ice",
@@ -6817,7 +7868,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 46,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingBahamut",
@@ -6837,7 +7895,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 46,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingBahamut_Dragon",
@@ -6857,7 +7922,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 55,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingSunfish",
@@ -6877,7 +7949,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 65,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_KingSunfish_Thunder",
@@ -6897,7 +7976,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 66,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Kirin",
@@ -6917,7 +8003,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 14,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Kirin_Ice",
@@ -6937,7 +8030,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 64,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Kitsunebi",
@@ -6957,7 +8057,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 6,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Kitsunebi_Ice",
@@ -6977,7 +8084,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 24,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_LazyDragon",
@@ -6997,7 +8111,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 45,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_LazyDragon_Electric",
@@ -7017,7 +8138,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 48,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_LegendDeer",
@@ -7037,7 +8165,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 70,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_LotusDragon",
@@ -7057,7 +8192,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 72,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Manticore",
@@ -7077,7 +8219,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 33,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Manticore_Dark",
@@ -7097,7 +8246,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 35,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Monkey",
@@ -7117,7 +8273,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 12,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Monkey_Fire",
@@ -7137,7 +8300,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 13,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_MoonQueen",
@@ -7157,7 +8327,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 53,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_MopKing",
@@ -7177,7 +8354,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 20,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_MushroomDragon",
@@ -7197,7 +8381,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 39,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_MushroomDragon_Dark",
@@ -7217,7 +8408,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 39,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_NaughtyCat",
@@ -7237,7 +8435,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 19,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_NightBlueHorse",
@@ -7257,7 +8462,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 57,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_NightBlueHorse_Neutral",
@@ -7277,7 +8489,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 77,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Penguin",
@@ -7297,7 +8516,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 17,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Penguin_Electric",
@@ -7317,7 +8543,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 18,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Plesiosaur",
@@ -7337,7 +8570,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 36,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_PoseidonOrca",
@@ -7357,7 +8597,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 64,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_PurpleSpider",
@@ -7377,7 +8624,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 20,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_RedArmorBird",
@@ -7397,7 +8651,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 33,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SaintCentaur",
@@ -7417,7 +8678,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 61,
+      "cost": 5,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SakuraSaurus",
@@ -7437,7 +8705,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 33,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SakuraSaurus_Water",
@@ -7457,7 +8732,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 44,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Serpent",
@@ -7477,7 +8759,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 16,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Serpent_Ground",
@@ -7497,7 +8786,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 25,
+      "cost": 1,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SkyDragon",
@@ -7517,7 +8813,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 38,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SkyDragon_Grass",
@@ -7537,7 +8840,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 45,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SnowTigerBeastman",
@@ -7557,7 +8867,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 73,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_SumoDog",
@@ -7577,7 +8894,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 53,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Suzaku",
@@ -7597,7 +8921,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 43,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Suzaku_Water",
@@ -7617,7 +8948,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 44,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ThiefBird",
@@ -7637,7 +8975,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 72,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ThunderBird",
@@ -7657,7 +9002,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 29,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ThunderBird_Ice",
@@ -7677,7 +9029,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 71,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ThunderDog",
@@ -7697,7 +9056,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 30,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_ThunderFluffyBird",
@@ -7717,7 +9083,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 66,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Thunderdog_Ice",
@@ -7737,7 +9110,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 32,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_TropicalOstrich",
@@ -7757,7 +9137,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 35,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Umihebi",
@@ -7777,7 +9164,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 40,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Umihebi_Fire",
@@ -7797,7 +9191,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 59,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_VolcanicMonster",
@@ -7817,7 +9218,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 42,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_VolcanicMonster_Ice",
@@ -7837,7 +9245,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 43,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_VolcanoDragon",
@@ -7857,7 +9272,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 36,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_VolcanoDragon_Ice",
@@ -7877,7 +9299,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 70,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WeaselDragon",
@@ -7897,7 +9326,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 11,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WeaselDragon_Fire",
@@ -7917,7 +9353,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 40,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WhiteAlienDragon",
@@ -7937,7 +9380,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 41,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WhiteDeer",
@@ -7957,7 +9407,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 54,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WhiteDeer_Dark",
@@ -7977,7 +9434,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 78,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_WhiteShieldDragon",
@@ -7997,7 +9461,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 60,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Yeti",
@@ -8017,7 +9488,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 45,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkillUnlock_Yeti_Grass",
@@ -8037,7 +9515,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 51,
+      "cost": 4,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "SkyIslandOre",
@@ -8057,7 +9542,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Spear_QueenBee",
@@ -8077,7 +9563,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "StainlessSteel",
@@ -8097,7 +9584,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 58,
+      "cost": 2,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "StatusPointResetSan",
@@ -8117,7 +9611,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Sulfur",
@@ -8137,7 +9632,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Sweet",
@@ -8158,7 +9654,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Sweet_Caramel",
@@ -8179,7 +9676,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "TechnologyBook_G1",
@@ -8199,7 +9697,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "TechnologyBook_G2",
@@ -8219,7 +9718,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Thermal_Core",
@@ -8239,7 +9739,14 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": {
+      "level": 59,
+      "cost": 3,
+      "isAncientTech": false,
+      "requireTowerBoss": null,
+      "requireResearchId": null
+    }
   },
   {
     "id": "TomatoSeeds",
@@ -8260,7 +9767,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "TreasureBoxKey01",
@@ -8280,7 +9788,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "TreasureBoxKey02",
@@ -8300,7 +9809,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "Venom",
@@ -8321,7 +9831,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WheatSeeds",
@@ -8342,7 +9853,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Wood_Fine",
@@ -8362,7 +9874,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "Wool",
@@ -8383,7 +9896,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Collection",
@@ -8403,7 +9917,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Collection",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Cool",
@@ -8423,7 +9938,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Cool",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Deforest",
@@ -8443,7 +9959,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Deforest",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_EmitFlame",
@@ -8463,7 +9980,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "EmitFlame",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_GenerateElectricity",
@@ -8483,7 +10001,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "GenerateElectricity",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Handcraft",
@@ -8503,7 +10022,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Handcraft",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Mining",
@@ -8523,7 +10043,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Mining",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_MonsterFarm",
@@ -8543,7 +10064,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "MonsterFarm",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_ProductMedicine",
@@ -8563,7 +10085,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "ProductMedicine",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Seeding",
@@ -8583,7 +10106,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Seeding",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Transport",
@@ -8603,7 +10127,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Transport",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorkSuitability_AddTicket_Watering",
@@ -8623,7 +10148,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": "Watering",
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeHolyWater",
@@ -8643,7 +10169,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": true
+    "isConsumable": true,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeRelic_01",
@@ -8663,7 +10190,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeRelic_02",
@@ -8683,7 +10211,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeRelic_03",
@@ -8703,7 +10232,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeRelic_04",
@@ -8723,7 +10253,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "WorldTreeRelic_05",
@@ -8743,7 +10274,8 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   },
   {
     "id": "YakushimaIngot001",
@@ -8763,6 +10295,7 @@
     "wazaId": null,
     "passiveSkillId": null,
     "workSuitability": null,
-    "isConsumable": false
+    "isConsumable": false,
+    "techUnlock": null
   }
 ]

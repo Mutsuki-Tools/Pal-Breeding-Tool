@@ -1,0 +1,6259 @@
+{
+  "statFormulas": {
+    "characterMaxLevel": 80,
+    "characterMaxRank": 5,
+    "awakeningStatusMultiply": 1.1,
+    "constPlusHp": 500,
+    "constPlusAttack": 100,
+    "levelMultiplyHp": 0.5,
+    "levelMultiplyAttack": 0.075,
+    "levelMultiplyDefense": 0.075,
+    "tribeMultiplyCraftSpeed": 0.7,
+    "condensationPerStarAdd": 0.05
+  },
+  "workSuitabilityCraftSpeeds": {
+    "Collection": [
+      0,
+      50,
+      70,
+      100,
+      140,
+      190,
+      260,
+      370,
+      510,
+      720,
+      1000
+    ],
+    "Cool": [
+      0,
+      50,
+      80,
+      140,
+      240,
+      400,
+      680,
+      1100,
+      1900,
+      3200,
+      5400
+    ],
+    "Deforest": [
+      0,
+      50,
+      70,
+      100,
+      140,
+      190,
+      260,
+      370,
+      510,
+      720,
+      1000
+    ],
+    "EmitFlame": [
+      0,
+      50,
+      80,
+      140,
+      240,
+      400,
+      680,
+      1100,
+      1900,
+      3200,
+      5400
+    ],
+    "GenerateElectricity": [
+      0,
+      250,
+      325,
+      400,
+      500,
+      750,
+      1000,
+      1500,
+      2000,
+      3000,
+      4000
+    ],
+    "Handcraft": [
+      0,
+      50,
+      80,
+      140,
+      240,
+      400,
+      680,
+      1100,
+      1900,
+      3200,
+      5400
+    ],
+    "Mining": [
+      0,
+      50,
+      70,
+      100,
+      140,
+      190,
+      260,
+      370,
+      510,
+      720,
+      1000
+    ],
+    "MonsterFarm": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "ProductMedicine": [
+      0,
+      50,
+      80,
+      140,
+      240,
+      400,
+      680,
+      1100,
+      1900,
+      3200,
+      5400
+    ],
+    "Seeding": [
+      0,
+      50,
+      70,
+      100,
+      140,
+      190,
+      260,
+      370,
+      510,
+      720,
+      1000
+    ],
+    "Transport": [
+      0,
+      2,
+      5,
+      10,
+      20,
+      40,
+      70,
+      120,
+      200,
+      320,
+      500
+    ],
+    "Watering": [
+      0,
+      50,
+      70,
+      100,
+      140,
+      190,
+      260,
+      370,
+      510,
+      720,
+      1000
+    ]
+  },
+  "transportItemAbsorbRangeByRank": [
+    0,
+    0,
+    0,
+    0,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    1000
+  ],
+  "captureSphereLevelMap": {
+    "Ancient_1": 58,
+    "Ancient_2": 64,
+    "Exotic": 50,
+    "Giga": 20,
+    "Legend": 38,
+    "Master": 33,
+    "Mega": 14,
+    "Normal": 7,
+    "Tera": 27,
+    "Ultimate": 44
+  },
+  "friendshipSettings": {
+    "intervalMinutes": 5,
+    "activeOtomoPoints": 500,
+    "otomoPoints": 500,
+    "workerPoints": 5,
+    "requireSanity": 50,
+    "pettingPoints": 10,
+    "minPoints": 0,
+    "workHardRateByMode": {
+      "Easy": 1.2,
+      "Hard": 0.8,
+      "Normal": 1,
+      "VeryHard": 0.6
+    }
+  },
+  "palSoulUpgrades": [
+    {
+      "rank": 1,
+      "requiredItemId": "PalUpgradeStone",
+      "requiredItemNum": 1,
+      "resetRequiredMoney": 100
+    },
+    {
+      "rank": 2,
+      "requiredItemId": "PalUpgradeStone",
+      "requiredItemNum": 2,
+      "resetRequiredMoney": 300
+    },
+    {
+      "rank": 3,
+      "requiredItemId": "PalUpgradeStone",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 500
+    },
+    {
+      "rank": 4,
+      "requiredItemId": "PalUpgradeStone",
+      "requiredItemNum": 4,
+      "resetRequiredMoney": 700
+    },
+    {
+      "rank": 5,
+      "requiredItemId": "PalUpgradeStone2",
+      "requiredItemNum": 1,
+      "resetRequiredMoney": 1000
+    },
+    {
+      "rank": 6,
+      "requiredItemId": "PalUpgradeStone2",
+      "requiredItemNum": 2,
+      "resetRequiredMoney": 1200
+    },
+    {
+      "rank": 7,
+      "requiredItemId": "PalUpgradeStone2",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 1500
+    },
+    {
+      "rank": 8,
+      "requiredItemId": "PalUpgradeStone3",
+      "requiredItemNum": 1,
+      "resetRequiredMoney": 2000
+    },
+    {
+      "rank": 9,
+      "requiredItemId": "PalUpgradeStone3",
+      "requiredItemNum": 2,
+      "resetRequiredMoney": 2500
+    },
+    {
+      "rank": 10,
+      "requiredItemId": "PalUpgradeStone3",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 3000
+    },
+    {
+      "rank": 11,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 1,
+      "resetRequiredMoney": 4000
+    },
+    {
+      "rank": 12,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 2,
+      "resetRequiredMoney": 5000
+    },
+    {
+      "rank": 13,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 2,
+      "resetRequiredMoney": 6000
+    },
+    {
+      "rank": 14,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 7000
+    },
+    {
+      "rank": 15,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 8000
+    },
+    {
+      "rank": 16,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 3,
+      "resetRequiredMoney": 9000
+    },
+    {
+      "rank": 17,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 4,
+      "resetRequiredMoney": 10000
+    },
+    {
+      "rank": 18,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 4,
+      "resetRequiredMoney": 15000
+    },
+    {
+      "rank": 19,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 4,
+      "resetRequiredMoney": 20000
+    },
+    {
+      "rank": 20,
+      "requiredItemId": "PalUpgradeStone4",
+      "requiredItemNum": 4,
+      "resetRequiredMoney": 30000
+    }
+  ],
+  "friendshipRanks": [
+    {
+      "rank": -3,
+      "requiredPoint": -10000
+    },
+    {
+      "rank": -2,
+      "requiredPoint": -1000
+    },
+    {
+      "rank": -1,
+      "requiredPoint": -1
+    },
+    {
+      "rank": 0,
+      "requiredPoint": 0
+    },
+    {
+      "rank": 1,
+      "requiredPoint": 6000
+    },
+    {
+      "rank": 2,
+      "requiredPoint": 13000
+    },
+    {
+      "rank": 3,
+      "requiredPoint": 21000
+    },
+    {
+      "rank": 4,
+      "requiredPoint": 30000
+    },
+    {
+      "rank": 5,
+      "requiredPoint": 40000
+    },
+    {
+      "rank": 6,
+      "requiredPoint": 55000
+    },
+    {
+      "rank": 7,
+      "requiredPoint": 80000
+    },
+    {
+      "rank": 8,
+      "requiredPoint": 110000
+    },
+    {
+      "rank": 9,
+      "requiredPoint": 150000
+    },
+    {
+      "rank": 10,
+      "requiredPoint": 200000
+    }
+  ],
+  "awakeningItems": [
+    {
+      "itemId": "PalAwakening_Dark",
+      "element": "Dark"
+    },
+    {
+      "itemId": "PalAwakening_Dragon",
+      "element": "Dragon"
+    },
+    {
+      "itemId": "PalAwakening_Ground",
+      "element": "Earth"
+    },
+    {
+      "itemId": "PalAwakening_Electric",
+      "element": "Electricity"
+    },
+    {
+      "itemId": "PalAwakening_Fire",
+      "element": "Fire"
+    },
+    {
+      "itemId": "PalAwakening_Ice",
+      "element": "Ice"
+    },
+    {
+      "itemId": "PalAwakening_Grass",
+      "element": "Leaf"
+    },
+    {
+      "itemId": "PalAwakening_Neutral",
+      "element": "Normal"
+    },
+    {
+      "itemId": "PalAwakening_Water",
+      "element": "Water"
+    }
+  ],
+  "talentUpFruits": [
+    {
+      "itemId": "Fruit_attack_01",
+      "talentType": "Attack",
+      "addValue": 10
+    },
+    {
+      "itemId": "Fruit__defense_01",
+      "talentType": "Defense",
+      "addValue": 10
+    },
+    {
+      "itemId": "Fruit_hp_01",
+      "talentType": "HP",
+      "addValue": 10
+    }
+  ],
+  "expCurve": [
+    {
+      "level": 1,
+      "palNextExp": 0,
+      "palTotalExp": 0,
+      "dropExp": 7
+    },
+    {
+      "level": 2,
+      "palNextExp": 25,
+      "palTotalExp": 25,
+      "dropExp": 9
+    },
+    {
+      "level": 3,
+      "palNextExp": 31,
+      "palTotalExp": 56,
+      "dropExp": 11
+    },
+    {
+      "level": 4,
+      "palNextExp": 37,
+      "palTotalExp": 93,
+      "dropExp": 13
+    },
+    {
+      "level": 5,
+      "palNextExp": 45,
+      "palTotalExp": 138,
+      "dropExp": 15
+    },
+    {
+      "level": 6,
+      "palNextExp": 69,
+      "palTotalExp": 207,
+      "dropExp": 17
+    },
+    {
+      "level": 7,
+      "palNextExp": 99,
+      "palTotalExp": 306,
+      "dropExp": 20
+    },
+    {
+      "level": 8,
+      "palNextExp": 134,
+      "palTotalExp": 440,
+      "dropExp": 23
+    },
+    {
+      "level": 9,
+      "palNextExp": 176,
+      "palTotalExp": 616,
+      "dropExp": 26
+    },
+    {
+      "level": 10,
+      "palNextExp": 227,
+      "palTotalExp": 843,
+      "dropExp": 39
+    },
+    {
+      "level": 11,
+      "palNextExp": 288,
+      "palTotalExp": 1131,
+      "dropExp": 48
+    },
+    {
+      "level": 12,
+      "palNextExp": 361,
+      "palTotalExp": 1492,
+      "dropExp": 56
+    },
+    {
+      "level": 13,
+      "palNextExp": 449,
+      "palTotalExp": 1941,
+      "dropExp": 66
+    },
+    {
+      "level": 14,
+      "palNextExp": 554,
+      "palTotalExp": 2495,
+      "dropExp": 76
+    },
+    {
+      "level": 15,
+      "palNextExp": 680,
+      "palTotalExp": 3175,
+      "dropExp": 88
+    },
+    {
+      "level": 16,
+      "palNextExp": 832,
+      "palTotalExp": 4007,
+      "dropExp": 100
+    },
+    {
+      "level": 17,
+      "palNextExp": 1014,
+      "palTotalExp": 5021,
+      "dropExp": 113
+    },
+    {
+      "level": 18,
+      "palNextExp": 1232,
+      "palTotalExp": 6253,
+      "dropExp": 127
+    },
+    {
+      "level": 19,
+      "palNextExp": 1494,
+      "palTotalExp": 7747,
+      "dropExp": 144
+    },
+    {
+      "level": 20,
+      "palNextExp": 1808,
+      "palTotalExp": 9555,
+      "dropExp": 168
+    },
+    {
+      "level": 21,
+      "palNextExp": 2185,
+      "palTotalExp": 11740,
+      "dropExp": 193
+    },
+    {
+      "level": 22,
+      "palNextExp": 2638,
+      "palTotalExp": 14378,
+      "dropExp": 221
+    },
+    {
+      "level": 23,
+      "palNextExp": 3181,
+      "palTotalExp": 17559,
+      "dropExp": 252
+    },
+    {
+      "level": 24,
+      "palNextExp": 3833,
+      "palTotalExp": 21392,
+      "dropExp": 284
+    },
+    {
+      "level": 25,
+      "palNextExp": 4615,
+      "palTotalExp": 26007,
+      "dropExp": 319
+    },
+    {
+      "level": 26,
+      "palNextExp": 5554,
+      "palTotalExp": 31561,
+      "dropExp": 361
+    },
+    {
+      "level": 27,
+      "palNextExp": 6680,
+      "palTotalExp": 38241,
+      "dropExp": 415
+    },
+    {
+      "level": 28,
+      "palNextExp": 8031,
+      "palTotalExp": 46272,
+      "dropExp": 472
+    },
+    {
+      "level": 29,
+      "palNextExp": 9653,
+      "palTotalExp": 55925,
+      "dropExp": 533
+    },
+    {
+      "level": 30,
+      "palNextExp": 11599,
+      "palTotalExp": 67524,
+      "dropExp": 599
+    },
+    {
+      "level": 31,
+      "palNextExp": 13934,
+      "palTotalExp": 81458,
+      "dropExp": 684
+    },
+    {
+      "level": 32,
+      "palNextExp": 16737,
+      "palTotalExp": 98195,
+      "dropExp": 779
+    },
+    {
+      "level": 33,
+      "palNextExp": 20099,
+      "palTotalExp": 118294,
+      "dropExp": 881
+    },
+    {
+      "level": 34,
+      "palNextExp": 24135,
+      "palTotalExp": 142429,
+      "dropExp": 995
+    },
+    {
+      "level": 35,
+      "palNextExp": 28977,
+      "palTotalExp": 171406,
+      "dropExp": 1136
+    },
+    {
+      "level": 36,
+      "palNextExp": 34788,
+      "palTotalExp": 206194,
+      "dropExp": 1287
+    },
+    {
+      "level": 37,
+      "palNextExp": 41761,
+      "palTotalExp": 247955,
+      "dropExp": 1455
+    },
+    {
+      "level": 38,
+      "palNextExp": 50129,
+      "palTotalExp": 298084,
+      "dropExp": 1658
+    },
+    {
+      "level": 39,
+      "palNextExp": 60171,
+      "palTotalExp": 358255,
+      "dropExp": 1874
+    },
+    {
+      "level": 40,
+      "palNextExp": 72220,
+      "palTotalExp": 430475,
+      "dropExp": 2133
+    },
+    {
+      "level": 41,
+      "palNextExp": 86680,
+      "palTotalExp": 517155,
+      "dropExp": 2418
+    },
+    {
+      "level": 42,
+      "palNextExp": 104031,
+      "palTotalExp": 621186,
+      "dropExp": 2750
+    },
+    {
+      "level": 43,
+      "palNextExp": 124853,
+      "palTotalExp": 746039,
+      "dropExp": 3116
+    },
+    {
+      "level": 44,
+      "palNextExp": 149839,
+      "palTotalExp": 895878,
+      "dropExp": 3539
+    },
+    {
+      "level": 45,
+      "palNextExp": 179823,
+      "palTotalExp": 1075701,
+      "dropExp": 4019
+    },
+    {
+      "level": 46,
+      "palNextExp": 215803,
+      "palTotalExp": 1291504,
+      "dropExp": 4567
+    },
+    {
+      "level": 47,
+      "palNextExp": 258979,
+      "palTotalExp": 1550483,
+      "dropExp": 5187
+    },
+    {
+      "level": 48,
+      "palNextExp": 310790,
+      "palTotalExp": 1861273,
+      "dropExp": 5890
+    },
+    {
+      "level": 49,
+      "palNextExp": 372963,
+      "palTotalExp": 2234236,
+      "dropExp": 6685
+    },
+    {
+      "level": 50,
+      "palNextExp": 447571,
+      "palTotalExp": 2681807,
+      "dropExp": 7597
+    },
+    {
+      "level": 51,
+      "palNextExp": 537101,
+      "palTotalExp": 3218908,
+      "dropExp": 8640
+    },
+    {
+      "level": 52,
+      "palNextExp": 644537,
+      "palTotalExp": 3863445,
+      "dropExp": 9816
+    },
+    {
+      "level": 53,
+      "palNextExp": 773460,
+      "palTotalExp": 4636905,
+      "dropExp": 11154
+    },
+    {
+      "level": 54,
+      "palNextExp": 928167,
+      "palTotalExp": 5565072,
+      "dropExp": 12685
+    },
+    {
+      "level": 55,
+      "palNextExp": 1113816,
+      "palTotalExp": 6678888,
+      "dropExp": 14413
+    },
+    {
+      "level": 56,
+      "palNextExp": 1336595,
+      "palTotalExp": 8015483,
+      "dropExp": 16374
+    },
+    {
+      "level": 57,
+      "palNextExp": 1603929,
+      "palTotalExp": 9619412,
+      "dropExp": 18626
+    },
+    {
+      "level": 58,
+      "palNextExp": 1924731,
+      "palTotalExp": 11544143,
+      "dropExp": 21179
+    },
+    {
+      "level": 59,
+      "palNextExp": 2309692,
+      "palTotalExp": 13853835,
+      "dropExp": 24066
+    },
+    {
+      "level": 60,
+      "palNextExp": 2771646,
+      "palTotalExp": 16625481,
+      "dropExp": 27383
+    },
+    {
+      "level": 61,
+      "palNextExp": 2910229,
+      "palTotalExp": 19535710,
+      "dropExp": 30383
+    },
+    {
+      "level": 62,
+      "palNextExp": 3055740,
+      "palTotalExp": 22591450,
+      "dropExp": 33383
+    },
+    {
+      "level": 63,
+      "palNextExp": 3208527,
+      "palTotalExp": 25799977,
+      "dropExp": 36383
+    },
+    {
+      "level": 64,
+      "palNextExp": 3368953,
+      "palTotalExp": 29168930,
+      "dropExp": 39383
+    },
+    {
+      "level": 65,
+      "palNextExp": 3537401,
+      "palTotalExp": 32706331,
+      "dropExp": 42383
+    },
+    {
+      "level": 66,
+      "palNextExp": 3714271,
+      "palTotalExp": 36420602,
+      "dropExp": 45383
+    },
+    {
+      "level": 67,
+      "palNextExp": 3899985,
+      "palTotalExp": 40320587,
+      "dropExp": 48383
+    },
+    {
+      "level": 68,
+      "palNextExp": 4094984,
+      "palTotalExp": 44415571,
+      "dropExp": 51383
+    },
+    {
+      "level": 69,
+      "palNextExp": 4299733,
+      "palTotalExp": 48715304,
+      "dropExp": 54383
+    },
+    {
+      "level": 70,
+      "palNextExp": 4514720,
+      "palTotalExp": 53230024,
+      "dropExp": 57383
+    },
+    {
+      "level": 71,
+      "palNextExp": 4740456,
+      "palTotalExp": 57970480,
+      "dropExp": 60383
+    },
+    {
+      "level": 72,
+      "palNextExp": 4977479,
+      "palTotalExp": 62947959,
+      "dropExp": 63383
+    },
+    {
+      "level": 73,
+      "palNextExp": 5226352,
+      "palTotalExp": 68174311,
+      "dropExp": 66383
+    },
+    {
+      "level": 74,
+      "palNextExp": 5487670,
+      "palTotalExp": 73661981,
+      "dropExp": 69383
+    },
+    {
+      "level": 75,
+      "palNextExp": 5762054,
+      "palTotalExp": 79424035,
+      "dropExp": 72383
+    },
+    {
+      "level": 76,
+      "palNextExp": 6050156,
+      "palTotalExp": 85474191,
+      "dropExp": 75383
+    },
+    {
+      "level": 77,
+      "palNextExp": 6352664,
+      "palTotalExp": 91826855,
+      "dropExp": 78383
+    },
+    {
+      "level": 78,
+      "palNextExp": 6670297,
+      "palTotalExp": 98497152,
+      "dropExp": 81383
+    },
+    {
+      "level": 79,
+      "palNextExp": 7003812,
+      "palTotalExp": 105500964,
+      "dropExp": 84383
+    },
+    {
+      "level": 80,
+      "palNextExp": 7354003,
+      "palTotalExp": 112854967,
+      "dropExp": 87383
+    },
+    {
+      "level": 81,
+      "palNextExp": 7721703,
+      "palTotalExp": 120576670,
+      "dropExp": 90383
+    },
+    {
+      "level": 82,
+      "palNextExp": 8107788,
+      "palTotalExp": 128684458,
+      "dropExp": 93383
+    },
+    {
+      "level": 83,
+      "palNextExp": 8513177,
+      "palTotalExp": 137197635,
+      "dropExp": 96383
+    },
+    {
+      "level": 84,
+      "palNextExp": 8938836,
+      "palTotalExp": 146136471,
+      "dropExp": 99383
+    },
+    {
+      "level": 85,
+      "palNextExp": 9385778,
+      "palTotalExp": 155522249,
+      "dropExp": 102383
+    },
+    {
+      "level": 86,
+      "palNextExp": 9855067,
+      "palTotalExp": 165377316,
+      "dropExp": 105383
+    },
+    {
+      "level": 87,
+      "palNextExp": 10347820,
+      "palTotalExp": 175725136,
+      "dropExp": 108383
+    },
+    {
+      "level": 88,
+      "palNextExp": 10865211,
+      "palTotalExp": 186590347,
+      "dropExp": 111383
+    },
+    {
+      "level": 89,
+      "palNextExp": 11408472,
+      "palTotalExp": 197998819,
+      "dropExp": 114383
+    },
+    {
+      "level": 90,
+      "palNextExp": 11978896,
+      "palTotalExp": 209977715,
+      "dropExp": 117383
+    },
+    {
+      "level": 91,
+      "palNextExp": 12577840,
+      "palTotalExp": 222555555,
+      "dropExp": 120383
+    },
+    {
+      "level": 92,
+      "palNextExp": 13206732,
+      "palTotalExp": 235762287,
+      "dropExp": 123383
+    },
+    {
+      "level": 93,
+      "palNextExp": 13867069,
+      "palTotalExp": 249629356,
+      "dropExp": 126383
+    },
+    {
+      "level": 94,
+      "palNextExp": 14560422,
+      "palTotalExp": 264189778,
+      "dropExp": 129383
+    },
+    {
+      "level": 95,
+      "palNextExp": 15288444,
+      "palTotalExp": 279478222,
+      "dropExp": 132383
+    },
+    {
+      "level": 96,
+      "palNextExp": 16052866,
+      "palTotalExp": 295531088,
+      "dropExp": 135383
+    },
+    {
+      "level": 97,
+      "palNextExp": 16855509,
+      "palTotalExp": 312386597,
+      "dropExp": 138383
+    },
+    {
+      "level": 98,
+      "palNextExp": 17698284,
+      "palTotalExp": 330084881,
+      "dropExp": 141383
+    },
+    {
+      "level": 99,
+      "palNextExp": 18583199,
+      "palTotalExp": 348668080,
+      "dropExp": 144383
+    },
+    {
+      "level": 100,
+      "palNextExp": 19512359,
+      "palTotalExp": 368180439,
+      "dropExp": 147383
+    }
+  ],
+  "labResearch": [
+    {
+      "id": "Cool1",
+      "textId": "NAME_COOL1",
+      "categoryWorkSuitability": "Cool",
+      "subType": "ItemCorruptionSpeedRate",
+      "requiredWorkAmount": 5000,
+      "requiredResearchId": null,
+      "effectType": "ItemCorruptionSpeedRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Cool1_2",
+      "textId": "NAME_COOL2",
+      "categoryWorkSuitability": "Cool",
+      "subType": "CraftSpeed_Cool",
+      "requiredWorkAmount": 15000,
+      "requiredResearchId": "Cool1",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Cool1_3",
+      "textId": "NAME_COOL3",
+      "categoryWorkSuitability": "Cool",
+      "subType": "CraftSpeed_Cool",
+      "requiredWorkAmount": 30000,
+      "requiredResearchId": "Cool5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "Quartz",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Cool1_4",
+      "textId": "NAME_COOL4",
+      "categoryWorkSuitability": "Cool",
+      "subType": "CraftSpeed_Cool",
+      "requiredWorkAmount": 75000,
+      "requiredResearchId": "Cool1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Cool1_5",
+      "textId": "NAME_COOL5",
+      "categoryWorkSuitability": "Cool",
+      "subType": "CraftSpeed_Cool",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Cool1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "Quartz",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Cool1_6",
+      "textId": "NAME_COOL18",
+      "categoryWorkSuitability": "Cool",
+      "subType": "CraftSpeed_Cool",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Cool1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Coolant",
+          "count": 50
+        },
+        {
+          "itemId": "RainbowCrystal",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Cool2",
+      "textId": "NAME_COOL6",
+      "categoryWorkSuitability": "Cool",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 15000,
+      "requiredResearchId": "Cool1",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 5
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Cool2_2",
+      "textId": "NAME_COOL7",
+      "categoryWorkSuitability": "Cool",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 30000,
+      "requiredResearchId": "Cool2",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "Quartz",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Cool2_3",
+      "textId": "NAME_COOL8",
+      "categoryWorkSuitability": "Cool",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 75000,
+      "requiredResearchId": "Cool2_2",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Cool2_4",
+      "textId": "NAME_COOL9",
+      "categoryWorkSuitability": "Cool",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Cool2_3",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "Quartz",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Cool3",
+      "textId": "NAME_COOL10",
+      "categoryWorkSuitability": "Cool",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 15000,
+      "requiredResearchId": "Cool1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Cool3_2",
+      "textId": "NAME_COOL11",
+      "categoryWorkSuitability": "Cool",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 30000,
+      "requiredResearchId": "Cool3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Cool",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "Quartz",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Cool3_3",
+      "textId": "NAME_COOL12",
+      "categoryWorkSuitability": "Cool",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 100000,
+      "requiredResearchId": "Cool3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Cool3_4",
+      "textId": "NAME_COOL13",
+      "categoryWorkSuitability": "Cool",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Cool3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Cool3_5",
+      "textId": "NAME_COOL19",
+      "categoryWorkSuitability": "Cool",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Cool3_4",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Coolant",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Cool4",
+      "textId": "NAME_COOL14",
+      "categoryWorkSuitability": "Cool",
+      "subType": "ItemCorruptionSpeedRate",
+      "requiredWorkAmount": 15000,
+      "requiredResearchId": "Cool1_2",
+      "effectType": "ItemCorruptionSpeedRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Cool4_2",
+      "textId": "NAME_COOL15",
+      "categoryWorkSuitability": "Cool",
+      "subType": "ItemCorruptionSpeedRate",
+      "requiredWorkAmount": 30000,
+      "requiredResearchId": "Cool4",
+      "effectType": "ItemCorruptionSpeedRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "Quartz",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Cool4_3",
+      "textId": "NAME_COOL16",
+      "categoryWorkSuitability": "Cool",
+      "subType": "ItemCorruptionSpeedRate",
+      "requiredWorkAmount": 75000,
+      "requiredResearchId": "Cool4_2",
+      "effectType": "ItemCorruptionSpeedRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalItem_MopBaby",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Cool5",
+      "textId": "NAME_COOL17",
+      "categoryWorkSuitability": "Cool",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 15000,
+      "requiredResearchId": "Cool1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_COOL17",
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IceOrgan",
+          "count": 40
+        },
+        {
+          "itemId": "Wood",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Deforest1",
+      "textId": "NAME_DEFOREST1",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "Mushroom",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Deforest1_2",
+      "textId": "NAME_DEFOREST2",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Deforest1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 150
+        },
+        {
+          "itemId": "Mushroom",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Deforest1_3",
+      "textId": "NAME_DEFOREST3",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Deforest4",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 400
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Deforest1_4",
+      "textId": "NAME_DEFOREST4",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Deforest1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 900
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Deforest1_5",
+      "textId": "NAME_DEFOREST5",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Deforest1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "CarbonFiber",
+          "count": 300
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Deforest1_6",
+      "textId": "NAME_DEFOREST17",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "CraftSpeed_Deforest",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Deforest1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood_Fine",
+          "count": 500
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Deforest2",
+      "textId": "NAME_DEFOREST6",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionTimeCostRate",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Deforest1",
+      "effectType": "ExpeditionTimeCostRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 150
+        },
+        {
+          "itemId": "Mushroom",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Deforest2_2",
+      "textId": "NAME_DEFOREST7",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionRewardRate",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Deforest2",
+      "effectType": "ExpeditionRewardRate",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 300
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Deforest2_3",
+      "textId": "NAME_DEFOREST8",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionTimeCostRate",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Deforest2",
+      "effectType": "ExpeditionTimeCostRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 400
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Deforest2_4",
+      "textId": "NAME_DEFOREST9",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionRewardRate",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Deforest2_2",
+      "effectType": "ExpeditionRewardRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 600
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 7
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "id": "Deforest2_5",
+      "textId": "NAME_DEFOREST10",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionTimeCostRate",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Deforest2_3",
+      "effectType": "ExpeditionTimeCostRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 800
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 80
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Deforest2_6",
+      "textId": "NAME_DEFOREST11",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "ExpeditionRewardRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Deforest2_4",
+      "effectType": "ExpeditionRewardRate",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 800
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 80
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Deforest3",
+      "textId": "NAME_DEFOREST12",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Deforest1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 150
+        },
+        {
+          "itemId": "Mushroom",
+          "count": 25
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Deforest3_2",
+      "textId": "NAME_DEFOREST13",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Deforest3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Deforest",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 300
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Deforest3_3",
+      "textId": "NAME_DEFOREST14",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Deforest3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 800
+        },
+        {
+          "itemId": "CarbonFiber",
+          "count": 80
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Deforest3_4",
+      "textId": "NAME_DEFOREST15",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Deforest3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "CarbonFiber",
+          "count": 300
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Deforest3_5",
+      "textId": "NAME_DEFOREST18",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Deforest3_4",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood_Fine",
+          "count": 500
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Deforest4",
+      "textId": "NAME_DEFOREST16",
+      "categoryWorkSuitability": "Deforest",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Deforest1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_DEFOREST16",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1",
+      "textId": "NAME_EMITFIRE1",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 30
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1_2",
+      "textId": "NAME_EMITFIRE2",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "EmitFlame1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 15
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1_3",
+      "textId": "NAME_EMITFIRE3",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "EmitFlame5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "IronIngot",
+          "count": 40
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 70
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1_4",
+      "textId": "NAME_EMITFIRE4",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "EmitFlame1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1_5",
+      "textId": "NAME_EMITFIRE5",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "EmitFlame1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame1_6",
+      "textId": "NAME_EMITFIRE19",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "CraftSpeed_EmitFlame",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "EmitFlame1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "StainlessSteel",
+          "count": 50
+        },
+        {
+          "itemId": "Thermal_Core",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame2",
+      "textId": "NAME_EMITFIRE6",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "EmitFlame1",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 20
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 15
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame2_2",
+      "textId": "NAME_EMITFIRE7",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "EmitFlame2",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IronIngot",
+          "count": 30
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame2_3",
+      "textId": "NAME_EMITFIRE8",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "EmitFlame2_2",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame2_4",
+      "textId": "NAME_EMITFIRE9",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "PalEggHatchingSpeed",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "EmitFlame2_3",
+      "effectType": "PalEggHatchingSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame3",
+      "textId": "NAME_EMITFIRE10",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "EmitFlame1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 10
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame3_2",
+      "textId": "NAME_EMITFIRE11",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "EmitFlame3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "EmitFlame",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "IronIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame3_3",
+      "textId": "NAME_EMITFIRE12",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 2500000,
+      "requiredResearchId": "EmitFlame3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame3_4",
+      "textId": "NAME_EMITFIRE13",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "EmitFlame3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame3_5",
+      "textId": "NAME_EMITFIRE20",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "EmitFlame3_4",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "StainlessSteel",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame4",
+      "textId": "NAME_EMITFIRE14",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "ProductExtraItemProbability_Food",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "EmitFlame1_2",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Dish",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Baked_Berries",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 20
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 15
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame4_2",
+      "textId": "NAME_EMITFIRE15",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "ProductExtraItemProbability_Ingot",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "EmitFlame4",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Ingot",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IronIngot",
+          "count": 50
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame4_3",
+      "textId": "NAME_EMITFIRE16",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "ProductExtraItemProbability_Food",
+      "requiredWorkAmount": 2500000,
+      "requiredResearchId": "EmitFlame4_2",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Dish",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Baked_Berries",
+          "count": 200
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame4_4",
+      "textId": "NAME_EMITFIRE17",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "ProductExtraItemProbability_Ingot",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "EmitFlame4_3",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Ingot",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "EmitFlame5",
+      "textId": "NAME_EMITFIRE18",
+      "categoryWorkSuitability": "EmitFlame",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "EmitFlame1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_EMITFIRE18",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Charcoal",
+          "count": 35
+        },
+        {
+          "itemId": "FireOrgan",
+          "count": 20
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1",
+      "textId": "NAME_GEN_ENERGY1",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 30
+        },
+        {
+          "itemId": "CopperIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1_2",
+      "textId": "NAME_GEN_ENERGY2",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "GenerateEnergy1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_RaijinDaughter",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1_3",
+      "textId": "NAME_GEN_ENERGY3",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "GenerateEnergy1_2",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1_4",
+      "textId": "NAME_GEN_ENERGY4",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 2000000,
+      "requiredResearchId": "GenerateEnergy5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1_5",
+      "textId": "NAME_GEN_ENERGY5",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "GenerateEnergy1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 200
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy1_6",
+      "textId": "NAME_GEN_ENERGY17",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "CraftSpeed_GenerateElectricity",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "GenerateEnergy1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Battery",
+          "count": 50
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy2",
+      "textId": "NAME_GEN_ENERGY6",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "EnergyStorageRate",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "GenerateEnergy1",
+      "effectType": "EnergyStorageRate",
+      "effectValue": 20,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_RaijinDaughter",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy2_2",
+      "textId": "NAME_GEN_ENERGY7",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "EnergyStorageRate",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "GenerateEnergy2",
+      "effectType": "EnergyStorageRate",
+      "effectValue": 20,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy2_3",
+      "textId": "NAME_GEN_ENERGY8",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "EnergyStorageRate",
+      "requiredWorkAmount": 2000000,
+      "requiredResearchId": "GenerateEnergy2_2",
+      "effectType": "EnergyStorageRate",
+      "effectValue": 30,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy3",
+      "textId": "NAME_GEN_ENERGY9",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "GenerateEnergy1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 50
+        },
+        {
+          "itemId": "PalItem_RaijinDaughter",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy3_2",
+      "textId": "NAME_GEN_ENERGY10",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "GenerateEnergy3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "GenerateElectricity",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy3_3",
+      "textId": "NAME_GEN_ENERGY11",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "GenerateEnergy3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy3_4",
+      "textId": "NAME_GEN_ENERGY12",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "GenerateEnergy3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy3_5",
+      "textId": "NAME_GEN_ENERGY18",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "GenerateEnergy3_4",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Battery",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy4",
+      "textId": "NAME_GEN_ENERGY13",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "ConsumeEnergyRate",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "GenerateEnergy1_2",
+      "effectType": "ConsumeEnergyRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 80
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy4_2",
+      "textId": "NAME_GEN_ENERGY14",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "ConsumeEnergyRate",
+      "requiredWorkAmount": 2000000,
+      "requiredResearchId": "GenerateEnergy4",
+      "effectType": "ConsumeEnergyRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 120
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy4_3",
+      "textId": "NAME_GEN_ENERGY15",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "ConsumeEnergyRate",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "GenerateEnergy4_2",
+      "effectType": "ConsumeEnergyRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "GenerateEnergy5",
+      "textId": "NAME_GEN_ENERGY16",
+      "categoryWorkSuitability": "GenerateElectricity",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "GenerateEnergy1_3",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_GEN_ENERGY16",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "ElectricOrgan",
+          "count": 30
+        },
+        {
+          "itemId": "IronIngot",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1",
+      "textId": "NAME_HANDCRAFT1",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "Stone",
+          "count": 40
+        },
+        {
+          "itemId": "Cloth",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1_2",
+      "textId": "NAME_HANDCRAFT2",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Handcraft1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 100
+        },
+        {
+          "itemId": "Cement",
+          "count": 10
+        },
+        {
+          "itemId": "Cloth",
+          "count": 20
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1_3",
+      "textId": "NAME_HANDCRAFT3",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Handcraft5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Cement",
+          "count": 30
+        },
+        {
+          "itemId": "Gunpowder2",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1_4",
+      "textId": "NAME_HANDCRAFT4",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Handcraft1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 100
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1_5",
+      "textId": "NAME_HANDCRAFT5",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Handcraft1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 300
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Handcraft1_6",
+      "textId": "NAME_HANDCRAFT21",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "CraftSpeed_Handcraft",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "Handcraft1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Computer",
+          "count": 30
+        },
+        {
+          "itemId": "Cloth2",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2",
+      "textId": "NAME_HANDCRAFT6",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Handcraft1",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": "ArmorBody",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Cloth",
+          "count": 30
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 3
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2_2",
+      "textId": "NAME_HANDCRAFT7",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Handcraft2",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": "PalGear",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Leather",
+          "count": 30
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 15
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2_3",
+      "textId": "NAME_HANDCRAFT8",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Handcraft2_2",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Weapon",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 50
+        },
+        {
+          "itemId": "Polymer",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 7
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2_4",
+      "textId": "NAME_HANDCRAFT9",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Handcraft2_3",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": "ArmorBody",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 20
+        },
+        {
+          "itemId": "Cloth2",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2_5",
+      "textId": "NAME_HANDCRAFT10",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 2000000,
+      "requiredResearchId": "Handcraft2_4",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": "PalGear",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 30
+        },
+        {
+          "itemId": "Cloth2",
+          "count": 35
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Handcraft2_6",
+      "textId": "NAME_HANDCRAFT11",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Handcraft2_5",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Weapon",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 300
+        },
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Handcraft3",
+      "textId": "NAME_HANDCRAFT12",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Handcraft1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "Cement",
+          "count": 10
+        },
+        {
+          "itemId": "Cloth",
+          "count": 15
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Handcraft3_2",
+      "textId": "NAME_HANDCRAFT13",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Handcraft3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Handcraft",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Cement",
+          "count": 30
+        },
+        {
+          "itemId": "Gunpowder2",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 3
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Handcraft3_3",
+      "textId": "NAME_HANDCRAFT14",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 2500000,
+      "requiredResearchId": "Handcraft3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 30
+        },
+        {
+          "itemId": "Cloth2",
+          "count": 35
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Handcraft3_4",
+      "textId": "NAME_HANDCRAFT15",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Handcraft3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "MachineParts2",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Handcraft3_5",
+      "textId": "NAME_HANDCRAFT22",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "Handcraft3_4",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Computer",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Handcraft4",
+      "textId": "NAME_HANDCRAFT16",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductExtraItemProbability_Sphere",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Handcraft1_2",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": "CaptureBall",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 100
+        },
+        {
+          "itemId": "Cement",
+          "count": 10
+        },
+        {
+          "itemId": "Pal_crystal_S",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Handcraft4_2",
+      "textId": "NAME_HANDCRAFT17",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductExtraItemProbability_Bullet",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Handcraft4",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Bullet",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 30
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Handcraft4_3",
+      "textId": "NAME_HANDCRAFT18",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductExtraItemProbability_Sphere",
+      "requiredWorkAmount": 2500000,
+      "requiredResearchId": "Handcraft4_2",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": "CaptureBall",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Pal_crystal_S",
+          "count": 150
+        },
+        {
+          "itemId": "Cement",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 15
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "id": "Handcraft4_4",
+      "textId": "NAME_HANDCRAFT19",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "ProductExtraItemProbability_Bullet",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Handcraft4_3",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Bullet",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Gunpowder2",
+          "count": 200
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Handcraft5",
+      "textId": "NAME_HANDCRAFT20",
+      "categoryWorkSuitability": "Handcraft",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Handcraft1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_HANDCRAFT20",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "CopperIngot",
+          "count": 20
+        },
+        {
+          "itemId": "MachineParts",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Medicine1",
+      "textId": "NAME_MEDICINE1",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 10
+        },
+        {
+          "itemId": "CaveMushroom",
+          "count": 10
+        },
+        {
+          "itemId": "Herbs",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Medicine1_2",
+      "textId": "NAME_MEDICINE2",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Medicine1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 20
+        },
+        {
+          "itemId": "CaveMushroom",
+          "count": 20
+        },
+        {
+          "itemId": "Medicines",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Medicine1_3",
+      "textId": "NAME_MEDICINE3",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Medicine4",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 30
+        },
+        {
+          "itemId": "PoisonMushroom",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Medicine1_4",
+      "textId": "NAME_MEDICINE4",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Medicine1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potion",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Medicine1_5",
+      "textId": "NAME_MEDICINE5",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Medicine1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Potion_High",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 40
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Medicine1_6",
+      "textId": "NAME_MEDICINE14",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "Medicine1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Corrosive_Solvent",
+          "count": 100
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 60
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Medicine2",
+      "textId": "NAME_MEDICINE6",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Medicine1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 20
+        },
+        {
+          "itemId": "CaveMushroom",
+          "count": 20
+        },
+        {
+          "itemId": "Medicines",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Medicine2_2",
+      "textId": "NAME_MEDICINE7",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "CraftSpeed_ProductMedicine",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Medicine2",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "ProductMedicine",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 30
+        },
+        {
+          "itemId": "PoisonMushroom",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Medicine2_3",
+      "textId": "NAME_MEDICINE8",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Medicine2_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potion",
+          "count": 30
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Medicine2_4",
+      "textId": "NAME_MEDICINE9",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Medicine2_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potion_High",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Medicine2_5",
+      "textId": "NAME_MEDICINE15",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 10000000,
+      "requiredResearchId": "Medicine2_4",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Corrosive_Solvent",
+          "count": 100
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Medicine3",
+      "textId": "NAME_MEDICINE10",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Medicine1_2",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Medicine",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 30
+        },
+        {
+          "itemId": "PoisonMushroom",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Medicine3_2",
+      "textId": "NAME_MEDICINE11",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Medicine3",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Medicine",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potion",
+          "count": 20
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 20
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Medicine3_3",
+      "textId": "NAME_MEDICINE12",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "ProductItemConsumeMaterialNumRate",
+      "requiredWorkAmount": 5000000,
+      "requiredResearchId": "Medicine3_2",
+      "effectType": "ProductItemConsumeMaterialNumRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Medicine",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Potion_High",
+          "count": 30
+        },
+        {
+          "itemId": "LuxuryMedicines",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Medicine4",
+      "textId": "NAME_MEDICINE13",
+      "categoryWorkSuitability": "ProductMedicine",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Medicine1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_MEDICINE13",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 15
+        },
+        {
+          "itemId": "CaveMushroom",
+          "count": 15
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Mining1",
+      "textId": "NAME_MINING1",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 50
+        },
+        {
+          "itemId": "CopperOre",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Mining1_2",
+      "textId": "NAME_MINING2",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Mining1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 150
+        },
+        {
+          "itemId": "CopperOre",
+          "count": 50
+        },
+        {
+          "itemId": "Coal",
+          "count": 20
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining1_3",
+      "textId": "NAME_MINING3",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Mining5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 400
+        },
+        {
+          "itemId": "IronIngot",
+          "count": 35
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 110
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Mining1_4",
+      "textId": "NAME_MINING4",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Mining1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining1_5",
+      "textId": "NAME_MINING5",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Mining1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "Quartz",
+          "count": 200
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Mining1_6",
+      "textId": "NAME_MINING18",
+      "categoryWorkSuitability": "Mining",
+      "subType": "CraftSpeed_Mining",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Mining1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "StainlessSteel",
+          "count": 50
+        },
+        {
+          "itemId": "RainbowCrystal",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Mining2",
+      "textId": "NAME_MINING6",
+      "categoryWorkSuitability": "Mining",
+      "subType": "ExpeditionTimeCostRate",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Mining1",
+      "effectType": "ExpeditionTimeCostRate",
+      "effectValue": -5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 150
+        },
+        {
+          "itemId": "CopperOre",
+          "count": 60
+        },
+        {
+          "itemId": "Coal",
+          "count": 30
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Mining2_2",
+      "textId": "NAME_MINING7",
+      "categoryWorkSuitability": "Mining",
+      "subType": "ExpeditionRewardRate",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Mining2",
+      "effectType": "ExpeditionRewardRate",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 300
+        },
+        {
+          "itemId": "Coal",
+          "count": 60
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 60
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Mining2_3",
+      "textId": "NAME_MINING8",
+      "categoryWorkSuitability": "Mining",
+      "subType": "ExpeditionTimeCostRate",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Mining2_2",
+      "effectType": "ExpeditionTimeCostRate",
+      "effectValue": -10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "IronIngot",
+          "count": 50
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Mining2_4",
+      "textId": "NAME_MINING9",
+      "categoryWorkSuitability": "Mining",
+      "subType": "ExpeditionRewardRate",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Mining2_3",
+      "effectType": "ExpeditionRewardRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "Quartz",
+          "count": 150
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining3",
+      "textId": "NAME_MINING10",
+      "categoryWorkSuitability": "Mining",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Mining1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 120
+        },
+        {
+          "itemId": "CopperOre",
+          "count": 40
+        },
+        {
+          "itemId": "Coal",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining3_2",
+      "textId": "NAME_MINING11",
+      "categoryWorkSuitability": "Mining",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Mining3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Mining",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 400
+        },
+        {
+          "itemId": "IronIngot",
+          "count": 30
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 100
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Mining3_3",
+      "textId": "NAME_MINING12",
+      "categoryWorkSuitability": "Mining",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Mining3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "Quartz",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining3_4",
+      "textId": "NAME_MINING13",
+      "categoryWorkSuitability": "Mining",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Mining3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Mining3_5",
+      "textId": "NAME_MINING19",
+      "categoryWorkSuitability": "Mining",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Mining3_4",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StainlessSteel",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Mining4",
+      "textId": "NAME_MINING14",
+      "categoryWorkSuitability": "Mining",
+      "subType": "OilExtractionSpeedRate",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Mining1_3",
+      "effectType": "OilExtractionSpeedRate",
+      "effectValue": 20,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 50
+        },
+        {
+          "itemId": "Sulfur",
+          "count": 200
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Mining4_2",
+      "textId": "NAME_MINING15",
+      "categoryWorkSuitability": "Mining",
+      "subType": "OilExtractionSpeedRate",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Mining4",
+      "effectType": "OilExtractionSpeedRate",
+      "effectValue": 30,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "StealIngot",
+          "count": 100
+        },
+        {
+          "itemId": "Quartz",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 15
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 25
+        }
+      ]
+    },
+    {
+      "id": "Mining4_3",
+      "textId": "NAME_MINING16",
+      "categoryWorkSuitability": "Mining",
+      "subType": "OilExtractionSpeedRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Mining4_2",
+      "effectType": "OilExtractionSpeedRate",
+      "effectValue": 40,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Plastic",
+          "count": 30
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Mining5",
+      "textId": "NAME_MINING17",
+      "categoryWorkSuitability": "Mining",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Mining1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_MINING17",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Stone",
+          "count": 100
+        },
+        {
+          "itemId": "CopperOre",
+          "count": 40
+        },
+        {
+          "itemId": "Coal",
+          "count": 25
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Seeding1",
+      "textId": "NAME_SEEDING1",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Berries",
+          "count": 30
+        },
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Seeding1_2",
+      "textId": "NAME_SEEDING2",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Seeding1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Flour",
+          "count": 20
+        },
+        {
+          "itemId": "PalItem_PlantSlime",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Seeding1_3",
+      "textId": "NAME_SEEDING3",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Seeding5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Tomato",
+          "count": 30
+        },
+        {
+          "itemId": "Lettuce",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Seeding1_4",
+      "textId": "NAME_SEEDING4",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Seeding1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potato",
+          "count": 30
+        },
+        {
+          "itemId": "Carrot",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Seeding1_5",
+      "textId": "NAME_SEEDING5",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Seeding1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Onion",
+          "count": 100
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Seeding1_6",
+      "textId": "NAME_SEEDING18",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "CraftSpeed_Seeding",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Seeding1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Onion",
+          "count": 150
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Seeding2",
+      "textId": "NAME_SEEDING6",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropGrowupSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Seeding1",
+      "effectType": "FarmCropGrowupSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Berries",
+          "count": 40
+        },
+        {
+          "itemId": "Wood",
+          "count": 70
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Seeding2_2",
+      "textId": "NAME_SEEDING7",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropHarvestNumRate",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Seeding2",
+      "effectType": "FarmCropHarvestNumRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Berries",
+          "count": 100
+        },
+        {
+          "itemId": "PalItem_PlantSlime",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Seeding2_3",
+      "textId": "NAME_SEEDING8",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropGrowupSpeed",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Seeding2",
+      "effectType": "FarmCropGrowupSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Flour",
+          "count": 30
+        },
+        {
+          "itemId": "Cement",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Seeding2_4",
+      "textId": "NAME_SEEDING9",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropGrowupSpeed",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Seeding2_3",
+      "effectType": "FarmCropGrowupSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Tomato",
+          "count": 50
+        },
+        {
+          "itemId": "Lettuce",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Seeding2_5",
+      "textId": "NAME_SEEDING10",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropHarvestNumRate",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Seeding2_2",
+      "effectType": "FarmCropHarvestNumRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potato",
+          "count": 30
+        },
+        {
+          "itemId": "Carrot",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Seeding2_6",
+      "textId": "NAME_SEEDING11",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "FarmCropHarvestNumRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Seeding2_5",
+      "effectType": "FarmCropHarvestNumRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Onion",
+          "count": 200
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Seeding3",
+      "textId": "NAME_SEEDING12",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Seeding1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Berries",
+          "count": 40
+        },
+        {
+          "itemId": "Wood",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Seeding3_2",
+      "textId": "NAME_SEEDING13",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Seeding3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Seeding",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Flour",
+          "count": 30
+        },
+        {
+          "itemId": "PalItem_PlantSlime",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Seeding3_3",
+      "textId": "NAME_SEEDING14",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Seeding3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Tomato",
+          "count": 100
+        },
+        {
+          "itemId": "Lettuce",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Seeding3_4",
+      "textId": "NAME_SEEDING15",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Seeding3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Onion",
+          "count": 300
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Seeding3_5",
+      "textId": "NAME_SEEDING19",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Seeding3_4",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Carrot",
+          "count": 300
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Seeding4",
+      "textId": "NAME_SEEDING16",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Seeding1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_SEEDING16",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Poppy",
+          "count": 20
+        },
+        {
+          "itemId": "Cement",
+          "count": 10
+        },
+        {
+          "itemId": "PalItem_PlantSlime",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Seeding5",
+      "textId": "NAME_SEEDING17",
+      "categoryWorkSuitability": "Seeding",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Seeding4",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_SEEDING17",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Wood",
+          "count": 100
+        },
+        {
+          "itemId": "Stone",
+          "count": 50
+        },
+        {
+          "itemId": "Fiber",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Watering1",
+      "textId": "NAME_WATERING1",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 50000,
+      "requiredResearchId": null,
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Watering1_2",
+      "textId": "NAME_WATERING2",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Watering1",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 30
+        },
+        {
+          "itemId": "PalOil",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "Watering1_3",
+      "textId": "NAME_WATERING3",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Watering5",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 50
+        },
+        {
+          "itemId": "PalOil",
+          "count": 30
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Watering1_4",
+      "textId": "NAME_WATERING4",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Watering1_3",
+      "effectType": "CraftSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 100
+        },
+        {
+          "itemId": "PalOil",
+          "count": 90
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Watering1_5",
+      "textId": "NAME_WATERING5",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Watering1_4",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 200
+        },
+        {
+          "itemId": "PalOil",
+          "count": 130
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Watering1_6",
+      "textId": "NAME_WATERING17",
+      "categoryWorkSuitability": "Watering",
+      "subType": "CraftSpeed_Watering",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Watering1_5",
+      "effectType": "CraftSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Coolant",
+          "count": 50
+        },
+        {
+          "itemId": "PalOil",
+          "count": 130
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Watering2",
+      "textId": "NAME_WATERING6",
+      "categoryWorkSuitability": "Watering",
+      "subType": "FarmCropGrowupSpeed",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Watering1",
+      "effectType": "FarmCropGrowupSpeed",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 35
+        },
+        {
+          "itemId": "Wheat",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Watering2_2",
+      "textId": "NAME_WATERING7",
+      "categoryWorkSuitability": "Watering",
+      "subType": "FarmCropHarvestNumRate",
+      "requiredWorkAmount": 300000,
+      "requiredResearchId": "Watering2",
+      "effectType": "FarmCropHarvestNumRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Tomato",
+          "count": 50
+        },
+        {
+          "itemId": "Lettuce",
+          "count": 50
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Watering2_3",
+      "textId": "NAME_WATERING8",
+      "categoryWorkSuitability": "Watering",
+      "subType": "FarmCropGrowupSpeed",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Watering2_2",
+      "effectType": "FarmCropGrowupSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Potato",
+          "count": 100
+        },
+        {
+          "itemId": "Carrot",
+          "count": 100
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Watering2_4",
+      "textId": "NAME_WATERING9",
+      "categoryWorkSuitability": "Watering",
+      "subType": "FarmCropHarvestNumRate",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Watering2_3",
+      "effectType": "FarmCropHarvestNumRate",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 200
+        },
+        {
+          "itemId": "Onion",
+          "count": 130
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "id": "Watering3",
+      "textId": "NAME_WATERING10",
+      "categoryWorkSuitability": "Watering",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 200000,
+      "requiredResearchId": "Watering1",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 25
+        },
+        {
+          "itemId": "PalOil",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Watering3_2",
+      "textId": "NAME_WATERING11",
+      "categoryWorkSuitability": "Watering",
+      "subType": "LabResearchSpeed",
+      "requiredWorkAmount": 750000,
+      "requiredResearchId": "Watering3",
+      "effectType": "LabResearchSpeed",
+      "effectValue": 10,
+      "effectWorkSuitability": "Watering",
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 50
+        },
+        {
+          "itemId": "PalOil",
+          "count": 25
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "Watering3_3",
+      "textId": "NAME_WATERING12",
+      "categoryWorkSuitability": "Watering",
+      "subType": "DefenseRateBaseCampWorker",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Watering3_2",
+      "effectType": "DefenseRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 100
+        },
+        {
+          "itemId": "Onion",
+          "count": 200
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 10
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "Watering3_4",
+      "textId": "NAME_WATERING13",
+      "categoryWorkSuitability": "Watering",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 1500000,
+      "requiredResearchId": "Watering3_3",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 200
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "id": "Watering3_5",
+      "textId": "NAME_WATERING18",
+      "categoryWorkSuitability": "Watering",
+      "subType": "AttackRateBaseCampWorker",
+      "requiredWorkAmount": 3000000,
+      "requiredResearchId": "Watering3_4",
+      "effectType": "AttackRateBaseCampWorker",
+      "effectValue": 2,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Bio_Coolant",
+          "count": 50
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 10
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "id": "Watering4",
+      "textId": "NAME_WATERING14",
+      "categoryWorkSuitability": "Watering",
+      "subType": "ProductExtraItemProbability_Ore",
+      "requiredWorkAmount": 500000,
+      "requiredResearchId": "Watering1_2",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 5,
+      "effectWorkSuitability": null,
+      "effectItemType": "Ore",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "Pal_crystal_S",
+          "count": 40
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 5
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "Watering4_2",
+      "textId": "NAME_WATERING15",
+      "categoryWorkSuitability": "Watering",
+      "subType": "ProductExtraItemProbability_Ore",
+      "requiredWorkAmount": 1000000,
+      "requiredResearchId": "Watering4",
+      "effectType": "ProductExtraItemProbability",
+      "effectValue": 10,
+      "effectWorkSuitability": null,
+      "effectItemType": "Ore",
+      "effectDescriptionTextIdOverride": null,
+      "isEssential": true,
+      "materials": [
+        {
+          "itemId": "Pal_crystal_S",
+          "count": 150
+        },
+        {
+          "itemId": "AncientParts2",
+          "count": 5
+        },
+        {
+          "itemId": "PalCrystal_Ex",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "Watering5",
+      "textId": "NAME_WATERING16",
+      "categoryWorkSuitability": "Watering",
+      "subType": "TechnologyUnlock",
+      "requiredWorkAmount": 150000,
+      "requiredResearchId": "Watering1_2",
+      "effectType": "no",
+      "effectValue": 0,
+      "effectWorkSuitability": null,
+      "effectItemType": null,
+      "effectDescriptionTextIdOverride": "DESC_WATERING16",
+      "isEssential": false,
+      "materials": [
+        {
+          "itemId": "PalFluid",
+          "count": 30
+        },
+        {
+          "itemId": "PalOil",
+          "count": 20
+        },
+        {
+          "itemId": "AncientParts3",
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

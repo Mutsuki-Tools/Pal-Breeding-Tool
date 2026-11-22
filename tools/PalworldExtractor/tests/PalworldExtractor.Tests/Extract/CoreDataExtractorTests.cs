@@ -422,6 +422,230 @@ public sealed class CoreDataExtractorTests
         Assert.Contains("pal_egg", byId["PalEgg_MutationPal_01"].Categories);
         Assert.Contains("pal_gear", byId["SkillUnlock_Alpaca"].Categories);
         Assert.False(byId["SkillUnlock_Alpaca"].IsConsumable);
+
+        // Progression items: Pal souls, awakening items, talent fruits (including double-underscore Fruit__defense_01)
+        Assert.Contains("pal_soul", byId["PalUpgradeStone"].Categories);
+        Assert.Contains("pal_soul", byId["PalUpgradeStone4"].Categories);
+        Assert.Contains("awakening_item", byId["PalAwakening_Fire"].Categories);
+        Assert.Contains("awakening_item", byId["PalAwakening_Neutral"].Categories);
+        Assert.Contains("talent_fruit", byId["Fruit_hp_01"].Categories);
+        Assert.Contains("talent_fruit", byId["Fruit_attack_01"].Categories);
+        Assert.Contains("talent_fruit", byId["Fruit__defense_01"].Categories);
+        Assert.True(byId["Fruit__defense_01"].IsConsumable);
+    }
+
+    [Fact]
+    public void Extract_ExtractsProgressionFormulasWorkCurvesSoulsFriendshipAwakeningTalentExpAndLabResearch()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var prog = dataset.Progression;
+
+        // 1. Stat formula constants from BP_PalGameSetting
+        Assert.Equal(80, prog.StatFormulas.CharacterMaxLevel);
+        Assert.Equal(5, prog.StatFormulas.CharacterMaxRank);
+        Assert.Equal(1.1, prog.StatFormulas.AwakeningStatusMultiply, precision: 4);
+        Assert.Equal(500.0, prog.StatFormulas.ConstPlusHp, precision: 4);
+        Assert.Equal(100.0, prog.StatFormulas.ConstPlusAttack, precision: 4);
+        Assert.Equal(0.5, prog.StatFormulas.LevelMultiplyHp, precision: 4);
+        Assert.Equal(0.075, prog.StatFormulas.LevelMultiplyAttack, precision: 4);
+        Assert.Equal(0.075, prog.StatFormulas.LevelMultiplyDefense, precision: 4);
+        Assert.Equal(0.7, prog.StatFormulas.TribeMultiplyCraftSpeed, precision: 4);
+        Assert.Equal(0.05, prog.StatFormulas.CondensationPerStarAdd, precision: 4);
+
+        // 2. Merged 12 work suitability craft speeds (9 from WorkSuitabilityDefineDataMap + Collection/Deforest/Mining)
+        Assert.Equal(12, prog.WorkSuitabilityCraftSpeeds.Count);
+        Assert.False(prog.WorkSuitabilityCraftSpeeds.ContainsKey("OilExtraction"));
+        Assert.False(prog.WorkSuitabilityCraftSpeeds.ContainsKey("Anyone"));
+        foreach (var workType in CoreSchemaConstants.ImplementedWorkSuitabilities)
+        {
+            Assert.True(prog.WorkSuitabilityCraftSpeeds.ContainsKey(workType), $"Missing work curve: {workType}");
+            Assert.Equal(11, prog.WorkSuitabilityCraftSpeeds[workType].Count);
+        }
+
+        Assert.Equal(5400, prog.WorkSuitabilityCraftSpeeds["Handcraft"][10]);
+        Assert.Equal(1000, prog.WorkSuitabilityCraftSpeeds["Collection"][10]);
+        Assert.Equal(1000, prog.WorkSuitabilityCraftSpeeds["Deforest"][10]);
+        Assert.Equal(1000, prog.WorkSuitabilityCraftSpeeds["Mining"][10]);
+
+        // 3. Transport absorb range, capture spheres, friendship settings
+        Assert.Equal(11, prog.TransportItemAbsorbRangeByRank.Count);
+        Assert.Equal(1000.0, prog.TransportItemAbsorbRangeByRank[10], precision: 2);
+        Assert.Equal(7, prog.CaptureSphereLevelMap["Normal"]);
+        Assert.Equal(64, prog.CaptureSphereLevelMap["Ancient_2"]);
+        Assert.Equal(5, prog.FriendshipSettings.IntervalMinutes);
+        Assert.Equal(500, prog.FriendshipSettings.ActiveOtomoPoints);
+        Assert.Equal(1.2, prog.FriendshipSettings.WorkHardRateByMode["Easy"], precision: 2);
+
+        // 4. Pal souls, friendship ranks, awakening items, talent fruits (double-underscore defense fruit!)
+        Assert.Equal(4, prog.PalSoulUpgrades.Count);
+        Assert.Equal("PalUpgradeStone", prog.PalSoulUpgrades[0].RequiredItemId);
+        Assert.Equal(1, prog.PalSoulUpgrades[0].Rank);
+        Assert.Equal("PalUpgradeStone4", prog.PalSoulUpgrades[3].RequiredItemId);
+        Assert.Equal(20, prog.PalSoulUpgrades[3].Rank);
+
+        Assert.Equal(4, prog.FriendshipRanks.Count);
+        Assert.Equal(-3, prog.FriendshipRanks[0].Rank);
+        Assert.Equal(-10000, prog.FriendshipRanks[0].RequiredPoint);
+        Assert.Equal(10, prog.FriendshipRanks[^1].Rank);
+        Assert.Equal(200000, prog.FriendshipRanks[^1].RequiredPoint);
+
+        Assert.Equal(9, prog.AwakeningItems.Count);
+        Assert.Contains(prog.AwakeningItems, a => a.ItemId == "PalAwakening_Fire" && a.Element == "Fire");
+        Assert.Contains(prog.AwakeningItems, a => a.ItemId == "PalAwakening_Neutral" && a.Element == "Normal");
+
+        Assert.Equal(3, prog.TalentUpFruits.Count);
+        Assert.Contains(prog.TalentUpFruits, f => f.ItemId == "Fruit_hp_01" && f.TalentType == "HP" && f.AddValue == 10);
+        Assert.Contains(prog.TalentUpFruits, f => f.ItemId == "Fruit_attack_01" && f.TalentType == "Attack" && f.AddValue == 10);
+        Assert.Contains(prog.TalentUpFruits, f => f.ItemId == "Fruit__defense_01" && f.TalentType == "Defense" && f.AddValue == 10);
+
+        // 5. EXP curve & Lab research
+        Assert.Equal(3, prog.ExpCurve.Count);
+        Assert.Equal(1, prog.ExpCurve[0].Level);
+        Assert.Equal(100, prog.ExpCurve[^1].Level);
+        Assert.Equal(368180439L, prog.ExpCurve[^1].PalTotalExp);
+
+        Assert.Equal(2, prog.LabResearch.Count);
+        var hc1 = prog.LabResearch.Single(r => r.Id == "Handcraft1");
+        Assert.Equal("NAME_HANDCRAFT1", hc1.TextId);
+        Assert.Equal("Handcraft", hc1.CategoryWorkSuitability);
+        Assert.Equal("CraftSpeed_Handcraft", hc1.SubType);
+        Assert.Equal(50000, hc1.RequiredWorkAmount);
+        Assert.Null(hc1.RequiredResearchId);
+        Assert.Equal("CraftSpeed", hc1.EffectType);
+        Assert.Equal(10.0, hc1.EffectValue, precision: 2);
+        Assert.Equal("Handcraft", hc1.EffectWorkSuitability);
+        Assert.True(hc1.IsEssential);
+        Assert.Single(hc1.Materials, m => m.ItemId == "Wood" && m.Count == 50);
+
+        var hc2 = prog.LabResearch.Single(r => r.Id == "Handcraft1_2");
+        Assert.Equal("Handcraft1", hc2.RequiredResearchId);
+    }
+
+    [Fact]
+    public void Extract_WhenProgressionFormulaOrWorkCurveIsMissing_ThrowsInsteadOfSilentFallback()
+    {
+        var missingFormula = CreateFixtureReader(omitGameSettingProperty: "AwakeningStatusMultiply");
+        var ex1 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingFormula).Extract("25247047"));
+        Assert.Contains("AwakeningStatusMultiply", ex1.Message);
+
+        var missingMiningCurve = CreateFixtureReader(omitGameSettingProperty: "WorkSuitabilityDefineData_Mining");
+        var ex2 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingMiningCurve).Extract("25247047"));
+        Assert.Contains("Mining", ex2.Message);
+    }
+
+    [Fact]
+    public void Extract_ExtractsTechnologyUnlocksForPalGearAndPopulatesPartnerSkillSaddleUnlockLevel()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var itemsById = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
+        var psById = dataset.PartnerSkills.ToDictionary(ps => ps.Id, StringComparer.Ordinal);
+
+        // Alpaca saddle: Lv 7, cost 1, regular tech
+        var alpacaSaddle = itemsById["SkillUnlock_Alpaca"];
+        Assert.NotNull(alpacaSaddle.TechUnlock);
+        Assert.Equal(7, alpacaSaddle.TechUnlock.Level);
+        Assert.Equal(1, alpacaSaddle.TechUnlock.Cost);
+        Assert.False(alpacaSaddle.TechUnlock.IsAncientTech);
+        Assert.Null(alpacaSaddle.TechUnlock.RequireTowerBoss);
+        Assert.Null(alpacaSaddle.TechUnlock.RequireResearchId);
+        Assert.Equal(7, psById["Alpaca"].SaddleUnlockLevel);
+
+        // CatMage saddle: Lv 24, ancient tech + tower boss requirement
+        var catSaddle = itemsById["SkillUnlock_CatMage"];
+        Assert.NotNull(catSaddle.TechUnlock);
+        Assert.Equal(24, catSaddle.TechUnlock.Level);
+        Assert.Equal(2, catSaddle.TechUnlock.Cost);
+        Assert.True(catSaddle.TechUnlock.IsAncientTech);
+        Assert.Equal("GrassBoss", catSaddle.TechUnlock.RequireTowerBoss);
+        Assert.Equal(24, psById["CatMage"].SaddleUnlockLevel);
+
+        // FoxMage saddle: Lv 30, research requirement
+        var foxSaddle = itemsById["SkillUnlock_FoxMage"];
+        Assert.NotNull(foxSaddle.TechUnlock);
+        Assert.Equal(30, foxSaddle.TechUnlock.Level);
+        Assert.Equal("Handcraft1", foxSaddle.TechUnlock.RequireResearchId);
+        Assert.Equal(30, psById["FoxMage"].SaddleUnlockLevel);
+
+        // SheepBall non-mount Pal gear still gets unlock level on item & partner skill
+        Assert.Equal(5, itemsById["SkillUnlock_SheepBall"].TechUnlock?.Level);
+        Assert.Equal(5, psById["SheepBall"].SaddleUnlockLevel);
+
+        // Partner skills without restriction items have null SaddleUnlockLevel
+        Assert.Null(psById["Anubis"].SaddleUnlockLevel);
+    }
+
+    [Fact]
+    public void Extract_ExtractsPalFriendshipGrowthCaptureExpAndMultiChannelAcquisitionWithoutCoordinates()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var palsById = dataset.Pals.ToDictionary(p => p.Id, StringComparer.Ordinal);
+        var itemsById = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
+
+        // 1. Anubis: friendship growth, captureRateCorrect, expRatio, firstDefeatRewardItemId, field_boss via BOSS_Anubis (placeholder rows filtered)
+        var anubis = palsById["Anubis"];
+        Assert.Equal(3.0, anubis.FriendshipGrowth.Hp, precision: 4);
+        Assert.Equal(1.3, anubis.FriendshipGrowth.ShotAttack, precision: 4);
+        Assert.Equal(2.5, anubis.FriendshipGrowth.Defense, precision: 4);
+        Assert.Equal(0.0, anubis.FriendshipGrowth.CraftSpeed, precision: 4);
+        Assert.Equal(0.85, anubis.CaptureRateCorrect, precision: 4);
+        Assert.Equal(1.25, anubis.ExpRatio, precision: 4);
+        Assert.Equal("BossDefeatReward_Anubis", anubis.FirstDefeatRewardItemId);
+        Assert.Contains("first_defeat_reward", itemsById["BossDefeatReward_Anubis"].Categories);
+        Assert.Contains("field_boss", anubis.Acquisition.Sources);
+        Assert.Contains("breeding_standard", anubis.Acquisition.Sources);
+        Assert.Contains("breeding_mutation", anubis.Acquisition.Sources);
+        Assert.DoesNotContain("breeding_only", anubis.Acquisition.Sources);
+        Assert.Equal(47, anubis.Acquisition.WildLevelMin);
+        Assert.Equal(47, anubis.Acquisition.WildLevelMax);
+
+        // 2. SheepBall: wild_day, wild_night, merchant, recruit, breeding_standard
+        var sheep = palsById["SheepBall"];
+        Assert.Null(sheep.FirstDefeatRewardItemId);
+        Assert.Contains("wild_day", sheep.Acquisition.Sources);
+        Assert.Contains("wild_night", sheep.Acquisition.Sources);
+        Assert.Contains("merchant", sheep.Acquisition.Sources);
+        Assert.Contains("recruit", sheep.Acquisition.Sources);
+        Assert.Contains("breeding_standard", sheep.Acquisition.Sources);
+        Assert.Equal(1, sheep.Acquisition.WildLevelMin);
+        Assert.Equal(5, sheep.Acquisition.WildLevelMax);
+
+        // 3. Alpaca: cage & fish pond
+        var alpaca = palsById["Alpaca"];
+        Assert.Contains("cage", alpaca.Acquisition.Sources);
+        Assert.Contains("fishing", alpaca.Acquisition.Sources);
+
+        // 4. CatMage: night-only wild + raid_egg (stripped BOSS_CatMage)
+        var catMage = palsById["CatMage"];
+        Assert.DoesNotContain("wild_day", catMage.Acquisition.Sources);
+        Assert.Contains("wild_night", catMage.Acquisition.Sources);
+        Assert.Contains("raid_egg", catMage.Acquisition.Sources);
+
+        // 5. FoxMage: fishing spot (while debug Spot_Test/Spot_01/ShadowCheck rows must NOT pollute CatMage_Fire)
+        var foxMage = palsById["FoxMage"];
+        Assert.Contains("fishing", foxMage.Acquisition.Sources);
+
+        // 6. CatMage_Fire & FoxMage_Dark: breeding_only subspecies (no world source)
+        var catMageFire = palsById["CatMage_Fire"];
+        Assert.Contains("breeding_unique", catMageFire.Acquisition.Sources);
+        Assert.Contains("breeding_mutation", catMageFire.Acquisition.Sources);
+        Assert.Contains("breeding_only", catMageFire.Acquisition.Sources);
+        Assert.DoesNotContain("wild_day", catMageFire.Acquisition.Sources);
+        Assert.DoesNotContain("fishing", catMageFire.Acquisition.Sources);
+        Assert.Null(catMageFire.Acquisition.WildLevelMin);
+        Assert.Null(catMageFire.Acquisition.WildLevelMax);
+
+        // 7. YakushimaMonster001 (Terraria collab): dungeon via DT_DungeonEnemySpawnDataTable + DT_PalWildSpawner
+        var yakushima = palsById["YakushimaMonster001"];
+        Assert.Contains("dungeon", yakushima.Acquisition.Sources);
+        Assert.DoesNotContain("breeding_only", yakushima.Acquisition.Sources);
+        Assert.Equal(33, yakushima.Acquisition.WildLevelMin);
+        Assert.Equal(35, yakushima.Acquisition.WildLevelMax);
     }
 
     internal static InMemoryArchiveReader CreateFixtureReader(
@@ -439,7 +663,7 @@ public sealed class CoreDataExtractorTests
             ["Quest_Farmer03_SheepBall"] = MonsterRow("SheepBall", isPal: true, zukan: 1, combiRank: 3050),
             ["SheepBall"] = MonsterRow("SheepBall", isPal: true, zukan: 1, combiRank: 3050, priority: 305000, rarity: 1, food: 1, stomach: 100, monsterFarm: 1, element1: "EPalElementType::Normal"),
             ["Alpaca"] = MonsterRow("Alpaca", isPal: true, zukan: 36, combiRank: 1780, priority: 178000, rarity: 2, food: 3, stomach: 220, monsterFarm: 1, element1: "EPalElementType::Normal"),
-            ["Anubis"] = MonsterRow("Anubis", isPal: true, zukan: 100, combiRank: 1140, priority: 114000, rarity: 10, food: 8, stomach: 540, handcraft: 8, mining: 6, transport: 2, element1: "EPalElementType::Earth", size: "EPalSizeType::M", passive1: "ElementBoost_Earth_2_PAL"),
+            ["Anubis"] = MonsterRow("Anubis", isPal: true, zukan: 100, combiRank: 1140, priority: 114000, rarity: 10, food: 8, stomach: 540, handcraft: 8, mining: 6, transport: 2, element1: "EPalElementType::Earth", size: "EPalSizeType::M", passive1: "ElementBoost_Earth_2_PAL", friendshipHp: 3.0f, friendshipShotAttack: 1.3f, friendshipDefense: 2.5f, friendshipCraftSpeed: 0.0f, captureRateCorrect: 0.85f, expRatio: 1.25f, firstDefeatRewardItemId: "BossDefeatReward_Anubis"),
             ["CatMage"] = MonsterRow("CatMage", isPal: true, zukan: 56, combiRank: 700, priority: 70000, rarity: 5, food: 4, stomach: 300, element1: "EPalElementType::Dark"),
             ["CatMage_Fire"] = MonsterRow("CatMage_Fire", isPal: true, zukan: 56, suffix: "B", combiRank: 680, priority: 68000, rarity: 6, food: 4, stomach: 300, element1: "EPalElementType::Fire", element2: "EPalElementType::Dark"),
             ["FoxMage"] = MonsterRow("FoxMage", isPal: true, zukan: 57, combiRank: 1160, priority: 116000, rarity: 5, food: 4, stomach: 300, element1: "EPalElementType::Fire"),
@@ -546,6 +770,24 @@ public sealed class CoreDataExtractorTests
             ["SkillUnlock_CatMage"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 3, price: 800),
             ["SkillUnlock_FoxMage"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 3, price: 800),
             ["SkillUnlock_SheepBall"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 1, price: 200),
+            // Pal souls (4), awakening items (9), talent up fruits (3, including double-underscore Fruit__defense_01)
+            ["PalUpgradeStone"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 1, price: 10),
+            ["PalUpgradeStone2"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 2, price: 10),
+            ["PalUpgradeStone3"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 3, price: 10),
+            ["PalUpgradeStone4"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 4, price: 10),
+            ["PalAwakening_Water"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Electric"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Ground"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Grass"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Fire"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Ice"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Dragon"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Dark"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["PalAwakening_Neutral"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalAwakening", rarity: 3, price: 120000),
+            ["Fruit_hp_01"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalTalentUp", rarity: 4, price: 10),
+            ["Fruit_attack_01"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalTalentUp", rarity: 4, price: 10),
+            ["Fruit__defense_01"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePalTalentUp", rarity: 4, price: 10),
+            ["BossDefeatReward_Anubis"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_BossReward", rarity: 4, price: 1),
             // Unrelated gear/weapons/building items that MUST NOT leak into items.json
             ["AssaultRifle_Default1"] = ItemRow("EPalItemTypeA::Weapon", "EPalItemTypeB::WeaponAssaultRifle", rarity: 3, price: 5000),
             ["Wood"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialProccessing", rarity: 0, price: 10),
@@ -629,15 +871,365 @@ public sealed class CoreDataExtractorTests
             ["Dummy_WorkSuitability_AddTicket_OilExtraction"] = new Dictionary<string, object?> { ["WorkSuitability"] = "EPalWorkSuitability::OilExtraction" },
         };
 
+        var characterUpgrade = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?> { ["Rank"] = 1, ["RequiredStaticItemId"] = "PalUpgradeStone", ["RequiredItemNum"] = 1, ["ResetRequiredMoney"] = 100 },
+            ["5"] = new Dictionary<string, object?> { ["Rank"] = 5, ["RequiredStaticItemId"] = "PalUpgradeStone2", ["RequiredItemNum"] = 1, ["ResetRequiredMoney"] = 1000 },
+            ["8"] = new Dictionary<string, object?> { ["Rank"] = 8, ["RequiredStaticItemId"] = "PalUpgradeStone3", ["RequiredItemNum"] = 1, ["ResetRequiredMoney"] = 2000 },
+            ["20"] = new Dictionary<string, object?> { ["Rank"] = 20, ["RequiredStaticItemId"] = "PalUpgradeStone4", ["RequiredItemNum"] = 4, ["ResetRequiredMoney"] = 30000 },
+        };
+
+        var friendshipRank = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Friendship_Rank_Minus3"] = new Dictionary<string, object?> { ["FriendShipRank"] = -3, ["RequiredPoint"] = -10000 },
+            ["Friendship_Rank_0"] = new Dictionary<string, object?> { ["FriendShipRank"] = 0, ["RequiredPoint"] = 0 },
+            ["Friendship_Rank_1"] = new Dictionary<string, object?> { ["FriendShipRank"] = 1, ["RequiredPoint"] = 6000 },
+            ["Friendship_Rank_10"] = new Dictionary<string, object?> { ["FriendShipRank"] = 10, ["RequiredPoint"] = 200000 },
+        };
+
+        var awakeningItems = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["PalAwakening_Water"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Water" },
+            ["PalAwakening_Electric"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Electricity" },
+            ["PalAwakening_Ground"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Earth" },
+            ["PalAwakening_Grass"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Leaf" },
+            ["PalAwakening_Fire"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Fire" },
+            ["PalAwakening_Ice"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Ice" },
+            ["PalAwakening_Dragon"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Dragon" },
+            ["PalAwakening_Dark"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Dark" },
+            ["PalAwakening_Neutral"] = new Dictionary<string, object?> { ["ElementType"] = "EPalElementType::Normal" },
+        };
+
+        var talentUpItems = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Fruit_hp_01"] = new Dictionary<string, object?> { ["TalentType"] = "EPalTalentType::HP", ["AddValue"] = 10 },
+            ["Fruit_attack_01"] = new Dictionary<string, object?> { ["TalentType"] = "EPalTalentType::Attack", ["AddValue"] = 10 },
+            // Intentional double-underscore matching official DT_TalentUpItem row key
+            ["Fruit__defense_01"] = new Dictionary<string, object?> { ["TalentType"] = "EPalTalentType::Defense", ["AddValue"] = 10 },
+        };
+
+        var expTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?> { ["DropEXP"] = 7, ["PalNextEXP"] = 0, ["PalTotalEXP"] = 0 },
+            ["2"] = new Dictionary<string, object?> { ["DropEXP"] = 9, ["PalNextEXP"] = 25, ["PalTotalEXP"] = 25 },
+            ["100"] = new Dictionary<string, object?> { ["DropEXP"] = 147383, ["PalNextEXP"] = 19512359, ["PalTotalEXP"] = 368180439 },
+        };
+
+        var labResearch = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Handcraft1"] = new Dictionary<string, object?>
+            {
+                ["TextId"] = "NAME_HANDCRAFT1",
+                ["LabCategoryWorkSuitability"] = "EPalWorkSuitability::Handcraft",
+                ["LabCategorySubType"] = "EPalLabCategorySubType::CraftSpeed_Handcraft",
+                ["RequiredWorkAmount"] = 50000,
+                ["RequiredResearchId"] = "None",
+                ["Material1_Id"] = "Wood",
+                ["Material1_Count"] = 50,
+                ["Material2_Id"] = "None",
+                ["Material2_Count"] = 0,
+                ["Material3_Id"] = "None",
+                ["Material3_Count"] = 0,
+                ["Material4_Id"] = "None",
+                ["Material4_Count"] = 0,
+                ["EffectType"] = "EPalPassiveSkillEffectType::CraftSpeed",
+                ["EffectValue"] = 10.0f,
+                ["EffectOptionWorkSuitability"] = "EPalWorkSuitability::Handcraft",
+                ["EffectOptionItemType"] = "EPalPassiveSkillEffectTargetItemType::None",
+                ["EffectDescriptionTextIdOverwrite"] = "None",
+                ["bIsEssential"] = true,
+            },
+            ["Handcraft1_2"] = new Dictionary<string, object?>
+            {
+                ["TextId"] = "NAME_HANDCRAFT2",
+                ["LabCategoryWorkSuitability"] = "EPalWorkSuitability::Handcraft",
+                ["LabCategorySubType"] = "EPalLabCategorySubType::CraftSpeed_Handcraft",
+                ["RequiredWorkAmount"] = 200000,
+                ["RequiredResearchId"] = "Handcraft1",
+                ["Material1_Id"] = "Wood",
+                ["Material1_Count"] = 100,
+                ["Material2_Id"] = "None",
+                ["Material2_Count"] = 0,
+                ["Material3_Id"] = "None",
+                ["Material3_Count"] = 0,
+                ["Material4_Id"] = "None",
+                ["Material4_Count"] = 0,
+                ["EffectType"] = "EPalPassiveSkillEffectType::CraftSpeed",
+                ["EffectValue"] = 5.0f,
+                ["EffectOptionWorkSuitability"] = "EPalWorkSuitability::Handcraft",
+                ["EffectOptionItemType"] = "EPalPassiveSkillEffectTargetItemType::None",
+                ["EffectDescriptionTextIdOverwrite"] = "None",
+                ["bIsEssential"] = false,
+            },
+        };
+
+        var techUnlocks = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Workbench"] = new Dictionary<string, object?>
+            {
+                ["UnlockItemRecipes"] = new List<object?>(),
+                ["LevelCap"] = 1,
+                ["Cost"] = 1,
+                ["IsBossTechnology"] = false,
+                ["RequireDefeatTowerBoss"] = "EPalBossType::None",
+                ["RequireResearchId"] = "None",
+            },
+            ["SkillUnlock_SheepBall"] = new Dictionary<string, object?>
+            {
+                ["UnlockItemRecipes"] = new List<object?> { "SkillUnlock_SheepBall" },
+                ["LevelCap"] = 5,
+                ["Cost"] = 1,
+                ["IsBossTechnology"] = false,
+                ["RequireDefeatTowerBoss"] = "EPalBossType::None",
+                ["RequireResearchId"] = "None",
+            },
+            ["SkillUnlock_Alpaca"] = new Dictionary<string, object?>
+            {
+                ["UnlockItemRecipes"] = new List<object?> { "SkillUnlock_Alpaca" },
+                ["LevelCap"] = 7,
+                ["Cost"] = 1,
+                ["IsBossTechnology"] = false,
+                ["RequireDefeatTowerBoss"] = "EPalBossType::None",
+                ["RequireResearchId"] = "None",
+            },
+            ["SkillUnlock_CatMage"] = new Dictionary<string, object?>
+            {
+                ["UnlockItemRecipes"] = new List<object?> { "SkillUnlock_CatMage" },
+                ["LevelCap"] = 24,
+                ["Cost"] = 2,
+                ["IsBossTechnology"] = true,
+                ["RequireDefeatTowerBoss"] = "EPalBossType::GrassBoss",
+                ["RequireResearchId"] = "None",
+            },
+            ["SkillUnlock_FoxMage"] = new Dictionary<string, object?>
+            {
+                ["UnlockItemRecipes"] = new List<object?> { "SkillUnlock_FoxMage" },
+                ["LevelCap"] = 30,
+                ["Cost"] = 3,
+                ["IsBossTechnology"] = false,
+                ["RequireDefeatTowerBoss"] = "EPalBossType::None",
+                ["RequireResearchId"] = "Handcraft1",
+            },
+        };
+
+        var paldexDistribution = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["SheepBall"] = new Dictionary<string, object?>
+            {
+                ["dayTimeLocations"] = new Dictionary<string, object?> { ["locations"] = new List<object?> { "X=100 Y=200 Z=0" } },
+                ["nightTimeLocations"] = new Dictionary<string, object?> { ["locations"] = new List<object?> { "X=100 Y=200 Z=0" } },
+            },
+            ["CatMage"] = new Dictionary<string, object?>
+            {
+                ["dayTimeLocations"] = new Dictionary<string, object?> { ["locations"] = new List<object?>() },
+                ["nightTimeLocations"] = new Dictionary<string, object?> { ["locations"] = new List<object?> { "X=300 Y=400 Z=0" } },
+            },
+        };
+
+        var wildSpawners = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Placeholder_ZeroWeight"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "grass_common",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::Common",
+                ["Weight"] = 0.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Undefined",
+                ["Pal_1"] = "CatMage_Fire",
+                ["LvMin_1"] = 1,
+                ["LvMax_1"] = 99,
+            },
+            ["Placeholder_RowName"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "grass_common",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::Common",
+                ["Weight"] = 100.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Undefined",
+                ["Pal_1"] = "RowName",
+                ["LvMin_1"] = 1,
+                ["LvMax_1"] = 1,
+            },
+            ["Grass_Sheep"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "grass_common",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::Common",
+                ["Weight"] = 100.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Undefined",
+                ["Pal_1"] = "SheepBall",
+                ["LvMin_1"] = 1,
+                ["LvMax_1"] = 5,
+            },
+            ["Night_CatMage"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "night_common",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::Common",
+                ["Weight"] = 50.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Night",
+                ["Pal_1"] = "CatMage",
+                ["LvMin_1"] = 20,
+                ["LvMax_1"] = 25,
+            },
+            ["FieldBoss_Anubis"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "desert_FBOSS_Anubis",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::FieldBoss",
+                ["Weight"] = 100.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Undefined",
+                ["Pal_1"] = "BOSS_Anubis",
+                ["LvMin_1"] = 47,
+                ["LvMax_1"] = 47,
+            },
+            ["Dungeon_Yakushima"] = new Dictionary<string, object?>
+            {
+                ["SpawnerName"] = "60_1_dungeon_yakushima",
+                ["SpawnerType"] = "EPalSpawnedCharacterType::Common",
+                ["Weight"] = 100.0f,
+                ["OnlyTime"] = "EPalOneDayTimeType::Undefined",
+                ["Pal_1"] = "YakushimaMonster001",
+                ["LvMin_1"] = 33,
+                ["LvMax_1"] = 35,
+            },
+        };
+
+        var bossSpawnerLocations = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["0"] = new Dictionary<string, object?>
+            {
+                ["SpawnerID"] = "desert_FBOSS_Anubis",
+                ["CharacterID"] = "BOSS_Anubis",
+                ["Level"] = 47,
+            },
+        };
+
+        var dungeonEnemySpawns = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?>
+            {
+                ["SpawnAreaId"] = "Yakushima01",
+                ["SpawnerName"] = "60_1_dungeon_yakushima",
+            },
+        };
+
+        var fishingSpotPalSpawner = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Pal_1"] = new Dictionary<string, object?>
+            {
+                ["PalName"] = new Dictionary<string, object?> { ["Key"] = "FoxMage" },
+                ["LevelMin"] = 10,
+                ["LevelMax"] = 15,
+            },
+        };
+
+        var fishPondLottery = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?>
+            {
+                ["LotteryName"] = "Small",
+                ["Weight"] = 1.0f,
+                ["CharacterId"] = "Alpaca",
+                ["CharacterLevelMin"] = 11,
+                ["CharacterLevelMax"] = 18,
+            },
+        };
+
+        var fishShadows = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Fish_Real_Fox"] = new Dictionary<string, object?> { ["PalId"] = "FoxMage" },
+            ["Fish_Test_CatFire"] = new Dictionary<string, object?> { ["PalId"] = "CatMage_Fire" },
+        };
+
+        var fishingSpotLottery = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?> { ["LotteryName"] = "FishingSpot_A_Ocean_Common", ["Weight"] = 20.0f, ["FishShadowId"] = "Fish_Real_Fox" },
+            ["2"] = new Dictionary<string, object?> { ["LotteryName"] = "Spot_01", ["Weight"] = 15.0f, ["FishShadowId"] = "Fish_Test_CatFire" },
+            ["3"] = new Dictionary<string, object?> { ["LotteryName"] = "Spot_Test", ["Weight"] = 10.0f, ["FishShadowId"] = "Fish_Test_CatFire" },
+            ["4"] = new Dictionary<string, object?> { ["LotteryName"] = "ShadowCheck01", ["Weight"] = 10.0f, ["FishShadowId"] = "Fish_Test_CatFire" },
+        };
+
+        var raidBosses = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["PalSummon_CatMage"] = new Dictionary<string, object?>
+            {
+                ["EggPalIDAndWeight"] = new List<KeyValuePair<object?, object?>>
+                {
+                    new(new Dictionary<string, object?> { ["Key"] = "BOSS_CatMage" }, 0.1f),
+                    new(new Dictionary<string, object?> { ["Key"] = "CatMage" }, 0.9f),
+                },
+            },
+        };
+
+        var capturedCagePals = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?>
+            {
+                ["FieldName"] = "Grass",
+                ["PalID"] = "Alpaca",
+                ["Weight"] = 1.0f,
+                ["MinLevel"] = 5,
+                ["MaxLevel"] = 10,
+            },
+        };
+
+        var palShopCreate = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Shop_00"] = new Dictionary<string, object?>
+            {
+                ["CharacterIDArray"] = new List<object?>
+                {
+                    new Dictionary<string, object?> { ["Key"] = "SheepBall" },
+                },
+            },
+        };
+
+        var palRecruitIndex = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["1"] = new Dictionary<string, object?>
+            {
+                ["BaseCampLevelMin"] = 7,
+                ["BaseCampLevelMax"] = 13,
+                ["PalRecruitMonsterInfo"] = "Pal/Content/Pal/DataTable/Invader/PalRecruiter/DT_PalRecruitMonster_Grass.DT_PalRecruitMonster_Grass",
+            },
+        };
+
+        var palRecruitGrass = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["RecruitPal_1"] = new Dictionary<string, object?>
+            {
+                ["PalName"] = new Dictionary<string, object?> { ["Key"] = "SheepBall" },
+                ["Weight"] = 100.0f,
+                ["LevelMin"] = 15,
+                ["LevelMax"] = 25,
+            },
+        };
+
         var tables = new Dictionary<string, TableReadResult>(StringComparer.OrdinalIgnoreCase)
         {
             ["Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter.uasset"] = TableReadResult.Ok(monsters),
             ["Pal/Content/Pal/DataTable/Character/DT_PalCombiUnique.uasset"] = TableReadResult.Ok(combiUnique),
             ["Pal/Content/Pal/DataTable/Character/DT_PalBPClass.uasset"] = TableReadResult.Ok(bpClasses),
             ["Pal/Content/Pal/DataTable/Character/DT_PalDropItem.uasset"] = TableReadResult.Ok(dropItems),
+            ["Pal/Content/Pal/DataTable/Character/DT_CharacterUpgradeMasterDataTable.uasset"] = TableReadResult.Ok(characterUpgrade),
+            ["Pal/Content/Pal/DataTable/Character/DT_CapturedCagePal.uasset"] = TableReadResult.Ok(capturedCagePals),
+            ["Pal/Content/Pal/DataTable/Friendship/DT_FriendshipRankTable.uasset"] = TableReadResult.Ok(friendshipRank),
             ["Pal/Content/Pal/DataTable/Item/DT_ItemLotteryDataTable.uasset"] = TableReadResult.Ok(itemLottery),
             ["Pal/Content/Pal/DataTable/Item/DT_ItemDataTable.uasset"] = TableReadResult.Ok(items),
             ["Pal/Content/Pal/DataTable/Item/DT_GainWorkSuitabilityRankItem.uasset"] = TableReadResult.Ok(gainWorkRankItems),
+            ["Pal/Content/Pal/DataTable/Item/DT_PalAwakeningItemElement.uasset"] = TableReadResult.Ok(awakeningItems),
+            ["Pal/Content/Pal/DataTable/Item/DT_TalentUpItem.uasset"] = TableReadResult.Ok(talentUpItems),
+            ["Pal/Content/Pal/DataTable/Exp/Migration/DT_PalExpTable_V1.uasset"] = TableReadResult.Ok(expTable),
+            ["Pal/Content/Pal/DataTable/Lab/DT_LabResearchDataTable.uasset"] = TableReadResult.Ok(labResearch),
+            ["Pal/Content/Pal/DataTable/Technology/DT_TechnologyRecipeUnlock.uasset"] = TableReadResult.Ok(techUnlocks),
+            ["Pal/Content/Pal/DataTable/UI/DT_PaldexDistributionData.uasset"] = TableReadResult.Ok(paldexDistribution),
+            ["Pal/Content/Pal/DataTable/UI/DT_BossSpawnerLoactionData.uasset"] = TableReadResult.Ok(bossSpawnerLocations),
+            ["Pal/Content/Pal/DataTable/Spawner/DT_PalWildSpawner.uasset"] = TableReadResult.Ok(wildSpawners),
+            ["Pal/Content/Pal/DataTable/Dungeon/DT_DungeonEnemySpawnDataTable.uasset"] = TableReadResult.Ok(dungeonEnemySpawns),
+            ["Pal/Content/Pal/DataTable/Fishing/DT_PalFishingSpotPalSpawnerDataTable.uasset"] = TableReadResult.Ok(fishingSpotPalSpawner),
+            ["Pal/Content/Pal/DataTable/Fishing/DT_PalFishPondLotteryDataTable.uasset"] = TableReadResult.Ok(fishPondLottery),
+            ["Pal/Content/Pal/DataTable/Fishing/DT_PalFishingSpotLotteryDataTable.uasset"] = TableReadResult.Ok(fishingSpotLottery),
+            ["Pal/Content/Pal/DataTable/Fishing/DT_PalFishShadowDataTable.uasset"] = TableReadResult.Ok(fishShadows),
+            ["Pal/Content/Pal/Blueprint/RaidBoss/DT_PalRaidBoss.uasset"] = TableReadResult.Ok(raidBosses),
+            ["Pal/Content/Pal/DataTable/PalShop/DT_PalShopCreateData.uasset"] = TableReadResult.Ok(palShopCreate),
+            ["Pal/Content/Pal/DataTable/Invader/PalRecruiter/DT_PalRecruitDataTable.uasset"] = TableReadResult.Ok(palRecruitIndex),
+            ["Pal/Content/Pal/DataTable/Invader/PalRecruiter/DT_PalRecruitMonster_Grass.uasset"] = TableReadResult.Ok(palRecruitGrass),
             ["Pal/Content/Pal/DataTable/PassiveSkill/DT_PassiveSkill_Main.uasset"] = TableReadResult.Ok(passiveSkills),
             ["Pal/Content/Pal/DataTable/MapObject/DT_OperatingTablePassiveSkillDataTable.uasset"] = TableReadResult.Ok(operatingTable),
             ["Pal/Content/Pal/DataTable/Waza/DT_WazaDataTable.uasset"] = TableReadResult.Ok(wazaTable),
@@ -678,6 +1270,54 @@ public sealed class CoreDataExtractorTests
                 new("EPalElementType::Dragon", new Dictionary<string, object?> { ["Key"] = "PalEgg_Dragon" }),
             },
             ["PalEggMapObjectId_Mutation"] = new Dictionary<string, object?> { ["Key"] = "PalEgg_MutationPal" },
+            ["CharacterMaxLevel"] = 80,
+            ["CharacterMaxRank"] = 5,
+            ["AwakeningStatusMultiply"] = 1.1f,
+            ["StatusCalculate_ConstPlus_HP"] = 500.0f,
+            ["StatusCalculate_ConstPlus_Attack"] = 100.0f,
+            ["StatusCalculate_LevelMultiply_HP"] = 0.5f,
+            ["StatusCalculate_LevelMultiply_Attack"] = 0.075f,
+            ["StatusCalculate_LevelMultiply_Defense"] = 0.075f,
+            ["StatusCalculate_TribeMultiply_CraftSpeed"] = 0.7f,
+            ["StatusCalculate_GenkaiToppa_PerAdd"] = 0.05f,
+            ["TransportItemAbsorbRangeByWorkSuitabilityRank"] = new List<object?> { 0f, 0f, 0f, 0f, 300f, 400f, 500f, 600f, 700f, 800f, 1000f },
+            ["CaptureSphereLevelMap"] = new List<KeyValuePair<object?, object?>>
+            {
+                new("EPalCaptureSphereLevelType::Normal", 7),
+                new("EPalCaptureSphereLevelType::Mega", 14),
+                new("EPalCaptureSphereLevelType::Ancient_2", 64),
+            },
+            ["FriendshipPoint_AutoIncrementInteravalMinutes"] = 5,
+            ["FriendshipPoint_AutoIncrementActiveOtomo"] = 500,
+            ["FriendshipPoint_AutoIncrementOtomo"] = 500,
+            ["FriendshipPoint_AutoIncrementWorker"] = 5,
+            ["FriendshipPoint_AutoIncrementRequireSanity"] = 50,
+            ["FriendshipPoint_Petting"] = 10,
+            ["FriendshipPoint_Min"] = 0,
+            ["FriendshipPoint_WorkHardRate"] = new List<KeyValuePair<object?, object?>>
+            {
+                new("EPalBaseCampPassiveEffectWorkHardType::VeryHard", 0.6f),
+                new("EPalBaseCampPassiveEffectWorkHardType::Hard", 0.8f),
+                new("EPalBaseCampPassiveEffectWorkHardType::Normal", 1.0f),
+                new("EPalBaseCampPassiveEffectWorkHardType::Easy", 1.2f),
+            },
+            ["WorkSuitabilityDefineDataMap"] = new List<KeyValuePair<object?, object?>>
+            {
+                new("EPalWorkSuitability::EmitFlame", WorkSpeedEntry([0, 50, 80, 140, 240, 400, 680, 1100, 1900, 3200, 5400])),
+                new("EPalWorkSuitability::Watering", WorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000])),
+                new("EPalWorkSuitability::Seeding", WorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000])),
+                new("EPalWorkSuitability::GenerateElectricity", WorkSpeedEntry([0, 250, 325, 400, 500, 750, 1000, 1500, 2000, 3000, 4000])),
+                new("EPalWorkSuitability::Handcraft", WorkSpeedEntry([0, 50, 80, 140, 240, 400, 680, 1100, 1900, 3200, 5400])),
+                new("EPalWorkSuitability::OilExtraction", WorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000])),
+                new("EPalWorkSuitability::ProductMedicine", WorkSpeedEntry([0, 50, 80, 140, 240, 400, 680, 1100, 1900, 3200, 5400])),
+                new("EPalWorkSuitability::Anyone", WorkSpeedEntry([100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100])),
+                new("EPalWorkSuitability::Transport", WorkSpeedEntry([0, 2, 5, 10, 20, 40, 70, 120, 200, 320, 500])),
+                new("EPalWorkSuitability::Cool", WorkSpeedEntry([0, 50, 80, 140, 240, 400, 680, 1100, 1900, 3200, 5400])),
+                new("EPalWorkSuitability::MonsterFarm", WorkSpeedEntry([10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30])),
+            },
+            ["WorkSuitabilityDefineData_Collection"] = CommonWorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000]),
+            ["WorkSuitabilityDefineData_Deforest"] = CommonWorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000]),
+            ["WorkSuitabilityDefineData_Mining"] = CommonWorkSpeedEntry([0, 50, 70, 100, 140, 190, 260, 370, 510, 720, 1000]),
         };
 
         if (!string.IsNullOrEmpty(omitGameSettingProperty))
@@ -813,7 +1453,14 @@ public sealed class CoreDataExtractorTests
         string element1 = "EPalElementType::Normal",
         string element2 = "EPalElementType::None",
         string size = "EPalSizeType::XS",
-        string passive1 = "None") =>
+        string passive1 = "None",
+        float friendshipHp = 1.0f,
+        float friendshipShotAttack = 1.0f,
+        float friendshipDefense = 1.0f,
+        float friendshipCraftSpeed = 0.0f,
+        float captureRateCorrect = 1.0f,
+        float expRatio = 1.0f,
+        string firstDefeatRewardItemId = "None") =>
         new(StringComparer.Ordinal)
         {
             ["Tribe"] = $"EPalTribeID::{tribe}",
@@ -850,6 +1497,13 @@ public sealed class CoreDataExtractorTests
             ["Defense"] = 100,
             ["Support"] = 100,
             ["CraftSpeed"] = 100,
+            ["Friendship_HP"] = friendshipHp,
+            ["Friendship_ShotAttack"] = friendshipShotAttack,
+            ["Friendship_Defense"] = friendshipDefense,
+            ["Friendship_CraftSpeed"] = friendshipCraftSpeed,
+            ["CaptureRateCorrect"] = captureRateCorrect,
+            ["ExpRatio"] = expRatio,
+            ["FirstDefeatRewardItemID"] = firstDefeatRewardItemId,
             ["MaleProbability"] = 50,
             ["SlowWalkSpeed"] = 50,
             ["WalkSpeed"] = 100,
@@ -1030,6 +1684,18 @@ public sealed class CoreDataExtractorTests
                     },
                 }
                 : new List<object?>(),
+        };
+
+    private static Dictionary<string, object?> WorkSpeedEntry(int[] speeds) =>
+        new(StringComparer.Ordinal)
+        {
+            ["CraftSpeeds"] = speeds.Select(s => (object?)s).ToList(),
+        };
+
+    private static Dictionary<string, object?> CommonWorkSpeedEntry(int[] speeds) =>
+        new(StringComparer.Ordinal)
+        {
+            ["CommonDefineData"] = WorkSpeedEntry(speeds),
         };
 
     internal sealed class InMemoryArchiveReader(

@@ -25,6 +25,7 @@ public static class DatasetValidator
         ValidateActiveSkills(dataset.ActiveSkills, dataset.Pals, errors);
         ValidatePartnerSkills(dataset.PartnerSkills, dataset.Pals, errors);
         ValidateItems(dataset.Items, errors);
+        ValidateProgression(dataset.Progression, dataset.Breeding.Rules.WorkSuitabilityMaxRank, errors);
         ValidateCrossTableReferences(dataset, errors);
         ValidateRegression(dataset, previousManifest, allowRegression, errors, warnings);
 
@@ -38,8 +39,14 @@ public static class DatasetValidator
             ["activeSkillsEggOnly"] = dataset.ActiveSkills.Skills.Count(s => s.IsEggOnlyMove),
             ["activeSkillsExclusive"] = dataset.ActiveSkills.Skills.Count(s => s.IsExclusive),
             ["activeSkillsWithFruit"] = dataset.ActiveSkills.Skills.Count(s => s.HasSkillFruit),
+            ["awakeningItems"] = dataset.Progression.AwakeningItems.Count,
             ["cakes"] = dataset.Breeding.Cakes.Count,
+            ["expLevels"] = dataset.Progression.ExpCurve.Count,
+            ["friendshipRanks"] = dataset.Progression.FriendshipRanks.Count,
             ["items"] = dataset.Items.Count,
+            ["labResearch"] = dataset.Progression.LabResearch.Count,
+            ["palGearWithTechUnlock"] = dataset.Items.Count(i => i.Categories.Contains("pal_gear") && i.TechUnlock is not null),
+            ["palSoulUpgrades"] = dataset.Progression.PalSoulUpgrades.Count,
             ["pals"] = dataset.Pals.Count,
             ["palsBreedable"] = dataset.Pals.Count(p => p.IsBreedable),
             ["palsInPaldeck"] = dataset.Pals.Count(p => p.IsInPaldeck),
@@ -49,6 +56,7 @@ public static class DatasetValidator
             ["partnerSkillsMounts"] = dataset.PartnerSkills.Count(ps => ps.CanRide),
             ["passives"] = dataset.Passives.Count,
             ["passivesSurgerySupported"] = dataset.Passives.Count(p => p.Surgery.Supported),
+            ["talentUpFruits"] = dataset.Progression.TalentUpFruits.Count,
             ["uniqueCombos"] = dataset.Breeding.UniqueCombos.Count,
         };
 
@@ -146,6 +154,52 @@ public static class DatasetValidator
                     {
                         errors.Add($"帕魯 {pal.Id} 的 WorkSuitability.{workKey} 不可為負數（實際：{level}）。");
                     }
+                }
+            }
+
+            if (pal.FriendshipGrowth is null ||
+                pal.FriendshipGrowth.Hp < 0 ||
+                pal.FriendshipGrowth.ShotAttack < 0 ||
+                pal.FriendshipGrowth.Defense < 0 ||
+                pal.FriendshipGrowth.CraftSpeed < 0)
+            {
+                errors.Add($"帕魯 {pal.Id} 的信賴度成長係數 (FriendshipGrowth) 缺失或為負數。");
+            }
+
+            if (pal.CaptureRateCorrect <= 0)
+            {
+                errors.Add($"帕魯 {pal.Id} 的 CaptureRateCorrect 必須大於 0（實際：{pal.CaptureRateCorrect}）。");
+            }
+
+            if (pal.ExpRatio <= 0)
+            {
+                errors.Add($"帕魯 {pal.Id} 的 ExpRatio 必須大於 0（實際：{pal.ExpRatio}）。");
+            }
+
+            if (pal.Acquisition is null || pal.Acquisition.Sources is null || pal.Acquisition.Sources.Count == 0)
+            {
+                errors.Add($"帕魯 {pal.Id} 缺少有效取得方式 (acquisition.sources 不可為空，禁止孤兒帕魯)。");
+            }
+            else
+            {
+                foreach (var source in pal.Acquisition.Sources)
+                {
+                    if (!CoreSchemaConstants.ValidAcquisitionSources.Contains(source))
+                    {
+                        errors.Add($"帕魯 {pal.Id} 的取得方式 (acquisition) 包含無效標籤：{source}");
+                    }
+                }
+
+                if (pal.Acquisition.WildLevelMin.HasValue && pal.Acquisition.WildLevelMin.Value < 1)
+                {
+                    errors.Add($"帕魯 {pal.Id} 的 WildLevelMin 不可小於 1（實際：{pal.Acquisition.WildLevelMin}）。");
+                }
+
+                if (pal.Acquisition.WildLevelMin.HasValue &&
+                    pal.Acquisition.WildLevelMax.HasValue &&
+                    pal.Acquisition.WildLevelMax.Value < pal.Acquisition.WildLevelMin.Value)
+                {
+                    errors.Add($"帕魯 {pal.Id} 的野外等級區間異常：{pal.Acquisition.WildLevelMin}..{pal.Acquisition.WildLevelMax}");
                 }
             }
         }
@@ -448,6 +502,198 @@ public static class DatasetValidator
                         errors.Add($"道具 {item.Id} 包含無效分類：{cat}");
                     }
                 }
+
+                if (item.Categories.Contains("pal_gear") &&
+                    (item.TechUnlock is null || item.TechUnlock.Level < 1 || item.TechUnlock.Cost < 0))
+                {
+                    errors.Add($"帕魯裝備／鞍具 {item.Id} 缺少有效的科技解鎖資訊 (TechUnlock)。");
+                }
+            }
+        }
+    }
+
+    private static void ValidateProgression(
+        ProgressionDocument progression,
+        int workSuitabilityMaxRank,
+        List<string> errors)
+    {
+        if (progression is null)
+        {
+            errors.Add("養成數值與公式物件 (progression) 不可為空。");
+            return;
+        }
+
+        var formulas = progression.StatFormulas;
+        if (formulas is null ||
+            formulas.CharacterMaxLevel <= 0 ||
+            formulas.CharacterMaxRank <= 0 ||
+            formulas.AwakeningStatusMultiply <= 0 ||
+            formulas.ConstPlusHp <= 0 ||
+            formulas.ConstPlusAttack <= 0 ||
+            formulas.LevelMultiplyHp <= 0 ||
+            formulas.LevelMultiplyAttack <= 0 ||
+            formulas.LevelMultiplyDefense <= 0 ||
+            formulas.TribeMultiplyCraftSpeed <= 0 ||
+            formulas.CondensationPerStarAdd <= 0)
+        {
+            errors.Add("養成數值公式常數 (progression.statFormulas) 缺失或包含非正數值。");
+        }
+
+        if (progression.WorkSuitabilityCraftSpeeds is null)
+        {
+            errors.Add("工作適應性工速曲線 (progression.workSuitabilityCraftSpeeds) 不可為空。");
+        }
+        else
+        {
+            var expectedLen = workSuitabilityMaxRank + 1;
+            foreach (var workType in CoreSchemaConstants.ImplementedWorkSuitabilities)
+            {
+                if (!progression.WorkSuitabilityCraftSpeeds.TryGetValue(workType, out var curve))
+                {
+                    errors.Add($"工作適應性工速曲線缺少必要項目：{workType}");
+                }
+                else if (curve.Count != expectedLen)
+                {
+                    errors.Add($"工作適應性 {workType} 工速曲線長度無效（預期 {expectedLen}，實際 {curve.Count}）。");
+                }
+            }
+        }
+
+        if (progression.TransportItemAbsorbRangeByRank is null || progression.TransportItemAbsorbRangeByRank.Count == 0)
+        {
+            errors.Add("搬運吸附半徑曲線 (progression.transportItemAbsorbRangeByRank) 不可為空。");
+        }
+
+        if (progression.CaptureSphereLevelMap is null || progression.CaptureSphereLevelMap.Count == 0)
+        {
+            errors.Add("帕魯球捕捉等級對照表 (progression.captureSphereLevelMap) 不可為空。");
+        }
+
+        if (progression.FriendshipSettings is null ||
+            progression.FriendshipSettings.IntervalMinutes <= 0 ||
+            progression.FriendshipSettings.WorkHardRateByMode.Count == 0)
+        {
+            errors.Add("信賴度自動成長常數 (progression.friendshipSettings) 缺失或無效。");
+        }
+
+        if (progression.PalSoulUpgrades is null || progression.PalSoulUpgrades.Count == 0)
+        {
+            errors.Add("帕魯之魂強化表 (progression.palSoulUpgrades) 不可為空。");
+        }
+        else
+        {
+            var seenRanks = new HashSet<int>();
+            foreach (var rank in progression.PalSoulUpgrades)
+            {
+                if (!seenRanks.Add(rank.Rank))
+                {
+                    errors.Add($"帕魯之魂強化表發現重複等級：{rank.Rank}");
+                }
+
+                if (rank.Rank < 1 || rank.RequiredItemNum < 1 || string.IsNullOrWhiteSpace(rank.RequiredItemId))
+                {
+                    errors.Add($"帕魯之魂強化表等級 {rank.Rank} 數值無效。");
+                }
+            }
+        }
+
+        if (progression.FriendshipRanks is null || progression.FriendshipRanks.Count == 0)
+        {
+            errors.Add("信賴度等級門檻表 (progression.friendshipRanks) 不可為空。");
+        }
+        else
+        {
+            var seenRanks = new HashSet<int>();
+            foreach (var rank in progression.FriendshipRanks)
+            {
+                if (!seenRanks.Add(rank.Rank))
+                {
+                    errors.Add($"信賴度等級門檻表發現重複等級：{rank.Rank}");
+                }
+            }
+        }
+
+        if (progression.AwakeningItems is null || progression.AwakeningItems.Count == 0)
+        {
+            errors.Add("屬性覺醒道具對照表 (progression.awakeningItems) 不可為空。");
+        }
+        else
+        {
+            var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in progression.AwakeningItems)
+            {
+                if (!seenIds.Add(item.ItemId))
+                {
+                    errors.Add($"屬性覺醒道具表發現重複道具：{item.ItemId}");
+                }
+
+                if (!CoreSchemaConstants.ValidElements.Contains(item.Element))
+                {
+                    errors.Add($"屬性覺醒道具 {item.ItemId} 的屬性無效：{item.Element}");
+                }
+            }
+        }
+
+        if (progression.TalentUpFruits is null || progression.TalentUpFruits.Count == 0)
+        {
+            errors.Add("IV 強化果實對照表 (progression.talentUpFruits) 不可為空。");
+        }
+        else
+        {
+            var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var fruit in progression.TalentUpFruits)
+            {
+                if (!seenIds.Add(fruit.ItemId))
+                {
+                    errors.Add($"IV 強化果實表發現重複道具：{fruit.ItemId}");
+                }
+
+                if (!CoreSchemaConstants.ValidTalentTypes.Contains(fruit.TalentType) || fruit.AddValue <= 0)
+                {
+                    errors.Add($"IV 強化果實 {fruit.ItemId} 的屬性或數值無效（{fruit.TalentType}, +{fruit.AddValue}）。");
+                }
+            }
+        }
+
+        if (progression.ExpCurve is null || progression.ExpCurve.Count == 0)
+        {
+            errors.Add("帕魯升級經驗曲線 (progression.expCurve) 不可為空。");
+        }
+        else
+        {
+            var seenLevels = new HashSet<int>();
+            foreach (var entry in progression.ExpCurve)
+            {
+                if (!seenLevels.Add(entry.Level))
+                {
+                    errors.Add($"帕魯升級經驗曲線發現重複等級：{entry.Level}");
+                }
+
+                if (entry.Level < 1 || entry.PalNextExp < 0 || entry.PalTotalExp < 0 || entry.DropExp < 0)
+                {
+                    errors.Add($"帕魯升級經驗曲線等級 {entry.Level} 包含無效數值。");
+                }
+            }
+        }
+
+        if (progression.LabResearch is null || progression.LabResearch.Count == 0)
+        {
+            errors.Add("帕魯工作研究所資料表 (progression.labResearch) 不可為空。");
+        }
+        else
+        {
+            var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var research in progression.LabResearch)
+            {
+                if (string.IsNullOrWhiteSpace(research.Id) || !seenIds.Add(research.Id))
+                {
+                    errors.Add($"帕魯工作研究所發現無效或重複主鍵：{research.Id}");
+                }
+
+                if (string.IsNullOrWhiteSpace(research.TextId) || research.RequiredWorkAmount <= 0)
+                {
+                    errors.Add($"帕魯工作研究所 {research.Id} 缺少有效 TextId 或 RequiredWorkAmount。");
+                }
             }
         }
     }
@@ -493,6 +739,12 @@ public static class DatasetValidator
             if (!dataset.ActiveSkills.PalLearnsets.TryGetValue(pal.Id, out var learnset) || learnset.Count == 0)
             {
                 errors.Add($"帕魯 {pal.Id} 在 active-skills.palLearnsets 中缺少升級習得表。");
+            }
+
+            if (!string.IsNullOrWhiteSpace(pal.FirstDefeatRewardItemId) &&
+                !itemIds.Contains(pal.FirstDefeatRewardItemId))
+            {
+                errors.Add($"帕魯 {pal.Id} 的首勝獎勵道具 FirstDefeatRewardItemId 不存在於 items：{pal.FirstDefeatRewardItemId}");
             }
         }
 
@@ -545,7 +797,7 @@ public static class DatasetValidator
             }
         }
 
-        // 5. PartnerSkills -> Restriction Items (Saddles / Pal Gear) & ActiveSkillWazaId
+        // 5. PartnerSkills -> Restriction Items (Saddles / Pal Gear), SaddleUnlockLevel & ActiveSkillWazaId
         foreach (var ps in dataset.PartnerSkills)
         {
             foreach (var itemId in ps.RestrictionItemIds)
@@ -554,6 +806,11 @@ public static class DatasetValidator
                 {
                     errors.Add($"夥伴技能 {ps.Id} 的鞍具／裝備需求參照了不存在的道具：{itemId}");
                 }
+            }
+
+            if (ps.RestrictionItemIds.Count > 0 && (!ps.SaddleUnlockLevel.HasValue || ps.SaddleUnlockLevel.Value < 1))
+            {
+                errors.Add($"夥伴技能 {ps.Id} 具備帕魯裝備需求但缺少有效的科技解鎖等級 SaddleUnlockLevel。");
             }
 
             if (!string.IsNullOrWhiteSpace(ps.ActiveSkillWazaId) && !activeSkillIds.Contains(ps.ActiveSkillWazaId))
@@ -578,6 +835,55 @@ public static class DatasetValidator
             if (!string.IsNullOrWhiteSpace(item.WorkSuitability) && !implementedWork.Contains(item.WorkSuitability))
             {
                 errors.Add($"道具 {item.Id} 參照了未實裝或無效的工作適應性 WorkSuitability：{item.WorkSuitability}");
+            }
+        }
+
+        // 7. Progression -> Items & LabResearch prerequisites (plus TechUnlock.RequireResearchId)
+        if (dataset.Progression is not null)
+        {
+            var itemsById = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
+
+            void ValidateProgressionItemRef(string itemId, string expectedCategory, string label)
+            {
+                if (!itemsById.TryGetValue(itemId, out var matchedItem) ||
+                    !matchedItem.Categories.Contains(expectedCategory))
+                {
+                    errors.Add($"{label} {itemId} 不存在於 items 或缺少 {expectedCategory} 分類。");
+                }
+            }
+
+            foreach (var soulRank in dataset.Progression.PalSoulUpgrades)
+            {
+                ValidateProgressionItemRef(soulRank.RequiredItemId, "pal_soul", $"帕魯之魂強化等級 {soulRank.Rank} 參照的道具");
+            }
+
+            foreach (var awakening in dataset.Progression.AwakeningItems)
+            {
+                ValidateProgressionItemRef(awakening.ItemId, "awakening_item", "屬性覺醒道具");
+            }
+
+            foreach (var fruit in dataset.Progression.TalentUpFruits)
+            {
+                ValidateProgressionItemRef(fruit.ItemId, "talent_fruit", "IV 強化果實");
+            }
+
+            var researchIds = dataset.Progression.LabResearch.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+            foreach (var research in dataset.Progression.LabResearch)
+            {
+                if (!string.IsNullOrWhiteSpace(research.RequiredResearchId) &&
+                    !researchIds.Contains(research.RequiredResearchId))
+                {
+                    errors.Add($"帕魯工作研究所 {research.Id} 的前置研究 RequiredResearchId 不存在：{research.RequiredResearchId}");
+                }
+            }
+
+            foreach (var item in dataset.Items)
+            {
+                if (!string.IsNullOrWhiteSpace(item.TechUnlock?.RequireResearchId) &&
+                    !researchIds.Contains(item.TechUnlock.RequireResearchId))
+                {
+                    errors.Add($"道具 {item.Id} 的科技解鎖前置研究 RequireResearchId 不存在：{item.TechUnlock.RequireResearchId}");
+                }
             }
         }
     }
@@ -605,6 +911,13 @@ public static class DatasetValidator
             "activeSkills",
             "partnerSkills",
             "items",
+            "palSoulUpgrades",
+            "friendshipRanks",
+            "awakeningItems",
+            "talentUpFruits",
+            "expLevels",
+            "labResearch",
+            "palGearWithTechUnlock",
         ];
 
         foreach (var key in guardedKeys)

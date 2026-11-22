@@ -40,6 +40,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.True(File.Exists(Path.Combine(outputDir, "active-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "partner-skills.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "items.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "progression.json")));
 
         string[] allFiles =
         [
@@ -50,6 +51,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
             "active-skills.json",
             "partner-skills.json",
             "items.json",
+            "progression.json",
         ];
 
         foreach (var file in allFiles)
@@ -73,12 +75,107 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.Equal(1, counts.GetProperty("activeSkillsEggOnly").GetInt32());
         Assert.Equal(8, counts.GetProperty("partnerSkills").GetInt32());
         Assert.True(counts.GetProperty("items").GetInt32() > 0);
+        Assert.Equal(4, counts.GetProperty("palSoulUpgrades").GetInt32());
+        Assert.Equal(4, counts.GetProperty("friendshipRanks").GetInt32());
+        Assert.Equal(9, counts.GetProperty("awakeningItems").GetInt32());
+        Assert.Equal(3, counts.GetProperty("talentUpFruits").GetInt32());
+        Assert.Equal(3, counts.GetProperty("expLevels").GetInt32());
+        Assert.Equal(2, counts.GetProperty("labResearch").GetInt32());
+        Assert.Equal(4, counts.GetProperty("palGearWithTechUnlock").GetInt32());
 
         var modules = manifestDoc.RootElement.GetProperty("modules");
-        foreach (var modKey in new[] { "pals", "breeding", "passives", "activeSkills", "partnerSkills", "items" })
+        foreach (var modKey in new[] { "pals", "breeding", "passives", "activeSkills", "partnerSkills", "items", "progression" })
         {
             Assert.False(string.IsNullOrWhiteSpace(modules.GetProperty(modKey).GetProperty("sha256").GetString()));
         }
+    }
+
+    [Fact]
+    public void Validate_DetectsProgressionSchemaErrorsMissingTechUnlockAndOrphanPalAcquisition()
+    {
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+
+        // 1. Orphan pal (no acquisition sources) + broken firstDefeatRewardItemId + inverted level range
+        var orphanSheep = valid.Pals.Single(p => p.Id == "SheepBall") with
+        {
+            Acquisition = new PalAcquisition([], 20, 10),
+            FirstDefeatRewardItemId = "MissingFirstDefeatReward",
+        };
+        var brokenPals = valid.Pals.Select(p => p.Id == "SheepBall" ? orphanSheep : p).ToList();
+
+        // 2. Partner skill with restriction item but null SaddleUnlockLevel
+        var badPartnerSkill = valid.PartnerSkills.Single(ps => ps.Id == "Alpaca") with
+        {
+            SaddleUnlockLevel = null,
+        };
+        var brokenPartnerSkills = valid.PartnerSkills.Select(ps => ps.Id == "Alpaca" ? badPartnerSkill : ps).ToList();
+
+        // 3. pal_gear item without TechUnlock
+        var badGearItem = valid.Items.Single(i => i.Id == "SkillUnlock_Alpaca") with
+        {
+            TechUnlock = null,
+        };
+        var brokenItems = valid.Items.Select(i => i.Id == "SkillUnlock_Alpaca" ? badGearItem : i).ToList();
+
+        // 4. Progression with missing Mining craft speed, dangling soul/awakening/fruit/research references
+        var brokenCurves = valid.Progression.WorkSuitabilityCraftSpeeds
+            .Where(kv => kv.Key != "Mining")
+            .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal);
+        var brokenProgression = valid.Progression with
+        {
+            WorkSuitabilityCraftSpeeds = brokenCurves,
+            PalSoulUpgrades = [new PalSoulUpgradeRank(1, "MissingSoulItem", 1, 100)],
+            AwakeningItems = [new AwakeningItemMapping("MissingAwakeningItem", "Fire")],
+            TalentUpFruits = [new TalentUpFruitMapping("MissingTalentFruit", "HP", 10)],
+            LabResearch =
+            [
+                valid.Progression.LabResearch[0] with { RequiredResearchId = "MissingPrereqResearch" },
+            ],
+        };
+
+        var broken = valid with
+        {
+            Pals = brokenPals,
+            PartnerSkills = brokenPartnerSkills,
+            Items = brokenItems,
+            Progression = brokenProgression,
+        };
+
+        var report = DatasetValidator.Validate(broken, previousManifest: null, allowRegression: false);
+
+        Assert.False(report.IsValid);
+        Assert.Contains(report.Errors, e => e.Contains("SheepBall") && e.Contains("acquisition", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(report.Errors, e => e.Contains("MissingFirstDefeatReward"));
+        Assert.Contains(report.Errors, e => e.Contains("Alpaca") && e.Contains("SaddleUnlockLevel"));
+        Assert.Contains(report.Errors, e => e.Contains("SkillUnlock_Alpaca") && e.Contains("TechUnlock"));
+        Assert.Contains(report.Errors, e => e.Contains("Mining"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingSoulItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingAwakeningItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingTalentFruit"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingPrereqResearch"));
+    }
+
+    [Fact]
+    public void Publish_WhenProgressionCountsDropRelativeToPreviousManifest_BlocksByDefault()
+    {
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var outputDir = Path.Combine(_tempRoot, "published");
+        var publisher = new AtomicDatasetPublisher();
+
+        Assert.True(publisher.Publish(initial, outputDir, allowRegression: false).Succeeded);
+
+        var shrunk = initial with
+        {
+            BuildId = "101",
+            Progression = initial.Progression with
+            {
+                LabResearch = [initial.Progression.LabResearch.Single(r => r.Id == "Handcraft1")],
+            },
+        };
+
+        var blocked = publisher.Publish(shrunk, outputDir, allowRegression: false);
+        Assert.False(blocked.Succeeded);
+        Assert.Contains(blocked.Errors, e => e.Contains("labResearch") && e.Contains("2") && e.Contains("1"));
     }
 
     [Fact]

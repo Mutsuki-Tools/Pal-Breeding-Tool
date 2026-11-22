@@ -148,6 +148,16 @@ internal static class DataTableValueHelper
         throw new InvalidDataException($"{context} 缺少必填整數欄位 {key}。");
     }
 
+    public static long GetRequiredLong(IReadOnlyDictionary<string, object?> fields, string key, string context)
+    {
+        if (fields.TryGetValue(key, out var value) && value is not null && TryToLong(value, out var parsed))
+        {
+            return parsed;
+        }
+
+        throw new InvalidDataException($"{context} 缺少必填長整數欄位 {key}。");
+    }
+
     public static double GetRequiredDouble(IReadOnlyDictionary<string, object?> fields, string key, string context)
     {
         if (fields.TryGetValue(key, out var value) && value is not null && TryToDouble(value, out var parsed))
@@ -221,6 +231,43 @@ internal static class DataTableValueHelper
                 return true;
             case string str when int.TryParse(str, NumberStyles.Integer, CultureInfo.InvariantCulture, out var iParsed):
                 parsed = iParsed;
+                return true;
+            default:
+                parsed = 0;
+                return false;
+        }
+    }
+
+    public static bool TryToLong(object? value, out long parsed)
+    {
+        switch (value)
+        {
+            case long l:
+                parsed = l;
+                return true;
+            case int i:
+                parsed = i;
+                return true;
+            case short s:
+                parsed = s;
+                return true;
+            case byte b:
+                parsed = b;
+                return true;
+            case uint ui:
+                parsed = ui;
+                return true;
+            case ulong ul when ul <= long.MaxValue:
+                parsed = (long)ul;
+                return true;
+            case float f:
+                parsed = (long)Math.Round(f);
+                return true;
+            case double d:
+                parsed = (long)Math.Round(d);
+                return true;
+            case string str when long.TryParse(str, NumberStyles.Integer, CultureInfo.InvariantCulture, out var lParsed):
+                parsed = lParsed;
                 return true;
             default:
                 parsed = 0;

@@ -60,6 +60,13 @@ public sealed record ActiveSkillsDocument(
     IReadOnlyList<ActiveSkillRecord> Skills,
     IReadOnlyDictionary<string, IReadOnlyList<PalActiveSkillLearnEntry>> PalLearnsets);
 
+public sealed record TechUnlockInfo(
+    int Level,
+    int Cost,
+    bool IsAncientTech,
+    string? RequireTowerBoss,
+    string? RequireResearchId);
+
 public sealed record PartnerSkillRecord(
     string Id,
     string PalId,
@@ -71,6 +78,7 @@ public sealed record PartnerSkillRecord(
     string MovementType,
     bool IsHoverWater,
     bool RequiresSaddle,
+    int? SaddleUnlockLevel,
     IReadOnlyList<string> RestrictionItemIds,
     string? ActiveSkillName,
     string? ActiveSkillWazaId,
@@ -97,4 +105,5 @@ public sealed record ItemRecord(
     string? WazaId,
     string? PassiveSkillId,
     string? WorkSuitability,
-    bool IsConsumable);
+    bool IsConsumable,
+    TechUnlockInfo? TechUnlock);

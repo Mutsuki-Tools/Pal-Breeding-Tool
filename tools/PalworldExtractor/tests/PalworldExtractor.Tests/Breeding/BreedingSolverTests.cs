@@ -169,5 +169,10 @@ public sealed class BreedingSolverTests
             Movement: new PalMovement(50, 100, 300, 400, 150, 100, 200, 100),
             DefeatDrops: [],
             RanchDrops: [],
-            PartnerSkillId: id);
+            PartnerSkillId: id,
+            FriendshipGrowth: new PalFriendshipGrowth(1.0, 1.0, 1.0, 0.0),
+            CaptureRateCorrect: 1.0,
+            ExpRatio: 1.0,
+            FirstDefeatRewardItemId: null,
+            Acquisition: new PalAcquisition(["wild_day", "wild_night", "breeding_standard"], 1, 10));
 }
