@@ -1,3 +1,5 @@
+using PalworldExtractor.Cli.Assets;
+
 namespace PalworldExtractor.Cli.Extract;
 
 public static class CoreSchemaConstants
@@ -320,7 +322,8 @@ public sealed record ManifestDocument(
     IReadOnlyDictionary<string, int> Counts,
     IReadOnlyDictionary<string, ModuleManifestEntry> Modules,
     IReadOnlyList<string> Notes,
-    IReadOnlyDictionary<string, string>? LocalizationSources = null);
+    IReadOnlyDictionary<string, string>? LocalizationSources = null,
+    ManifestAssetsDocument? Assets = null);
 
 public sealed record ExtractedCoreDataset(
     string? BuildId,
@@ -334,4 +337,5 @@ public sealed record ExtractedCoreDataset(
     IReadOnlyList<ItemRecord> Items,
     ProgressionDocument Progression,
     IReadOnlyDictionary<string, LocalizationLocaleDocument> Localizations,
-    IReadOnlyList<string> Notes);
+    IReadOnlyList<string> Notes,
+    IReadOnlyDictionary<string, string>? PalIconAssetPaths = null);

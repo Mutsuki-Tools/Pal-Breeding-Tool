@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "buildId": "25247047",
   "gameVersion": "1.0.5.102999",
-  "extractedAtUtc": "2026-11-22T18:37:10.4059452+00:00",
+  "extractedAtUtc": "2026-11-22T19:29:02.459282+00:00",
   "usedUsmap": false,
   "source": "Palworld Dedicated Server (Steam App 2394010)",
   "counts": {
@@ -20,6 +20,7 @@
     "l10n:zh-Hant": 1704,
     "labResearch": 168,
     "palGearWithTechUnlock": 124,
+    "palIcons": 299,
     "palSoulUpgrades": 20,
     "pals": 299,
     "palsBreedable": 299,
@@ -97,5 +98,20 @@
     "en": "Palworld Dedicated Server (Steam App 2394010)",
     "ja": "Palworld Dedicated Server (Steam App 2394010)",
     "zh-Hant": "Palworld Dedicated Server (Steam App 2394010)"
+  },
+  "assets": {
+    "palIcons": {
+      "directory": "assets/pals",
+      "format": "webp",
+      "count": 299,
+      "expectedCount": 299,
+      "coveragePercent": 100,
+      "totalBytes": 1201270,
+      "maxWidth": 128,
+      "maxHeight": 128,
+      "source": "tylercamp/palcalc (PalCalc.UI/Resources/Pals)",
+      "license": "MIT",
+      "sha256": "90142d5c23586ea062c617996e71b3c6bcd3d441295e278c3b4ddc2b49b0163f"
+    }
   }
 }

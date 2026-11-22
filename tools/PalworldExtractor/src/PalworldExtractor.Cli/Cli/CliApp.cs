@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using PalworldExtractor.Cli.Assets;
 using PalworldExtractor.Cli.Breeding;
 using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Extract;
@@ -14,8 +15,11 @@ public sealed class CliApp(
     SteamCmdClient steamClient,
     Func<ArchiveOpenOptions, IAssetArchiveReader> archiveReaderFactory,
     TextWriter stdOut,
-    TextWriter stdErr)
+    TextWriter stdErr,
+    IHttpAssetFetcher? assetFetcher = null)
 {
+    private readonly IHttpAssetFetcher _assetFetcher = assetFetcher ?? new HttpAssetFetcher();
+
     public async Task<int> RunAsync(string[] args, CancellationToken cancellationToken = default)
     {
         if (args.Length == 0 || IsHelpFlag(args[0]))
@@ -47,10 +51,11 @@ public sealed class CliApp(
                 "probe" => await RunProbeAsync(options, flags, cancellationToken),
                 "extract" => await RunExtractAsync(options, flags, cancellationToken),
                 "verify-breeding" => await RunVerifyBreedingAsync(options, flags, cancellationToken),
+                "sync" => await RunSyncAsync(options, flags, cancellationToken),
                 _ => UnknownCommand(command),
             };
         }
-        catch (Exception ex) when (ex is SteamCmdBootstrapException or SteamCmdException or FileNotFoundException or DirectoryNotFoundException or ArgumentException or InvalidDataException)
+        catch (Exception ex) when (ex is SteamCmdBootstrapException or SteamCmdException or FileNotFoundException or DirectoryNotFoundException or ArgumentException or InvalidDataException or HttpRequestException)
         {
             stdErr.WriteLine($"錯誤：{ex.Message}");
             return 1;
@@ -105,15 +110,17 @@ public sealed class CliApp(
     {
         var cache = ResolveCacheLayout(options);
         var validate = !flags.Contains("--no-validate");
+        var branch = options.GetValueOrDefault("--branch", "public");
 
         stdOut.WriteLine($"SteamCMD 快取目錄: {cache.SteamCmdDirectory}");
         var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
 
-        stdOut.WriteLine($"開始匿名下載／更新 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId}) 至: {cache.ServerDirectory}");
+        stdOut.WriteLine($"開始匿名下載／更新 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId}, branch: {branch}) 至: {cache.ServerDirectory}");
         await steamClient.DownloadOrUpdateServerAsync(
             steamCmdExe,
             cache.ServerDirectory,
             validate: validate,
+            branch: branch,
             onProgressLine: line => stdOut.WriteLine($"[steamcmd] {line}"),
             cancellationToken: cancellationToken);
 
@@ -164,20 +171,27 @@ public sealed class CliApp(
         var allowRegression = flags.Contains("--allow-regression");
         var gameVersionOverride = options.GetValueOrDefault("--game-version");
         var clientPakDir = options.GetValueOrDefault("--client-pak-dir");
+        var iconOptions = ParseIconOptions(options, flags, clientPakDir, defaultMode: PalIconSourceMode.None);
 
         var (pakDir, buildId) = await PrepareServerPaksAsync(cache, options, flags, cancellationToken);
 
-        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
-        using var clientReader = !string.IsNullOrWhiteSpace(clientPakDir)
-            ? archiveReaderFactory(new ArchiveOpenOptions(Path.GetFullPath(clientPakDir), usmapPath, cache.NativeLibDirectory))
-            : null;
-        ILocalizationFallbackProvider? l10nFallback = clientReader is not null
-            ? new LocalClientLocalizationFallbackProvider(clientReader)
-            : null;
+        var (dataset, iconBundle) = await ExtractWithOptionalIconsAsync(
+            pakDir,
+            buildId,
+            gameVersionOverride,
+            usmapPath,
+            clientPakDir,
+            cache,
+            iconOptions,
+            jsonOutput: false,
+            cancellationToken);
 
-        var dataset = new CoreDataExtractor(reader, l10nFallback).Extract(buildId, gameVersionOverride);
+        var publishResult = new AtomicDatasetPublisher().Publish(
+            dataset,
+            outputDir,
+            allowRegression,
+            iconAssets: iconBundle);
 
-        var publishResult = new AtomicDatasetPublisher().Publish(dataset, outputDir, allowRegression);
         foreach (var warning in publishResult.Warnings)
         {
             stdOut.WriteLine($"警告：{warning}");
@@ -194,31 +208,257 @@ public sealed class CliApp(
             return 1;
         }
 
-        var manifest = publishResult.Manifest!;
-        stdOut.WriteLine($"抽取與第一層驗證完成！已原子性發布至：{outputDir}");
-        stdOut.WriteLine($"  Build ID:        {manifest.BuildId ?? "(未指定)"}");
-        stdOut.WriteLine($"  遊戲版本:        {manifest.GameVersion ?? "(未偵測)"}");
-        stdOut.WriteLine($"  可遊玩帕魯數:    {manifest.Counts["pals"]}（圖鑑 {manifest.Counts["palsInPaldeck"]} / 一般池 {manifest.Counts["palsStandardBreedable"]}）");
-        stdOut.WriteLine($"  特殊配種組合數:  {manifest.Counts["uniqueCombos"]}");
-        stdOut.WriteLine($"  配種用蛋糕數:    {manifest.Counts["cakes"]}");
-        stdOut.WriteLine($"  被動技能數:      {manifest.Counts["passives"]}（支援手術台 {manifest.Counts["passivesSurgerySupported"]}）");
-        stdOut.WriteLine($"  主動技能數:      {manifest.Counts["activeSkills"]}（無果實遺傳技 {manifest.Counts["activeSkillsEggOnly"]} / 技能果實 {manifest.Counts["activeSkillsWithFruit"]} / 專屬技 {manifest.Counts["activeSkillsExclusive"]}）");
-        stdOut.WriteLine($"  夥伴技能數:      {manifest.Counts["partnerSkills"]}（可騎乘 {manifest.Counts["partnerSkillsMounts"]} / 滑翔傘 {manifest.Counts["partnerSkillsGliders"]}）");
-        stdOut.WriteLine($"  帕魯相關道具數:  {manifest.Counts["items"]}（鞍具／裝備科技解鎖 {manifest.Counts["palGearWithTechUnlock"]}）");
-        stdOut.WriteLine($"  數值養成與研究:  帕魯之魂 {manifest.Counts["palSoulUpgrades"]} 階 / 信賴度 {manifest.Counts["friendshipRanks"]} 階 / 經驗 {manifest.Counts["expLevels"]} 級 / 研究所 {manifest.Counts["labResearch"]} 項");
-        if (manifest.LocalizationSources is { Count: > 0 })
+        PrintDatasetPublishSummary(publishResult.Manifest!, outputDir);
+        return 0;
+    }
+
+    private async Task<int> RunSyncAsync(
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        CancellationToken cancellationToken)
+    {
+        var cache = ResolveCacheLayout(options);
+        var outputDir = ResolveDataDirectory(options, "--output-dir");
+        var branch = options.GetValueOrDefault("--branch", "public");
+        var force = flags.Contains("--force");
+        var allowRegression = flags.Contains("--allow-regression");
+        var skipDownload = flags.Contains("--skip-download");
+        var skipGoldenVerify = flags.Contains("--skip-golden-verify");
+        var jsonOutput = flags.Contains("--json");
+        var usmapPath = options.GetValueOrDefault("--usmap") ?? options.GetValueOrDefault("--mappings");
+        var clientPakDir = options.GetValueOrDefault("--client-pak-dir");
+        var gameVersionOverride = options.GetValueOrDefault("--game-version");
+        var iconOptions = ParseIconOptions(options, flags, clientPakDir, defaultMode: PalIconSourceMode.Auto);
+
+        if (!AtomicDatasetPublisher.TryReadPublishedManifest(outputDir, out var existingManifest, out var readError))
         {
-            var localeSummary = string.Join(" / ", manifest.LocalizationSources.Keys
-                .OrderBy(k => k, StringComparer.Ordinal)
-                .Select(loc => $"{loc}: {manifest.Counts.GetValueOrDefault(CoreSchemaConstants.GetLocaleModuleKey(loc))} 條"));
-            stdOut.WriteLine($"  三語本地化:      {localeSummary}");
+            stdErr.WriteLine($"錯誤：{readError}");
+            return 1;
         }
-        foreach (var note in manifest.Notes)
+
+        string pakDir;
+        string? targetBuildId;
+        string? steamCmdExe = null;
+
+        if (options.TryGetValue("--pak-dir", out var explicitPakDir))
         {
-            stdOut.WriteLine($"  備註: {note}");
+            pakDir = Path.GetFullPath(explicitPakDir);
+            // Do not fall back to .cache/palworld-server Build ID when an explicit external --pak-dir is provided without --build-id.
+            targetBuildId = options.GetValueOrDefault("--build-id");
+        }
+        else
+        {
+            WriteProgress($"[1/5] 檢查遠端 Steam Build ID（App {SteamCmdClient.PalworldDedicatedServerAppId}, branch: {branch}）...", jsonOutput);
+            steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
+            var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, branch, cancellationToken: cancellationToken);
+            targetBuildId = remoteInfo.BuildId;
+            pakDir = cache.ServerPaksDirectory;
+        }
+
+        var publishedBuildId = existingManifest?.BuildId;
+        if (!force &&
+            !string.IsNullOrWhiteSpace(publishedBuildId) &&
+            !string.IsNullOrWhiteSpace(targetBuildId) &&
+            string.Equals(publishedBuildId, targetBuildId, StringComparison.Ordinal))
+        {
+            if (jsonOutput)
+            {
+                var skippedPayload = new
+                {
+                    status = "skipped",
+                    reason = "build_id_unchanged",
+                    publishedBuildId,
+                    remoteBuildId = targetBuildId,
+                    outputDir,
+                };
+                stdOut.WriteLine(JsonSerializer.Serialize(skippedPayload, JsonDefaults.PrettyUtf8));
+            }
+            else
+            {
+                stdOut.WriteLine($"已發布版本（Build ID: {publishedBuildId}）與遠端最新建置相同，已略過下載與重建（若要強制重建請加上 --force）。");
+            }
+
+            return 0;
+        }
+
+        // Step 2: Download / update Dedicated Server (when not using explicit --pak-dir)
+        if (!options.ContainsKey("--pak-dir"))
+        {
+            var localCachedBuildId = SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
+            var hasCachedPaks = Directory.Exists(pakDir);
+            var cacheAlreadyMatchesTarget = hasCachedPaks &&
+                !string.IsNullOrWhiteSpace(localCachedBuildId) &&
+                string.Equals(localCachedBuildId, targetBuildId, StringComparison.Ordinal);
+
+            if (skipDownload && hasCachedPaks)
+            {
+                WriteProgress($"[2/5] 已指定 --skip-download，直接使用本機伺服器快取：{pakDir}", jsonOutput);
+            }
+            else if (cacheAlreadyMatchesTarget)
+            {
+                WriteProgress($"[2/5] 本機伺服器快取已為目標 Build ID（{localCachedBuildId}），略過重複下載。", jsonOutput);
+            }
+            else
+            {
+                var validate = !flags.Contains("--no-validate");
+                WriteProgress($"[2/5] 下載／更新 Palworld Linux Dedicated Server（branch: {branch}, 目標 Build ID: {targetBuildId ?? "latest"}）...", jsonOutput);
+                await steamClient.DownloadOrUpdateServerAsync(
+                    steamCmdExe!,
+                    cache.ServerDirectory,
+                    validate: validate,
+                    branch: branch,
+                    onProgressLine: line => WriteProgress($"[steamcmd] {line}", jsonOutput),
+                    cancellationToken: cancellationToken);
+                targetBuildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
+            }
+        }
+        else
+        {
+            WriteProgress($"[2/5] 使用指定封裝檔目錄：{pakDir}（Build ID: {targetBuildId ?? "(未指定)"}）", jsonOutput);
+        }
+
+        // Step 3: Extract all modules + pluggable Pal icons
+        WriteProgress("[3/5] 掛載伺服器封裝檔並抽取全模組資料...", jsonOutput);
+        var (dataset, iconBundle) = await ExtractWithOptionalIconsAsync(
+            pakDir,
+            targetBuildId,
+            gameVersionOverride,
+            usmapPath,
+            clientPakDir,
+            cache,
+            iconOptions,
+            jsonOutput,
+            cancellationToken);
+
+        // Step 4: Dual-layer validation gates BEFORE touching any published files
+        WriteProgress("[4/5] 執行第一層驗證閘門（結構、跨表參照、三語本地化、頭像覆蓋率與退化防線）...", jsonOutput);
+        var layer1 = DatasetValidator.Validate(dataset, existingManifest, allowRegression, iconBundle);
+        foreach (var warning in layer1.Warnings)
+        {
+            WriteProgress($"警告：{warning}", jsonOutput);
+        }
+
+        if (!layer1.IsValid)
+        {
+            stdErr.WriteLine("第一層驗證閘門未通過，已中止發布（既有正式輸出與頭像未被覆蓋）：");
+            foreach (var error in layer1.Errors)
+            {
+                stdErr.WriteLine($"  - {error}");
+            }
+
+            return 1;
+        }
+
+        GoldenVerificationReport? goldenReport = null;
+        if (!skipGoldenVerify)
+        {
+            WriteProgress("[4/5] 執行第二層配種公式黃金交叉驗證（vs tylercamp/palcalc）...", jsonOutput);
+            var goldenPath = await ResolveGoldenBreedingPathAsync(cache, options, flags, jsonOutput, cancellationToken);
+            var goldenJson = await File.ReadAllTextAsync(goldenPath, Encoding.UTF8, cancellationToken);
+            goldenReport = GoldenBreedingVerifier.Verify(dataset.Pals, dataset.Breeding, goldenJson);
+
+            if (!goldenReport.IsExactMatch)
+            {
+                stdErr.WriteLine("第二層配種公式黃金驗證閘門未通過，已中止發布（既有正式輸出與頭像未被覆蓋）：");
+                stdErr.WriteLine(GoldenBreedingVerifier.FormatTextSummary(goldenReport));
+                return 1;
+            }
+        }
+        else
+        {
+            WriteProgress("[4/5] 警告：已指定 --skip-golden-verify，略過第二層配種公式黃金交叉驗證。", jsonOutput);
+        }
+
+        // Step 5: Atomic publish (JSON + l10n + icons together)
+        WriteProgress($"[5/5] 通過雙層驗證閘門，原子性發布至：{outputDir}...", jsonOutput);
+        var publishResult = new AtomicDatasetPublisher().Publish(
+            dataset,
+            outputDir,
+            allowRegression,
+            iconAssets: iconBundle);
+
+        if (!publishResult.Succeeded)
+        {
+            stdErr.WriteLine("原子性發布失敗（既有正式輸出與頭像未被覆蓋）：");
+            foreach (var error in publishResult.Errors)
+            {
+                stdErr.WriteLine($"  - {error}");
+            }
+
+            return 1;
+        }
+
+        var manifest = publishResult.Manifest!;
+        if (jsonOutput)
+        {
+            var payload = new
+            {
+                status = "synced",
+                forced = force,
+                buildId = manifest.BuildId,
+                gameVersion = manifest.GameVersion,
+                outputDir,
+                counts = manifest.Counts,
+                assets = manifest.Assets,
+                goldenVerification = goldenReport is null
+                    ? null
+                    : new
+                    {
+                        matchedPairs = goldenReport.MatchedPairCount,
+                        totalPairs = goldenReport.CalculatedPairCount,
+                        matchPercentage = goldenReport.MatchPercentage,
+                        isExactMatch = goldenReport.IsExactMatch,
+                    },
+                warnings = publishResult.Warnings,
+            };
+            stdOut.WriteLine(JsonSerializer.Serialize(payload, JsonDefaults.PrettyUtf8));
+        }
+        else
+        {
+            PrintDatasetPublishSummary(manifest, outputDir);
+            if (goldenReport is not null)
+            {
+                stdOut.WriteLine($"  第二層黃金驗證:  PASS ({goldenReport.MatchedPairCount:N0} / {goldenReport.CalculatedPairCount:N0}, {goldenReport.MatchPercentage:F2}%)");
+            }
         }
 
         return 0;
+    }
+
+    private async Task<(ExtractedCoreDataset Dataset, PalIconAssetBundle? IconBundle)> ExtractWithOptionalIconsAsync(
+        string pakDir,
+        string? buildId,
+        string? gameVersionOverride,
+        string? usmapPath,
+        string? clientPakDir,
+        CacheLayout cache,
+        IconSyncOptions iconOptions,
+        bool jsonOutput,
+        CancellationToken cancellationToken)
+    {
+        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
+        using var clientReader = !string.IsNullOrWhiteSpace(clientPakDir)
+            ? archiveReaderFactory(new ArchiveOpenOptions(Path.GetFullPath(clientPakDir), usmapPath, cache.NativeLibDirectory))
+            : null;
+        ILocalizationFallbackProvider? l10nFallback = clientReader is not null
+            ? new LocalClientLocalizationFallbackProvider(clientReader)
+            : null;
+
+        var dataset = new CoreDataExtractor(reader, l10nFallback).Extract(buildId, gameVersionOverride);
+
+        PalIconAssetBundle? iconBundle = null;
+        var iconProvider = CreateIconProvider(iconOptions, cache, clientReader);
+        if (iconProvider is not null)
+        {
+            WriteProgress($"[3/5] 同步與最佳化帕魯頭像（來源：{iconProvider.SourceName}，授權：{iconProvider.LicenseId}）...", jsonOutput);
+            iconBundle = await PalIconProcessor.ProcessAsync(
+                iconProvider,
+                CreateIconLookupContext(dataset),
+                maxSize: iconOptions.MaxSize,
+                cancellationToken: cancellationToken);
+        }
+
+        return (dataset, iconBundle);
     }
 
     private async Task<int> RunVerifyBreedingAsync(
@@ -233,12 +473,12 @@ public sealed class CliApp(
 
         if (!File.Exists(palsPath))
         {
-            throw new FileNotFoundException($"找不到帕魯資料檔：{palsPath}（請先執行 extract 命令）", palsPath);
+            throw new FileNotFoundException($"找不到帕魯資料檔：{palsPath}（請先執行 extract 或 sync 命令）", palsPath);
         }
 
         if (!File.Exists(breedingPath))
         {
-            throw new FileNotFoundException($"找不到配種規則檔：{breedingPath}（請先執行 extract 命令）", breedingPath);
+            throw new FileNotFoundException($"找不到配種規則檔：{breedingPath}（請先執行 extract 或 sync 命令）", breedingPath);
         }
 
         var pals = JsonSerializer.Deserialize<List<PalRecord>>(
@@ -251,7 +491,7 @@ public sealed class CliApp(
             JsonDefaults.PrettyUtf8)
             ?? throw new InvalidDataException($"無法反序列化 {breedingPath}");
 
-        var goldenPath = await ResolveGoldenBreedingPathAsync(cache, options, flags, cancellationToken);
+        var goldenPath = await ResolveGoldenBreedingPathAsync(cache, options, flags, flags.Contains("--json"), cancellationToken);
         var goldenJson = await File.ReadAllTextAsync(goldenPath, Encoding.UTF8, cancellationToken);
 
         var report = GoldenBreedingVerifier.Verify(pals, breeding, goldenJson);
@@ -283,6 +523,156 @@ public sealed class CliApp(
         }
 
         return report.IsExactMatch ? 0 : 1;
+    }
+
+    private void PrintDatasetPublishSummary(ManifestDocument manifest, string outputDir)
+    {
+        stdOut.WriteLine($"抽取與驗證完成！已原子性發布至：{outputDir}");
+        stdOut.WriteLine($"  Build ID:        {manifest.BuildId ?? "(未指定)"}");
+        stdOut.WriteLine($"  遊戲版本:        {manifest.GameVersion ?? "(未偵測)"}");
+        stdOut.WriteLine($"  可遊玩帕魯數:    {manifest.Counts["pals"]}（圖鑑 {manifest.Counts["palsInPaldeck"]} / 一般池 {manifest.Counts["palsStandardBreedable"]}）");
+        stdOut.WriteLine($"  特殊配種組合數:  {manifest.Counts["uniqueCombos"]}");
+        stdOut.WriteLine($"  配種用蛋糕數:    {manifest.Counts["cakes"]}");
+        stdOut.WriteLine($"  被動技能數:      {manifest.Counts["passives"]}（支援手術台 {manifest.Counts["passivesSurgerySupported"]}）");
+        stdOut.WriteLine($"  主動技能數:      {manifest.Counts["activeSkills"]}（無果實遺傳技 {manifest.Counts["activeSkillsEggOnly"]} / 技能果實 {manifest.Counts["activeSkillsWithFruit"]} / 專屬技 {manifest.Counts["activeSkillsExclusive"]}）");
+        stdOut.WriteLine($"  夥伴技能數:      {manifest.Counts["partnerSkills"]}（可騎乘 {manifest.Counts["partnerSkillsMounts"]} / 滑翔傘 {manifest.Counts["partnerSkillsGliders"]}）");
+        stdOut.WriteLine($"  帕魯相關道具數:  {manifest.Counts["items"]}（鞍具／裝備科技解鎖 {manifest.Counts["palGearWithTechUnlock"]}）");
+        stdOut.WriteLine($"  數值養成與研究:  帕魯之魂 {manifest.Counts["palSoulUpgrades"]} 階 / 信賴度 {manifest.Counts["friendshipRanks"]} 階 / 經驗 {manifest.Counts["expLevels"]} 級 / 研究所 {manifest.Counts["labResearch"]} 項");
+        if (manifest.LocalizationSources is { Count: > 0 })
+        {
+            var localeSummary = string.Join(" / ", manifest.LocalizationSources.Keys
+                .OrderBy(k => k, StringComparer.Ordinal)
+                .Select(loc => $"{loc}: {manifest.Counts.GetValueOrDefault(CoreSchemaConstants.GetLocaleModuleKey(loc))} 條"));
+            stdOut.WriteLine($"  三語本地化:      {localeSummary}");
+        }
+
+        if (manifest.Assets?.PalIcons is { } palIcons)
+        {
+            var totalKb = palIcons.TotalBytes / 1024.0;
+            stdOut.WriteLine($"  帕魯頭像資產:    {palIcons.Count}/{palIcons.ExpectedCount} ({palIcons.CoveragePercent:F2}%, {palIcons.Format.ToUpperInvariant()}, {totalKb:F1} KB) — {palIcons.Source} [{palIcons.License}]");
+        }
+
+        foreach (var note in manifest.Notes)
+        {
+            stdOut.WriteLine($"  備註: {note}");
+        }
+    }
+
+    private void WriteProgress(string message, bool jsonOutput)
+    {
+        if (!jsonOutput)
+        {
+            stdOut.WriteLine(message);
+        }
+    }
+
+    private static PalIconLookupContext CreateIconLookupContext(ExtractedCoreDataset dataset) =>
+        new(
+            dataset.Pals,
+            dataset.Localizations,
+            dataset.PalIconAssetPaths ?? new Dictionary<string, string>(StringComparer.Ordinal));
+
+    private static int ParseIconMaxSize(Dictionary<string, string> options)
+    {
+        if (!options.TryGetValue("--icon-max-size", out var raw))
+        {
+            return PalIconProcessor.DefaultMaxSize;
+        }
+
+        if (!int.TryParse(raw, out var parsed) || parsed <= 0)
+        {
+            throw new ArgumentException($"--icon-max-size 必須為正整數（實際：{raw}）。");
+        }
+
+        return parsed;
+    }
+
+    private enum PalIconSourceMode
+    {
+        Auto,
+        PalCalc,
+        Client,
+        Dir,
+        None,
+    }
+
+    private sealed record IconSyncOptions(
+        PalIconSourceMode Mode,
+        int MaxSize,
+        bool RefreshCache,
+        string? IconDirectory,
+        string SourceName,
+        string LicenseId);
+
+    private static IconSyncOptions ParseIconOptions(
+        Dictionary<string, string> options,
+        HashSet<string> flags,
+        string? clientPakDir,
+        PalIconSourceMode defaultMode)
+    {
+        var maxSize = ParseIconMaxSize(options);
+        var mode = defaultMode;
+        if (options.TryGetValue("--icon-source", out var rawMode))
+        {
+            mode = rawMode.ToLowerInvariant() switch
+            {
+                "auto" => PalIconSourceMode.Auto,
+                "palcalc" => PalIconSourceMode.PalCalc,
+                "client" => PalIconSourceMode.Client,
+                "dir" => PalIconSourceMode.Dir,
+                "none" => PalIconSourceMode.None,
+                _ => throw new ArgumentException($"不支援的 --icon-source 來源：{rawMode}（支援值：auto、palcalc、client、dir、none）。"),
+            };
+        }
+
+        if (mode == PalIconSourceMode.Client && string.IsNullOrWhiteSpace(clientPakDir))
+        {
+            throw new ArgumentException("使用 --icon-source client 時必須同時指定 --client-pak-dir <dir>。");
+        }
+
+        string? iconDir = null;
+        if (mode == PalIconSourceMode.Dir)
+        {
+            if (!options.TryGetValue("--icon-dir", out var rawDir) || string.IsNullOrWhiteSpace(rawDir))
+            {
+                throw new ArgumentException("使用 --icon-source dir 時必須同時指定 --icon-dir <dir>。");
+            }
+
+            iconDir = Path.GetFullPath(rawDir);
+        }
+
+        return new IconSyncOptions(
+            Mode: mode,
+            MaxSize: maxSize,
+            RefreshCache: flags.Contains("--refresh-icons"),
+            IconDirectory: iconDir,
+            SourceName: options.GetValueOrDefault("--icon-source-name", "Local Icon Directory"),
+            LicenseId: options.GetValueOrDefault("--icon-license", "Official-Local-Client"));
+    }
+
+    private IPalIconSourceProvider? CreateIconProvider(
+        IconSyncOptions iconOptions,
+        CacheLayout cache,
+        IAssetArchiveReader? clientReader)
+    {
+        var effectiveMode = iconOptions.Mode == PalIconSourceMode.Auto
+            ? (clientReader is not null ? PalIconSourceMode.Client : PalIconSourceMode.PalCalc)
+            : iconOptions.Mode;
+
+        return effectiveMode switch
+        {
+            PalIconSourceMode.None => null,
+            PalIconSourceMode.PalCalc => new PalCalcIconSourceProvider(
+                _assetFetcher,
+                cache.DefaultPalCalcIconsCacheDirectory,
+                refreshCache: iconOptions.RefreshCache),
+            PalIconSourceMode.Client => new LocalClientPalIconSourceProvider(clientReader!),
+            PalIconSourceMode.Dir => new DirectoryPalIconSourceProvider(
+                iconOptions.IconDirectory!,
+                sourceName: iconOptions.SourceName,
+                licenseId: iconOptions.LicenseId),
+            _ => throw new ArgumentOutOfRangeException(nameof(iconOptions), $"不支援的頭像來源模式：{effectiveMode}"),
+        };
     }
 
     private async Task<(string PakDir, string? BuildId)> PrepareServerPaksAsync(
@@ -331,6 +721,7 @@ public sealed class CliApp(
         CacheLayout cache,
         Dictionary<string, string> options,
         HashSet<string> flags,
+        bool jsonOutput,
         CancellationToken cancellationToken)
     {
         if (options.TryGetValue("--golden", out var explicitGolden))
@@ -355,14 +746,16 @@ public sealed class CliApp(
                 Directory.CreateDirectory(dir);
             }
 
-            stdOut.WriteLine($"下載 PalCalc 黃金配種基準：{goldenUrl}");
-            using var http = new HttpClient();
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("PalworldExtractor/1.0");
-            using var response = await http.GetAsync(goldenUrl, cancellationToken);
-            response.EnsureSuccessStatusCode();
-            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-            await using var file = File.Create(cachedPath);
-            await stream.CopyToAsync(file, cancellationToken);
+            WriteProgress($"下載 PalCalc 黃金配種基準：{goldenUrl}", jsonOutput);
+            var bytes = await _assetFetcher.FetchBytesAsync(goldenUrl, cancellationToken);
+            if (bytes is not { Length: > 0 })
+            {
+                throw new InvalidDataException($"無法下載 PalCalc 黃金配種基準：{goldenUrl}");
+            }
+
+            var tempPath = $"{cachedPath}.{Guid.NewGuid():N}.tmp";
+            await File.WriteAllBytesAsync(tempPath, bytes, cancellationToken);
+            File.Move(tempPath, cachedPath, overwrite: true);
         }
 
         return cachedPath;
@@ -395,6 +788,7 @@ public sealed class CliApp(
               dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- <command> [options]
 
             命令：
+              sync             一鍵跨平台總管線：檢查 Steam Build ID（相同即略過）→ 下載／更新 Server → 全模組抽取 → 頭像補齊 → 雙層驗證閘門 → 原子性發布
               build-id         引導 SteamCMD 並查詢 Palworld Dedicated Server (2394010) 遠端與本機 Build ID
               download         引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
               probe            掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
@@ -402,20 +796,26 @@ public sealed class CliApp(
               verify-breeding  以內建配種公式求解全配對，並與 tylercamp/palcalc 黃金基準進行交叉驗證
 
             常用參數：
+              --force                 sync：即使遠端 Build ID 與已發布 manifest 相同仍強制重建
               --cache-dir <dir>       指定本機快取目錄（預設為專案根目錄下的 .cache）
-              --pak-dir <dir>         probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
-              --client-pak-dir <dir>  extract：選填本機官方客戶端 Paks 目錄，作為 ADR-0001 本地化缺漏備援來源
-              --usmap <file>       probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
-              --output <file>      probe / verify-breeding：JSON 報告輸出路徑
-              --output-dir <dir>   extract：正式資料庫輸出目錄（預設 <repo-root>/data/palworld）
-              --data-dir <dir>     verify-breeding：已發布資料庫目錄（預設 <repo-root>/data/palworld）
-              --golden <file>      verify-breeding：本地 PalCalc breeding.json 路徑（省略時自動快取下載）
-              --refresh-golden     verify-breeding：強制重新下載最新 PalCalc 黃金基準檔
-              --allow-regression   extract：明確允許模組筆數相對前版 manifest 縮減
-              --skip-download      probe / extract：若快取目錄已存在伺服器封裝檔則略過下載更新
-              --no-validate        download / probe / extract：更新伺服器時略過 SteamCMD validate 校驗
-              --branch <name>      build-id：指定 Steam 分支（預設 public）
-              --json               build-id / verify-breeding：以 JSON 格式輸出結果
+              --pak-dir <dir>         sync / probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
+              --client-pak-dir <dir>  sync / extract：選填本機官方 Steam 客戶端 Paks 目錄（作為本地化缺漏與頭像來源）
+              --usmap <file>          sync / probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
+              --icon-source <mode>    sync / extract：帕魯頭像來源（auto | palcalc | client | dir | none；sync 預設 auto，extract 預設 none）
+              --icon-dir <dir>        sync / extract：搭配 --icon-source dir 指定本地頭像目錄
+              --icon-max-size <px>    sync / extract：頭像 WebP 最大邊長（預設 128，不放大原圖）
+              --refresh-icons         sync / extract：忽略 .cache/assets/palcalc 快取並重新下載頭像
+              --output <file>         probe / verify-breeding：JSON 報告輸出路徑
+              --output-dir <dir>      sync / extract：正式資料庫輸出目錄（預設 <repo-root>/data/palworld）
+              --data-dir <dir>        verify-breeding：已發布資料庫目錄（預設 <repo-root>/data/palworld）
+              --golden <file>         sync / verify-breeding：本地 PalCalc breeding.json 路徑（省略時自動快取下載）
+              --refresh-golden        sync / verify-breeding：強制重新下載最新 PalCalc 黃金基準檔
+              --skip-golden-verify    sync：略過第二層黃金交叉驗證（僅供大改版當日上游尚未跟進時手動應急）
+              --allow-regression      sync / extract：明確允許模組筆數相對前版 manifest 縮減
+              --skip-download         sync / probe / extract：若快取目錄已存在伺服器封裝檔則略過下載更新
+              --no-validate           sync / download / probe / extract：更新伺服器時略過 SteamCMD validate 校驗
+              --branch <name>         sync / build-id：指定 Steam 分支（預設 public）
+              --json                  sync / build-id / verify-breeding：以 JSON 格式輸出結果
             """);
     }
 
@@ -463,10 +863,13 @@ public sealed class CliApp(
         HashSet<string> booleanFlags = new(StringComparer.OrdinalIgnoreCase)
         {
             "--json",
+            "--force",
             "--no-validate",
             "--skip-download",
             "--allow-regression",
             "--refresh-golden",
+            "--refresh-icons",
+            "--skip-golden-verify",
             "--help",
             "-h",
         };

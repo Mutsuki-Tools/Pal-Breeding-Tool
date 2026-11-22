@@ -73,6 +73,7 @@ public sealed class SteamCmdClient(IProcessRunner processRunner)
         string steamCmdExecutablePath,
         string serverInstallDirectory,
         bool validate = true,
+        string branch = "public",
         Action<string>? onProgressLine = null,
         CancellationToken cancellationToken = default)
     {
@@ -86,6 +87,13 @@ public sealed class SteamCmdClient(IProcessRunner processRunner)
             "+login", "anonymous",
             "+app_update", PalworldDedicatedServerAppId,
         };
+
+        if (!string.IsNullOrWhiteSpace(branch) &&
+            !branch.Equals("public", StringComparison.OrdinalIgnoreCase))
+        {
+            args.Add("-beta");
+            args.Add(branch);
+        }
 
         if (validate)
         {

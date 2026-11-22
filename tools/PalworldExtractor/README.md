@@ -1,89 +1,198 @@
-# PalworldExtractor CLI（`.NET 9` 跨平台官方資料探測與拆包工具）
+# PalworldExtractor CLI（`.NET 9` 跨平台官方資料同步與拆包工具）
 
-本工具為「帕魯配種世界線」專案的官方 Dedicated Server 拆包與資料管線 CLI，遵循 [ADR-0001](../../docs/adr/0001-server-first-data-pipeline.md)，支援 Windows、macOS 與 Linux，不需任何 OS 專屬 shell 腳本，也不需登入 Steam 帳號。
+本工具為「帕魯配種世界線」專案的官方 Dedicated Server 拆包、帕魯頭像補齊與雙層驗證管線 CLI，遵循 [ADR-0001](../../docs/adr/0001-server-first-data-pipeline.md)，支援 **Windows、macOS（Apple Silicon / Intel）與 Linux**，不需任何 OS 專屬 shell 腳本，也不需登入 Steam 帳號。
 
-## 環境需求
+---
+
+## 一鍵快速開始（`sync` 總管線）
+
+在專案根目錄下執行同一組跨平台指令即可完成「檢查更新 → 下載／更新 Server → 全模組抽取 → 帕魯頭像補齊 → 雙層驗證閘門 → 原子性發布」：
+
+```bash
+# 檢查遠端 Steam Build ID：若與 data/palworld/manifest.json 相同則秒速略過；有更新才重建
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync
+
+# 即使 Build ID 未變仍強制重新抽取、轉檔頭像、驗證並原子性發布
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --force
+
+# 以機器可讀 JSON 格式輸出同步結果（適合腳本或未來 CI 串接）
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --json
+```
+
+### `sync` 五階段流程與安全防線
+
+1. **遠端 Steam Build ID 比對**：引導對應作業系統的 SteamCMD 並查詢 App `2394010`（預設 `public` 分支）最新 Build ID；若與既有 `data/palworld/manifest.json` 一致且未指定 `--force`，直接秒速略過並回傳 `0`。
+2. **匿名下載／更新伺服器快取**：僅於本機快取（`.cache/palworld-server/`）缺失或 Build ID 落後時呼叫 SteamCMD 下載更新，不會重複下載已為最新版本的 5 GB 伺服器檔。
+3. **全模組拆包與可插拔頭像補齊**：
+   - 透過 `CUE4Parse` 掛載伺服器封裝檔，抽取帕魯、配種／突變／蛋糕、被動技能與帕魯手術台、主動技能與無果實遺傳技、夥伴技能與坐騎、帕魯相關道具、養成與工作研究所公式及三語官方本地化（`zh-Hant` / `en` / `ja`）。
+   - 依據 [ADR-0001](../../docs/adr/0001-server-first-data-pipeline.md) 透過可插拔來源同步帕魯頭像，並統一最佳化為輕量 WebP（`data/palworld/assets/pals/<PalId>.webp`，預設最大邊長 `128px`、不放大原圖，299 隻總計約 1.15 MB，由 `.gitattributes` 納入 Git LFS 追蹤）。
+4. **雙層自動驗證閘門（寫入正式輸出前把關）**：
+   - **第一層**：必填欄位、主鍵唯一性、跨表參照完整性、三語本地化覆蓋率、**帕魯頭像 100% 覆蓋率／授權合規／WebP 格式與檔案存在性**，以及相對於前版 `manifest.json` 的防筆數退化檢查。
+   - **第二層**：以內建配種公式求解全部配對，與 `tylercamp/palcalc` 黃金基準（`breeding.json`）進行 100% 交叉比對。
+5. **單一交易原子性發布與復原（Rollback）**：所有 JSON 模組、`l10n/*.json` 與 `assets/pals/*.webp` 皆先寫入暫存目錄並通過存在性與 SHA-256 校驗後再一次替換正式目錄；任一驗證失敗或中途 I/O 例外皆**絕不覆蓋既有的 `data/palworld/` 與已發布頭像**。
+
+---
+
+## 環境需求與跨平台注意事項
 
 - **.NET 9 SDK**（`dotnet --version` 需為 `9.0.x`）
-- **磁碟空間**：約 5 GB（存放於專案根目錄 `.cache/`，已由 `.gitignore` 排除）
-- **macOS（Apple Silicon / M 系列）特別注意**：
-  - Valve 官方提供的 macOS 版 SteamCMD 為 x86_64 執行檔，需透過 **Rosetta 2** 執行。
-  - 若系統尚未安裝 Rosetta 2，CLI 會在引導階段自動偵測並中止，請先於終端機執行以下指令安裝後再重試：
+- **Git LFS**（`git lfs install`）：用於追蹤 `data/palworld/assets/pals/*.webp` 等輕量圖片資產，避免 Git 儲存庫膨脹。
+- **磁碟空間**：約 5 GB（存放於專案根目錄 `.cache/`，已由 `.gitignore` 排除，不納入版控）。
+- **Windows（x64 / ARM64）**：
+  - 於 PowerShell 或命令提示字元執行 `dotnet run ...`，CLI 會自動下載官方 `steamcmd.zip` 與 Windows 版 Oodle 解壓縮函式庫至 `.cache/`。
+- **macOS（Apple Silicon M 系列 / Intel x64）**：
+  - Valve 官方提供的 macOS 版 SteamCMD 為 x86_64 執行檔，Apple Silicon 機型需透過 **Rosetta 2** 執行。
+  - 若系統尚未安裝 Rosetta 2，CLI 會在引導階段自動偵測並提前中止；請先於終端機執行以下指令安裝後再重試：
     ```bash
     softwareupdate --install-rosetta --agree-to-license
     ```
+  - 影像轉檔使用 `SkiaSharp`（MIT，內建 macOS universal `arm64 + x64` 原生資產）與純託管 `BCnEncoder.Net`（MIT），不需額外透過 Homebrew 安裝影像工具。
+- **Linux（x64 / ARM64）**：
+  - 自動下載 `steamcmd_linux.tar.gz` 與 Linux Oodle 動態函式庫；影像套件搭配 `SkiaSharp.NativeAssets.Linux.NoDependencies`，不需額外安裝系統端 `libfontconfig` 或圖形相依。
 
-## 常用指令
+---
 
-在專案根目錄下執行同一組跨平台指令：
+## 可插拔帕魯頭像來源切換（ADR-0001 授權防線）
 
-### 1. 查詢 Steam Build ID（遠端最新 vs 本機快取）
+Linux Dedicated Server 會精簡掉 `Pal/Content/Pal/Texture/PalIcon/Normal/*.uasset` 的像素資料，但完整保留 `DT_PalCharacterIconDataTable` 官方貼圖路徑對照表。CLI 支援以下符合 ADR-0001 的授權乾淨頭像來源（任何非商業或 GPL 授權來源皆會在驗證閘門被主動拒絕）：
+
+| `--icon-source` 值 | 來源說明 | 授權標記 | 使用方式 |
+| :--- | :--- | :--- | :--- |
+| `auto`（`sync` 預設） | 若有指定 `--client-pak-dir` 則優先使用本機 Steam 客戶端；否則自動採用 `palcalc` | 依實際來源 | 預設不需額外參數 |
+| `palcalc` | [`tylercamp/palcalc`](https://github.com/tylercamp/palcalc) 之 `PalCalc.UI/Resources/Pals/*.png`（自動快取於 `.cache/assets/palcalc/`） | `MIT` | `--icon-source palcalc`（加 `--refresh-icons` 重抓） |
+| `client` | 本機官方 Steam 客戶端封裝檔（依 `DT_PalCharacterIconDataTable` 直接解碼 UE5 `UTexture2D` BCn/RGBA 貼圖） | `Official-Local-Client` | `--icon-source client --client-pak-dir "<PalworldClient>/Pal/Content/Paks"` |
+| `dir` | 本機預先匯出的頭像資料夾（支援 `<PalId>.webp/.png`、`<EnName>.png` 或 `T_<PalId>_icon_normal.png`） | `Official-Local-Client`（可選填 `--icon-license`） | `--icon-source dir --icon-dir /path/to/icons` |
+| `none`（`extract` 預設） | 僅輸出 JSON 資料庫，略過頭像同步 | — | `--icon-source none` |
+
+```bash
+# 範例 1：改用本機官方 Steam 客戶端同時作為頭像與本地化備援來源
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --force \
+  --client-pak-dir "C:\Program Files (x86)\Steam\steamapps\common\Palworld\Pal\Content\Paks"
+
+# 範例 2：改用本機已匯出的頭像目錄（完全不需連線下載圖檔）
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --force \
+  --icon-source dir \
+  --icon-dir /path/to/exported-pal-icons
+```
+
+---
+
+## 選填 `--usmap` 與官方大改版應急流程
+
+目前 Palworld Linux Dedicated Server 可在**無外部 `.usmap` 映射檔**的情況下直接反序列化所有目標資料表（`usedUsmap: false`）。若未來遊戲大改版調整 UE5 屬性序列化格式，導致 `probe`、`extract` 或 `sync` 報錯無法裸讀，請依下列應急流程處理：
+
+1. **先執行探測確認失敗表單**：
+   ```bash
+   dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe --skip-download
+   ```
+   檢視 `.cache/probe-report.json` 中哪些 DataTable 無法於無 `.usmap` 狀態下反序列化。
+2. **透過 `--usmap` 載入對應版本的映射檔**：
+   ```bash
+   dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --force \
+     --usmap /path/to/Mappings.usmap
+   ```
+   （`probe` 與 `extract` 同樣支援 `--usmap <file>` 或別名 `--mappings <file>`，並在 `manifest.json` 記錄 `"usedUsmap": true`。）
+3. **官方改版當日上游黃金基準尚未跟進時**：
+   - 若第二層黃金交叉驗證因上游 `tylercamp/palcalc` 尚未更新新帕魯而回報 `ExtraInCalculated`，可先單獨檢視 `verify-breeding` 報告確認舊配對無異常；若確認官方正式新增／調整規則且需先行產出快照，才明確使用 `--skip-golden-verify`（以及若官方移除舊條目導致筆數下降，需明確加上 `--allow-regression`）：
+     ```bash
+     dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync --force \
+       --skip-golden-verify
+     ```
+
+---
+
+## 全部子命令與常用參數
+
+### 1. `sync`（推薦日常使用）
+
+```bash
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync [options]
+```
+
+常用參數：
+- `--force`：無視 Build ID 一致性檢查，強制重新抽取、轉檔與發布。
+- `--skip-download`：若 `.cache/palworld-server/Pal/Content/Paks` 已存在則略過 SteamCMD 下載。
+- `--no-validate`：呼叫 SteamCMD 更新伺服器時略過 `validate` 檔案校驗。
+- `--pak-dir <dir>` / `--build-id <id>`：直接指定既有伺服器 `Paks` 目錄與 Build ID（完全略過 SteamCMD）。
+- `--client-pak-dir <dir>`：選填本機官方客戶端 `Paks` 目錄（頭像與本地化缺漏備援）。
+- `--icon-source <auto|palcalc|client|dir|none>`：切換頭像來源（`sync` 預設 `auto`）。
+- `--icon-dir <dir>`：搭配 `--icon-source dir` 指定本地頭像目錄。
+- `--icon-max-size <px>`：頭像 WebP 最大邊長（預設 `128`，原圖較小時不放大）。
+- `--refresh-icons`：忽略 `.cache/assets/palcalc/` 並重新下載頭像。
+- `--usmap <file>`（別名 `--mappings`）：選填外部 `.usmap` 映射檔路徑。
+- `--golden <file>` / `--refresh-golden`：指定本地或強制重抓最新 PalCalc `breeding.json`。
+- `--skip-golden-verify`：略過第二層黃金交叉驗證（僅限大改版當日手動應急）。
+- `--allow-regression`：明確允許模組筆數相對前版 `manifest.json` 縮減。
+- `--output-dir <dir>`：正式輸出目錄（預設 `<repo-root>/data/palworld`）。
+- `--cache-dir <dir>`：本機快取目錄（預設 `<repo-root>/.cache`）。
+- `--branch <name>`：Steam 分支名稱（預設 `public`）。
+- `--json`：以 JSON 格式輸出同步摘要。
+
+### 2. `build-id`（僅查詢遠端與本機版本）
 
 ```bash
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- build-id
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- build-id --json
 ```
 
-### 2. 匿名下載／更新 Palworld Linux Dedicated Server（App ID `2394010`）
+### 3. `download`（單獨下載／更新 Dedicated Server）
 
 ```bash
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- download
 ```
 
-### 3. 執行 Dedicated Server 探測報告（支援選填 `--usmap`）
+### 4. `probe`（探測伺服器資料表、本地化與貼圖狀態）
 
 ```bash
-# 自動引導 SteamCMD → 下載／更新 Server → 無 .usmap 裸讀探測並輸出 .cache/probe-report.json
-dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe
-
-# 若本機 .cache/palworld-server 已下載，略過 SteamCMD 直接探測
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe --skip-download
-
-# 指定外部 .usmap 映射檔或自訂封裝檔目錄與報告輸出路徑
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe \
   --pak-dir /path/to/Pal/Content/Paks \
   --usmap /path/to/Mappings.usmap \
   --output .cache/custom-probe-report.json
 ```
 
-### 4. 抽取核心帕魯、配種／突變／蛋糕、技能／夥伴技能、道具、數值養成、取得方式與三語本地化（第一層跨表與覆蓋率驗證＋原子性發布）
+### 5. `extract`（單獨執行抽取與第一層驗證）
 
 ```bash
-# 使用本機快取之 Dedicated Server 抽取並發布至 data/palworld/（含 l10n/zh-Hant.json、l10n/en.json、l10n/ja.json）
+# 僅抽取與發布 JSON 資料庫（不含頭像）
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download
 
-# 若預期此次版本筆數會較前版縮減，明確加上 --allow-regression 放行退化防線
-dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download --allow-regression
-
-# 指定自訂輸出目錄、選填外部 .usmap，或指定本機官方客戶端 Paks 目錄作為 ADR-0001 本地化缺漏備援
-dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract \
-  --pak-dir .cache/palworld-server/Pal/Content/Paks \
-  --client-pak-dir /path/to/PalworldClient/Pal/Content/Paks \
-  --output-dir data/palworld \
-  --usmap /path/to/Mappings.usmap
+# 抽取時同步啟用頭像補齊
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- extract --skip-download --icon-source palcalc
 ```
 
-### 5. 配種公式黃金交叉驗證（第二層驗證 vs `tylercamp/palcalc`）
+### 6. `verify-breeding`（單獨執行第二層配種公式黃金交叉驗證）
 
 ```bash
-# 以 data/palworld/ 計算全配對，並自動下載快取或使用既有的 PalCalc breeding.json 比對
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding
-
-# 指定本地黃金基準檔案並輸出 JSON 報告
 dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding \
   --data-dir data/palworld \
   --golden .cache/golden/palcalc/breeding.json \
   --output .cache/breeding-verify-report.json
 ```
 
-### 6. 執行自動化測試
+### 7. 執行自動化離線測試
 
 ```bash
 dotnet test tools/PalworldExtractor/PalworldExtractor.sln
 ```
 
-## 快取與原生相依說明
+---
 
-- `.cache/steamcmd/`：依當前作業系統自動下載對應的官方 SteamCMD 執行檔（Windows `.zip`、macOS/Linux `.tar.gz`）。
+## 目錄結構與快取說明
+
+### 本機快取目錄（`.cache/`，已由 `.gitignore` 排除）
+
+- `.cache/steamcmd/`：依作業系統自動引導之官方 SteamCMD（Windows `.zip`、macOS/Linux `.tar.gz`）。
 - `.cache/palworld-server/`：透過 `+@sSteamCmdForcePlatformType linux` 匿名下載之 Palworld Linux Dedicated Server（約 4.9 GB）。
-- `.cache/native/`：由於 Palworld 封裝檔採 Oodle 壓縮，CLI 首次執行 `probe` 時會依當前 OS 與 CPU 架構自動從開源 `WorkingRobot/OodleUE` Release 下載對應的 Oodle 解壓縮動態函式庫並快取於此。
+- `.cache/native/`：依 OS 與 CPU 架構自動從開源 `WorkingRobot/OodleUE` Release 下載的 Oodle 解壓縮函式庫。
+- `.cache/assets/palcalc/`：PalCalc（MIT）原始 PNG 頭像快取，避免重複對 GitHub 下載。
+- `.cache/golden/palcalc/breeding.json`：PalCalc 配種黃金交叉驗證基準快取。
+- `.cache/probe-report.json`：最近一次 `probe` 的結構化探測報告。
+
+### 正式發布輸出目錄（`data/palworld/`，納入版控）
+
+- `manifest.json`：版本清單（`buildId`、`gameVersion`、各模組筆數與 SHA-256、三語來源、`assets.palIcons` 覆蓋率／授權／總體積／總雜湊）。
+- `pals.json`、`breeding.json`、`passives.json`、`active-skills.json`、`partner-skills.json`、`items.json`、`progression.json`：七大結構化官方資料模組（UTF-8 無 BOM、純 LF）。
+- `l10n/zh-Hant.json`、`l10n/en.json`、`l10n/ja.json`：三語官方文字表。
+- `assets/pals/<PalId>.webp`：299 張以帕魯內部主鍵命名的輕量 WebP 頭像（Git LFS 追蹤）。

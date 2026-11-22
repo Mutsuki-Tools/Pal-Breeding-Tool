@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using PalworldExtractor.Cli.Assets;
 using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Extract;
 
@@ -23,16 +24,46 @@ public sealed class AtomicDatasetPublisher
     public const string ItemsFileName = "items.json";
     public const string ProgressionFileName = "progression.json";
     public const string L10nDirectoryName = "l10n";
+    public const string PalIconsRelativeDirectory = "assets/pals";
 
     public static string GetLocaleManifestPath(string locale) => $"{L10nDirectoryName}/{locale}.json";
+    public static string GetPalIconOsRelativePath(string palId) => Path.Combine("assets", "pals", $"{palId}.webp");
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
+
+    public static bool TryReadPublishedManifest(
+        string outputDirectory,
+        out ManifestDocument? manifest,
+        out string? error)
+    {
+        manifest = null;
+        error = null;
+
+        var manifestPath = Path.Combine(Path.GetFullPath(outputDirectory), ManifestFileName);
+        if (!File.Exists(manifestPath))
+        {
+            return true;
+        }
+
+        try
+        {
+            var existingJson = File.ReadAllText(manifestPath, Encoding.UTF8);
+            manifest = JsonSerializer.Deserialize<ManifestDocument>(existingJson, JsonDefaults.PrettyUtf8);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = $"讀取既有的前版 {ManifestFileName} 失敗：{ex.Message}";
+            return false;
+        }
+    }
 
     public PublishResult Publish(
         ExtractedCoreDataset dataset,
         string outputDirectory,
         bool allowRegression = false,
-        DateTimeOffset? extractedAtUtc = null)
+        DateTimeOffset? extractedAtUtc = null,
+        PalIconAssetBundle? iconAssets = null)
     {
         ArgumentNullException.ThrowIfNull(dataset);
         if (string.IsNullOrWhiteSpace(outputDirectory))
@@ -41,28 +72,17 @@ public sealed class AtomicDatasetPublisher
         }
 
         var fullOutputDir = Path.GetFullPath(outputDirectory);
-        var manifestPath = Path.Combine(fullOutputDir, ManifestFileName);
-
-        ManifestDocument? previousManifest = null;
-        if (File.Exists(manifestPath))
+        if (!TryReadPublishedManifest(fullOutputDir, out var previousManifest, out var readError))
         {
-            try
-            {
-                var existingJson = File.ReadAllText(manifestPath, Encoding.UTF8);
-                previousManifest = JsonSerializer.Deserialize<ManifestDocument>(existingJson, JsonDefaults.PrettyUtf8);
-            }
-            catch (Exception ex)
-            {
-                return new PublishResult(
-                    Succeeded: false,
-                    Manifest: null,
-                    Errors: [$"讀取既有的前版 {ManifestFileName} 失敗：{ex.Message}"],
-                    Warnings: []);
-            }
+            return new PublishResult(
+                Succeeded: false,
+                Manifest: null,
+                Errors: [readError!],
+                Warnings: []);
         }
 
-        // Layer 1 validation gate must pass BEFORE touching any published output.
-        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression);
+        // Layer 1 validation gate (including icon coverage, license, WebP format & regression) must pass BEFORE touching any published output.
+        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression, iconAssets);
         if (!validation.IsValid)
         {
             return new PublishResult(
@@ -80,7 +100,7 @@ public sealed class AtomicDatasetPublisher
         var itemsJson = JsonSerializer.Serialize(dataset.Items, JsonDefaults.PrettyUtf8) + "\n";
         var progressionJson = JsonSerializer.Serialize(dataset.Progression, JsonDefaults.PrettyUtf8) + "\n";
 
-        var counts = DatasetValidator.ComputeCounts(dataset);
+        var counts = DatasetValidator.ComputeCounts(dataset, iconAssets);
         var modules = new SortedDictionary<string, ModuleManifestEntry>(StringComparer.Ordinal)
         {
             ["activeSkills"] = new ModuleManifestEntry(ActiveSkillsFileName, dataset.ActiveSkills.Skills.Count, ComputeSha256(activeSkillsJson)),
@@ -93,7 +113,7 @@ public sealed class AtomicDatasetPublisher
         };
 
         var localizationSources = new SortedDictionary<string, string>(StringComparer.Ordinal);
-        var stagedFiles = new List<(string RelativePath, string Content)>
+        var stagedTextFiles = new List<(string RelativePath, string Content)>
         {
             (PalsFileName, palsJson),
             (BreedingFileName, breedingJson),
@@ -111,7 +131,36 @@ public sealed class AtomicDatasetPublisher
             var osRelPath = Path.Combine(L10nDirectoryName, $"{locale}.json");
             modules[CoreSchemaConstants.GetLocaleModuleKey(locale)] = new ModuleManifestEntry(manifestRelPath, doc.ComputeEntryCount(), ComputeSha256(localeJson));
             localizationSources[locale] = doc.Source;
-            stagedFiles.Add((osRelPath, localeJson));
+            stagedTextFiles.Add((osRelPath, localeJson));
+        }
+
+        ManifestAssetsDocument? manifestAssets = null;
+        var stagedBinaryFiles = new List<(string RelativePath, byte[] Bytes, string ExpectedSha256)>();
+        if (iconAssets is not null)
+        {
+            var expectedCount = dataset.Pals.Count;
+            var coveragePct = expectedCount == 0
+                ? 100.0
+                : Math.Round(iconAssets.Icons.Count * 100.0 / expectedCount, 2);
+
+            manifestAssets = new ManifestAssetsDocument(
+                PalIcons: new PalIconsManifestEntry(
+                    Directory: PalIconsRelativeDirectory,
+                    Format: iconAssets.Format,
+                    Count: iconAssets.Icons.Count,
+                    ExpectedCount: expectedCount,
+                    CoveragePercent: coveragePct,
+                    TotalBytes: iconAssets.TotalBytes,
+                    MaxWidth: iconAssets.MaxWidth,
+                    MaxHeight: iconAssets.MaxHeight,
+                    Source: iconAssets.SourceName,
+                    License: iconAssets.LicenseId,
+                    Sha256: iconAssets.ComputeAggregateSha256()));
+
+            foreach (var (palId, icon) in iconAssets.Icons.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                stagedBinaryFiles.Add((GetPalIconOsRelativePath(palId), icon.WebpBytes, icon.Sha256));
+            }
         }
 
         var manifest = new ManifestDocument(
@@ -124,10 +173,15 @@ public sealed class AtomicDatasetPublisher
             Counts: counts,
             Modules: modules,
             Notes: dataset.Notes,
-            LocalizationSources: localizationSources);
+            LocalizationSources: localizationSources,
+            Assets: manifestAssets);
 
         var manifestJson = JsonSerializer.Serialize(manifest, JsonDefaults.PrettyUtf8) + "\n";
-        stagedFiles.Add((ManifestFileName, manifestJson));
+        stagedTextFiles.Add((ManifestFileName, manifestJson));
+
+        var allStagedRelPaths = stagedTextFiles.Select(f => f.RelativePath)
+            .Concat(stagedBinaryFiles.Select(f => f.RelativePath))
+            .ToList();
 
         var parentDir = Path.GetDirectoryName(fullOutputDir) ?? fullOutputDir;
         Directory.CreateDirectory(parentDir);
@@ -140,11 +194,39 @@ public sealed class AtomicDatasetPublisher
         try
         {
             Directory.CreateDirectory(stagingDir);
-            foreach (var (relativePath, content) in stagedFiles)
+            foreach (var (relativePath, content) in stagedTextFiles)
             {
                 var stagedFile = Path.Combine(stagingDir, relativePath);
                 EnsureParentDirectory(stagedFile);
                 File.WriteAllText(stagedFile, content, Utf8NoBom);
+            }
+
+            foreach (var (relativePath, bytes, expectedSha256) in stagedBinaryFiles)
+            {
+                var stagedFile = Path.Combine(stagingDir, relativePath);
+                EnsureParentDirectory(stagedFile);
+                File.WriteAllBytes(stagedFile, bytes);
+
+                // Post-staging file existence & integrity verification before touching live output.
+                var info = new FileInfo(stagedFile);
+                if (!info.Exists || info.Length != bytes.Length)
+                {
+                    return new PublishResult(
+                        Succeeded: false,
+                        Manifest: null,
+                        Errors: [$"暫存頭像檔案驗證失敗（檔案遺失或長度不符）：{relativePath}"],
+                        Warnings: validation.Warnings);
+                }
+
+                var actualSha = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(stagedFile)));
+                if (!string.Equals(actualSha, expectedSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    return new PublishResult(
+                        Succeeded: false,
+                        Manifest: null,
+                        Errors: [$"暫存頭像檔案 SHA-256 校驗失敗：{relativePath}"],
+                        Warnings: validation.Warnings);
+                }
             }
 
             if (!Directory.Exists(fullOutputDir))
@@ -153,8 +235,28 @@ public sealed class AtomicDatasetPublisher
             }
             else
             {
+                var staleIconRelPaths = new List<string>();
+                if (iconAssets is not null)
+                {
+                    var expectedIconSet = new HashSet<string>(
+                        stagedBinaryFiles.Select(f => f.RelativePath),
+                        StringComparer.OrdinalIgnoreCase);
+                    var existingIconsDir = Path.Combine(fullOutputDir, "assets", "pals");
+                    if (Directory.Exists(existingIconsDir))
+                    {
+                        foreach (var existingFile in Directory.EnumerateFiles(existingIconsDir, "*.webp", SearchOption.TopDirectoryOnly))
+                        {
+                            var rel = Path.GetRelativePath(fullOutputDir, existingFile);
+                            if (!expectedIconSet.Contains(rel))
+                            {
+                                staleIconRelPaths.Add(rel);
+                            }
+                        }
+                    }
+                }
+
                 Directory.CreateDirectory(backupDir);
-                foreach (var (relativePath, _) in stagedFiles)
+                foreach (var relativePath in allStagedRelPaths.Concat(staleIconRelPaths))
                 {
                     var targetFile = Path.Combine(fullOutputDir, relativePath);
                     if (File.Exists(targetFile))
@@ -168,15 +270,26 @@ public sealed class AtomicDatasetPublisher
 
                 var backedUpSet = new HashSet<string>(backedUpFiles, StringComparer.OrdinalIgnoreCase);
                 var movedFiles = new List<string>();
+                var deletedStaleFiles = new List<string>();
                 try
                 {
-                    foreach (var (relativePath, _) in stagedFiles)
+                    foreach (var relativePath in allStagedRelPaths)
                     {
                         var stagedFile = Path.Combine(stagingDir, relativePath);
                         var targetFile = Path.Combine(fullOutputDir, relativePath);
                         EnsureParentDirectory(targetFile);
                         File.Move(stagedFile, targetFile, overwrite: true);
                         movedFiles.Add(relativePath);
+                    }
+
+                    foreach (var staleRel in staleIconRelPaths)
+                    {
+                        var targetFile = Path.Combine(fullOutputDir, staleRel);
+                        if (File.Exists(targetFile))
+                        {
+                            File.Delete(targetFile);
+                            deletedStaleFiles.Add(staleRel);
+                        }
                     }
                 }
                 catch
@@ -196,6 +309,17 @@ public sealed class AtomicDatasetPublisher
                         else if (File.Exists(targetFile))
                         {
                             File.Delete(targetFile);
+                        }
+                    }
+
+                    foreach (var staleRel in deletedStaleFiles)
+                    {
+                        var backupFile = Path.Combine(backupDir, staleRel);
+                        var targetFile = Path.Combine(fullOutputDir, staleRel);
+                        if (File.Exists(backupFile))
+                        {
+                            EnsureParentDirectory(targetFile);
+                            File.Copy(backupFile, targetFile, overwrite: true);
                         }
                     }
 

@@ -21,6 +21,14 @@ public sealed record TextureProbeInfo(
     bool HasPixelData,
     string? Error);
 
+public sealed record TextureDataReadResult(
+    bool Succeeded,
+    int Width,
+    int Height,
+    string? Format,
+    byte[]? BulkData,
+    string? Error);
+
 public sealed record LocresProbeInfo(
     bool Succeeded,
     int NamespaceCount,
@@ -57,5 +65,6 @@ public interface IAssetArchiveReader : IDisposable
     AssetExportsReadResult ReadAssetExports(string virtualPath);
     string? ReadTextFile(string virtualPath);
     TextureProbeInfo InspectTexture(string virtualPath);
+    TextureDataReadResult ReadTexture(string virtualPath) => new(false, 0, 0, null, null, "此封裝檔讀取器不支援貼圖像素讀取。");
     LocresProbeInfo InspectLocres(string virtualPath);
 }

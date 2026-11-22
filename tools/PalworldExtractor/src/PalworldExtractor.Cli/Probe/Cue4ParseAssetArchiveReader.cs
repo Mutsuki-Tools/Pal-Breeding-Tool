@@ -176,6 +176,41 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
         }
     }
 
+    public TextureDataReadResult ReadTexture(string virtualPath)
+    {
+        try
+        {
+            var package = _provider.LoadPackage(virtualPath);
+            var texture = package.GetExports().OfType<UTexture2D>().FirstOrDefault();
+            if (texture is null)
+            {
+                return new TextureDataReadResult(false, 0, 0, null, null, "封裝內找不到 UTexture2D");
+            }
+
+            var bestMip = texture.PlatformData?.Mips?
+                .Where(m => m.BulkData?.Data is { Length: > 0 } && m.SizeX > 0 && m.SizeY > 0)
+                .OrderByDescending(m => (long)m.SizeX * m.SizeY)
+                .FirstOrDefault();
+
+            if (bestMip?.BulkData?.Data is not { Length: > 0 } bulkData)
+            {
+                return new TextureDataReadResult(false, 0, 0, texture.Format.ToString(), null, "貼圖未包含有效像素資料（可能已遭伺服器端精簡）");
+            }
+
+            return new TextureDataReadResult(
+                Succeeded: true,
+                Width: bestMip.SizeX,
+                Height: bestMip.SizeY,
+                Format: texture.Format.ToString(),
+                BulkData: bulkData,
+                Error: null);
+        }
+        catch (Exception ex)
+        {
+            return new TextureDataReadResult(false, 0, 0, null, null, $"{ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
     public LocresProbeInfo InspectLocres(string virtualPath)
     {
         try
