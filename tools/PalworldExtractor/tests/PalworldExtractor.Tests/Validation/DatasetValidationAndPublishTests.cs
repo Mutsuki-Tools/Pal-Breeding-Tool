@@ -36,23 +36,124 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.True(File.Exists(Path.Combine(outputDir, "manifest.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "pals.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "breeding.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "passives.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "active-skills.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "partner-skills.json")));
+        Assert.True(File.Exists(Path.Combine(outputDir, "items.json")));
+
+        string[] allFiles =
+        [
+            "manifest.json",
+            "pals.json",
+            "breeding.json",
+            "passives.json",
+            "active-skills.json",
+            "partner-skills.json",
+            "items.json",
+        ];
+
+        foreach (var file in allFiles)
+        {
+            var raw = File.ReadAllText(Path.Combine(outputDir, file));
+            // Ensure pure LF line endings across all platforms for clean Git diffs and identical SHA-256 hashes
+            Assert.DoesNotContain("\r\n", raw);
+        }
 
         var manifestRaw = File.ReadAllText(Path.Combine(outputDir, "manifest.json"));
-        var palsRaw = File.ReadAllText(Path.Combine(outputDir, "pals.json"));
-        var breedingRaw = File.ReadAllText(Path.Combine(outputDir, "breeding.json"));
-
-        // Ensure pure LF line endings across all platforms for clean Git diffs and identical SHA-256 hashes
-        Assert.DoesNotContain("\r\n", manifestRaw);
-        Assert.DoesNotContain("\r\n", palsRaw);
-        Assert.DoesNotContain("\r\n", breedingRaw);
-
         using var manifestDoc = JsonDocument.Parse(manifestRaw);
         Assert.Equal("25247047", manifestDoc.RootElement.GetProperty("buildId").GetString());
         Assert.Equal("1.0.5.102999", manifestDoc.RootElement.GetProperty("gameVersion").GetString());
-        Assert.Equal(8, manifestDoc.RootElement.GetProperty("counts").GetProperty("pals").GetInt32());
-        Assert.Equal(3, manifestDoc.RootElement.GetProperty("counts").GetProperty("uniqueCombos").GetInt32());
-        Assert.Equal(5, manifestDoc.RootElement.GetProperty("counts").GetProperty("cakes").GetInt32());
-        Assert.False(string.IsNullOrWhiteSpace(manifestDoc.RootElement.GetProperty("modules").GetProperty("pals").GetProperty("sha256").GetString()));
+        var counts = manifestDoc.RootElement.GetProperty("counts");
+        Assert.Equal(8, counts.GetProperty("pals").GetInt32());
+        Assert.Equal(3, counts.GetProperty("uniqueCombos").GetInt32());
+        Assert.Equal(5, counts.GetProperty("cakes").GetInt32());
+        Assert.Equal(9, counts.GetProperty("passives").GetInt32());
+        Assert.Equal(5, counts.GetProperty("passivesSurgerySupported").GetInt32());
+        Assert.Equal(4, counts.GetProperty("activeSkills").GetInt32());
+        Assert.Equal(1, counts.GetProperty("activeSkillsEggOnly").GetInt32());
+        Assert.Equal(8, counts.GetProperty("partnerSkills").GetInt32());
+        Assert.True(counts.GetProperty("items").GetInt32() > 0);
+
+        var modules = manifestDoc.RootElement.GetProperty("modules");
+        foreach (var modKey in new[] { "pals", "breeding", "passives", "activeSkills", "partnerSkills", "items" })
+        {
+            Assert.False(string.IsNullOrWhiteSpace(modules.GetProperty(modKey).GetProperty("sha256").GetString()));
+        }
+    }
+
+    [Fact]
+    public void Validate_DetectsDanglingCrossTableReferencesAcrossSkillsPartnerSkillsAndItems()
+    {
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+
+        // Break cross-table references across every module
+        var badAnubis = valid.Pals.Single(p => p.Id == "Anubis") with
+        {
+            DefeatDrops = [new PalDefeatDrop("MissingDropItem", 0, 100, 1, 1)],
+            RanchDrops = ["MissingRanchItem"],
+            Egg = valid.Pals.Single(p => p.Id == "Anubis").Egg with { ItemId = "MissingEggItem" },
+            PartnerSkillId = "MissingPartnerSkill",
+        };
+        var brokenPals = valid.Pals.Select(p => p.Id == "Anubis" ? badAnubis : p).ToList();
+
+        var badPassive = valid.Passives.Single(p => p.Id == "Noukin") with
+        {
+            Surgery = new PassiveSurgeryInfo(true, "reusable_chip", 50000, "MissingSurgeryChip"),
+        };
+        var brokenPassives = valid.Passives.Select(p => p.Id == "Noukin" ? badPassive : p).ToList();
+
+        var badActiveSkill = valid.ActiveSkills.Skills.Single(s => s.Id == "PowerShot") with
+        {
+            SkillFruitItemId = "MissingSkillFruit",
+        };
+        var brokenLearnsets = new Dictionary<string, IReadOnlyList<PalActiveSkillLearnEntry>>(valid.ActiveSkills.PalLearnsets)
+        {
+            ["SheepBall"] = [new PalActiveSkillLearnEntry("MissingActiveSkill", 1)],
+        };
+
+        var badPartnerSkill = valid.PartnerSkills.Single(ps => ps.Id == "Alpaca") with
+        {
+            RestrictionItemIds = ["MissingSaddleItem"],
+            ActiveSkillWazaId = "MissingPartnerWaza",
+        };
+        var brokenPartnerSkills = valid.PartnerSkills.Select(ps => ps.Id == "Alpaca" ? badPartnerSkill : ps).ToList();
+
+        var badItem = valid.Items[0] with
+        {
+            WazaId = "MissingWazaFromItem",
+            PassiveSkillId = "MissingPassiveFromItem",
+            WorkSuitability = "OilExtraction",
+        };
+        var brokenItems = new List<ItemRecord> { badItem };
+        brokenItems.AddRange(valid.Items.Skip(1).Where(i => i.Id != "Cake05"));
+
+        var broken = valid with
+        {
+            Pals = brokenPals,
+            Passives = brokenPassives,
+            ActiveSkills = new ActiveSkillsDocument(
+                valid.ActiveSkills.Skills.Select(s => s.Id == "PowerShot" ? badActiveSkill : s).ToList(),
+                brokenLearnsets),
+            PartnerSkills = brokenPartnerSkills,
+            Items = brokenItems,
+        };
+
+        var report = DatasetValidator.Validate(broken, previousManifest: null, allowRegression: false);
+
+        Assert.False(report.IsValid);
+        Assert.Contains(report.Errors, e => e.Contains("MissingDropItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingRanchItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingEggItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingPartnerSkill"));
+        Assert.Contains(report.Errors, e => e.Contains("Cake05"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingSurgeryChip"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingSkillFruit"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingActiveSkill"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingSaddleItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingPartnerWaza"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingWazaFromItem"));
+        Assert.Contains(report.Errors, e => e.Contains("MissingPassiveFromItem"));
+        Assert.Contains(report.Errors, e => e.Contains("OilExtraction"));
     }
 
     [Fact]
@@ -118,11 +219,22 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.True(publisher.Publish(initial, outputDir, allowRegression: false).Succeeded);
         var originalManifestText = File.ReadAllText(Path.Combine(outputDir, "manifest.json"));
 
-        // Shrink pals from 8 to 6 (keeping all uniqueCombo parents/children valid by removing SheepBall and Alpaca)
+        // Shrink pals from 8 to 6 (keeping all cross-table references valid by removing SheepBall and Alpaca along with their learnsets/partnerSkills)
+        var removedPals = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "SheepBall", "Alpaca" };
         var shrunk = initial with
         {
             BuildId = "101",
-            Pals = initial.Pals.Where(p => p.Id is not ("SheepBall" or "Alpaca")).ToList(),
+            Pals = initial.Pals.Where(p => !removedPals.Contains(p.Id)).ToList(),
+            ActiveSkills = initial.ActiveSkills with
+            {
+                Skills = initial.ActiveSkills.Skills
+                    .Select(s => s with { LearnedByPalIds = s.LearnedByPalIds.Where(id => !removedPals.Contains(id)).ToList() })
+                    .ToList(),
+                PalLearnsets = initial.ActiveSkills.PalLearnsets
+                    .Where(kv => !removedPals.Contains(kv.Key))
+                    .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            },
+            PartnerSkills = initial.PartnerSkills.Where(ps => !removedPals.Contains(ps.PalId)).ToList(),
         };
 
         // Blocked by default

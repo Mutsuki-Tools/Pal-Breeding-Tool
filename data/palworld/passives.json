@@ -1,0 +1,3903 @@
+[
+  {
+    "id": "Alien",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Alien_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 10,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementResist_Fire",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Electricity",
+        "value": 15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "special",
+    "innatePalIds": [
+      "DarkAlien",
+      "DarkMechaDragon",
+      "WhiteAlienDragon"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "AutoHPRegeneRate_Passive",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_AutoHPRegeneRate_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "AutoHPRegeneRate",
+        "value": 5,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_AutoHPRegeneRate_Passive"
+    }
+  },
+  {
+    "id": "CoolTimeReduction_Down_1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_CoolTimeReduction_Down_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ActiveSkillCoolTime_Decrease",
+        "value": -15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "CoolTimeReduction_Up_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_CoolTimeReduction_Up_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ActiveSkillCoolTime_Decrease",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShotAttack",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_CoolTimeReduction_Up_1"
+    }
+  },
+  {
+    "id": "CoolTimeReduction_Up_2",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_CoolTimeReduction_Up_2_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ActiveSkillCoolTime_Decrease",
+        "value": 15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "CraftSpeed_down1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "CraftSpeed_down2",
+    "rank": -3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": -30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "CraftSpeed_up1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "CraftSpeed_up2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 50,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_CraftSpeed_up2"
+    }
+  },
+  {
+    "id": "CraftSpeed_up3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 75,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_CraftSpeed_up3"
+    }
+  },
+  {
+    "id": "Deffence_down1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Deffence_down2",
+    "rank": -3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": -20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Deffence_up1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "BlackMetalDragon",
+      "DrillGame",
+      "HerculesBeetle",
+      "HerculesBeetle_Ground"
+    ],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Deffence_up2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Deffence_up2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "LeanBackInvalid_ForPassiveSkill",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_Deffence_up2"
+    }
+  },
+  {
+    "id": "Deffence_up2_2",
+    "rank": 2,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Deffence_up2_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "KnockbackInvalid_ForPassiveSkill",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "DomeArmorDragon",
+      "GrassGolem",
+      "GrassGolem_Dark",
+      "GrassMammoth",
+      "GrassMammoth_Ice",
+      "KingAlpaca",
+      "KingAlpaca_Ice",
+      "Plesiosaur",
+      "RockBeast",
+      "RockBeast_Ice",
+      "SakuraSaurus",
+      "SakuraSaurus_Water",
+      "VolcanicMonster",
+      "VolcanicMonster_Ice",
+      "WhiteShieldDragon",
+      "WingGolem",
+      "WingGolem_Fire",
+      "Yeti",
+      "Yeti_Grass"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Deffence_up3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Deffence_up3",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "LeanBackInvalid_ForPassiveSkill",
+        "value": 0,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "KnockbackInvalid_ForPassiveSkill",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_Deffence_up3"
+    }
+  },
+  {
+    "id": "ElementBoost_Aqua_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Aqua_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Water",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Aqua_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Aqua_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Water",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "Umihebi"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Dark_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dark_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dark",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Dark_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dark_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dark",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "BlackCentaur",
+      "IceHorse_Dark"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Dragon_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dragon_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dragon",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Dragon_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dragon_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dragon",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "JetDragon"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Earth_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Earth_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Earth",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Earth_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Earth_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Earth",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "Anubis"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Fire_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Fire_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Fire",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Fire_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Fire_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Fire",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "KingBahamut"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Ice_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Ice_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Ice",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Ice_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Ice_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Ice",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "IceHorse"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Leaf_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Leaf_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Leaf",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Leaf_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Leaf_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Leaf",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "LilyQueen"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Normal_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Normal_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Normal",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Normal_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Normal_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Normal",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "SaintCentaur"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Thunder_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Thunder_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Electricity",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementBoost_Thunder_2_PAL",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Thunder_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Electricity",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "emperor",
+    "innatePalIds": [
+      "ThunderDragonMan"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Aqua_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Aqua_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Water",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Dark_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Dark_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Dark",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Dragon_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Dragon_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Dragon",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Earth_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Earth_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Earth",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Fire_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Fire_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Fire",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Ice_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Ice_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Ice",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Leaf_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Leaf_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Leaf",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Normal_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Normal_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Normal",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "PinkLizard"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ElementResist_Thunder_1_PAL",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementResist_Thunder_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementResist_Electricity",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "EternalFlame",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Fire_Electric_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Fire",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Electricity",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": true,
+    "sourceCategory": "raid",
+    "innatePalIds": [
+      "KingBahamut_Dragon"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Invader",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dark_Dragon_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dark",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Dragon",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": true,
+    "sourceCategory": "raid",
+    "innatePalIds": [
+      "DarkMechaDragon"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Legend",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Legend_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "MoveSpeed",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": true,
+    "sourceCategory": "legend",
+    "innatePalIds": [
+      "BlackCentaur",
+      "IceHorse",
+      "IceHorse_Dark",
+      "JetDragon",
+      "PoseidonOrca",
+      "SaintCentaur"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "MiniNushi",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Nushi",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Water",
+        "value": 5,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Ice",
+        "value": 5,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 5,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "special",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "MoveSpeed_up_1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_MoveSpeed_up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "MoveSpeed",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "MoveSpeed_up_2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_MoveSpeed_up_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "MoveSpeed",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_MoveSpeed_up_2"
+    }
+  },
+  {
+    "id": "MoveSpeed_up_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_MoveSpeed_up_3",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "MoveSpeed",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_MoveSpeed_up_3"
+    }
+  },
+  {
+    "id": "MutationPal_Babysitter",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_MutationPal_Babysitter_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PalEggHatchingSpeed",
+        "value": 30,
+        "targetType": "ToBuildObject"
+      },
+      {
+        "effectType": "BreedSpeed_InBaseCamp",
+        "value": 30,
+        "targetType": "ToBuildObject"
+      }
+    ],
+    "invokeConditions": [
+      "in_base"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": true,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "mutation",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_MutationPal_Babysitter"
+    }
+  },
+  {
+    "id": "MutationPal_ExplosionResist",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_MutationPal_ExplosionResist_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ExplosionResist",
+        "value": 100,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": true,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "mutation",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_MutationPal_ExplosionResist"
+    }
+  },
+  {
+    "id": "MutationPal_Immortal",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_MutationPal_Immortal_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "LifeSteal",
+        "value": 5,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "AutoHPRegeneRate",
+        "value": 100,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShotAttack",
+        "value": 15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": true,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "mutation",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_MutationPal_Immortal"
+    }
+  },
+  {
+    "id": "MutationPal_Mutant",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_MutationPal_Mutant_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "AutoHPRegeneRate",
+        "value": 50,
+        "targetType": "ToSelfAndTrainer"
+      },
+      {
+        "effectType": "ResistAdditionalEffect_Burn",
+        "value": 100,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ResistAdditionalEffect_Poison",
+        "value": 100,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 25,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": true,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "mutation",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_MutationPal_Mutant"
+    }
+  },
+  {
+    "id": "NightOwl",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_NightOwl",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "NightOwl",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Nocturnal",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Nocturnal_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Nocturnal",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "NonKilling",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_NonKilling_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "NonKilling",
+        "value": 0,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Noukin",
+    "rank": 2,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "CraftSpeed",
+        "value": -50,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_Noukin"
+    }
+  },
+  {
+    "id": "Nushi",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Nushi",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Water",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Ice",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "special",
+    "innatePalIds": [
+      "PoseidonOrca"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_ALLAttack_down1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "PinkCat"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_ALLAttack_down2",
+    "rank": -3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": -20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_ALLAttack_up1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_ALLAttack_up2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_ALLAttack_up3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 5,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3"
+    }
+  },
+  {
+    "id": "PAL_CorporateSlave",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShotAttack",
+        "value": -30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_FullStomach_Down_1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_FullStomach_Down_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_FullStomach_Down_2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_FullStomach_Down_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": -15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_FullStomach_Down_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_FullStomach_Down_3",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": -20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_PAL_FullStomach_Down_3"
+    }
+  },
+  {
+    "id": "PAL_FullStomach_Up_1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_FullStomach_Up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "LazyDragon"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_FullStomach_Up_2",
+    "rank": -2,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_FullStomach_Up_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": 15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_Sanity_Down_1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_Sanity_Down_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_Sanity_Down_2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_Sanity_Down_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": -15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_Sanity_Down_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_Sanity_Down_3",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": -20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_PAL_Sanity_Down_3"
+    }
+  },
+  {
+    "id": "PAL_Sanity_Up_1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_Sanity_Up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_Sanity_Up_2",
+    "rank": -2,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_Sanity_Up_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": 15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_conceited",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 10,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_masochist",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShotAttack",
+        "value": -15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_oraora",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 10,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_rude",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "CraftSpeed",
+        "value": -10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "Gorilla",
+      "Gorilla_Ground"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PAL_sadist",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": -15,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [
+      "GrimGirl"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "PlayerSP_DecreaseRate_Passive",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PlayerSP_DecreaseRate_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PlayerSP_DecreaseRate",
+        "value": -5,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_PlayerSP_DecreaseRate_Passive"
+    }
+  },
+  {
+    "id": "Rare",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": null,
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "CraftSpeed",
+        "value": 20,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": true,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "rare",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "ReloadSpeedUp_Passive",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ReloadSpeedUp_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ReloadSpeedUp",
+        "value": 4,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_ReloadSpeedUp_Passive"
+    }
+  },
+  {
+    "id": "RideJumpCount_Increase1",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_RideJumpCount_Increase1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "RideJumpCount_Increase",
+        "value": 1,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "riding"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "RideJumpCount_Increase2",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_RideJumpCount_Increase2_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "RideJumpCount_Increase",
+        "value": 2,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "riding"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": true,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "mutation",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_RideJumpCount_Increase2"
+    }
+  },
+  {
+    "id": "SalePrice_Down_1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_SalePrice_Down_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShopSellPrice_Money_Increase",
+        "value": -10,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShopBuyPrice_Money_Increase",
+        "value": 10,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "SalePrice_Up_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_SalePrice_Up_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShopSellPrice_Money_Increase",
+        "value": 5,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShopBuyPrice_Money_Increase",
+        "value": -5,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_SalePrice_Up_1"
+    }
+  },
+  {
+    "id": "SalePrice_Up_2",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_SalePrice_Up_2_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShopSellPrice_Money_Increase",
+        "value": 3,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShopBuyPrice_Money_Increase",
+        "value": -3,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Salvation",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Normal_Leaf_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Normal",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Leaf",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": true,
+    "sourceCategory": "raid",
+    "innatePalIds": [
+      "LegendDeer"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "SelfDeathAddItemDrop_up_2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_SelfDeathAddItemDrop_up_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "SelfDeathAddItemDrop",
+        "value": 50,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "SelfDeathAddItemDrop_up_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_SelfDeathAddItemDrop_up_3",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "SelfDeathAddItemDrop",
+        "value": 100,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Stamina_Down_1",
+    "rank": -1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Stamina_Down_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PalSP_Increase",
+        "value": -25,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "active_in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Stamina_Up_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Stamina_Up_1_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PalSP_Increase",
+        "value": 50,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "active_in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_Stamina_Up_1"
+    }
+  },
+  {
+    "id": "Stamina_Up_2",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Stamina_Up_2_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PalSP_Increase",
+        "value": 25,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "active_in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "Stamina_Up_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Stamina_Up_3_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "PalSP_Increase",
+        "value": 75,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "active_in_party"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_Stamina_Up_3"
+    }
+  },
+  {
+    "id": "SwimSpeed_up_1",
+    "rank": 1,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_SwimSpeed_up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "SwimSpeed",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 10000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "SwimSpeed_up_2",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_SwimSpeed_up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "SwimSpeed",
+        "value": 40,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_SwimSpeed_up_2"
+    }
+  },
+  {
+    "id": "SwimSpeed_up_3",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_SwimSpeed_up_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "SwimSpeed",
+        "value": 50,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_SwimSpeed_up_3"
+    }
+  },
+  {
+    "id": "Test_PalEgg_HatchingSpeed_Up",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Test_PalEgg_HatchingSpeed_Up_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "BreedSpeed",
+        "value": 100,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "in_base"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "TrainerATK_UP_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_TrainerATK_UP_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 10,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_TrainerATK_UP_1"
+    }
+  },
+  {
+    "id": "TrainerDEF_UP_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_TrainerDEF_UP_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 10,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_TrainerDEF_UP_1"
+    }
+  },
+  {
+    "id": "TrainerLogging_up1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_TrainerLogging_up1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Logging",
+        "value": 25,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "TrainerMining_up1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_TrainerMining_up1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Mining",
+        "value": 25,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "base",
+      "cost": 50000,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "TrainerWorkSpeed_UP_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_TrainerWorkSpeed_UP_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 25,
+        "targetType": "ToTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "reusable_chip",
+      "cost": 50000,
+      "requiredItemId": "PalPassiveSkillChange_TrainerWorkSpeed_UP_1"
+    }
+  },
+  {
+    "id": "Vampire",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_Vampire_DESC",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Nocturnal",
+        "value": 0,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "LifeSteal",
+        "value": 5,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_Vampire"
+    }
+  },
+  {
+    "id": "Witch",
+    "rank": 4,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_ElementBoost_Dark_Ice_1_PAL",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ElementBoost_Dark",
+        "value": 30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ElementBoost_Ice",
+        "value": 30,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": true,
+    "sourceCategory": "raid",
+    "innatePalIds": [
+      "NightLady_Dark"
+    ],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "WorkSuitabilityAddRank_MonsterFarm_1",
+    "rank": 3,
+    "lotteryWeight": 100,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_WorkSuitabilityAddRank_MonsterFarm_1",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "WorkSuitabilityAddRank_MonsterFarm",
+        "value": 1,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "WorkSuitabilityAddRank_MonsterFarm_2",
+    "rank": 4,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_PAL_WorkSuitabilityAddRank_MonsterFarm_2",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "WorkSuitabilityAddRank_MonsterFarm",
+        "value": 2,
+        "targetType": "ToSelf"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": true,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": false,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "standard",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": false,
+      "tier": "none",
+      "cost": 0,
+      "requiredItemId": null
+    }
+  },
+  {
+    "id": "WorldTree_ATK",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_ATK",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": -30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_ATK"
+    }
+  },
+  {
+    "id": "WorldTree_ATK_DEF",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_ATK_DEF",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "ShotAttack",
+        "value": 40,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Defense",
+        "value": 20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "MaxHP",
+        "value": -50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_ATK_DEF"
+    }
+  },
+  {
+    "id": "WorldTree_CraftSpeed",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_CraftSpeed",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "CraftSpeed",
+        "value": 90,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "Sanity_Decrease",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_CraftSpeed"
+    }
+  },
+  {
+    "id": "WorldTree_DEF",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_DEF",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Defense",
+        "value": 50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "ShotAttack",
+        "value": -30,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_DEF"
+    }
+  },
+  {
+    "id": "WorldTree_FullStomach",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_FullStomach",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": -50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "MaxHP",
+        "value": -20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_FullStomach"
+    }
+  },
+  {
+    "id": "WorldTree_MoveSpeed",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_MoveSpeed",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "MoveSpeed",
+        "value": 50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "FullStomatch_Decrease",
+        "value": 15,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_MoveSpeed"
+    }
+  },
+  {
+    "id": "WorldTree_Sanity",
+    "rank": 5,
+    "lotteryWeight": 5,
+    "overrideNameTextId": null,
+    "overrideDescMsgId": "PASSIVE_WorldTree_Sanity",
+    "overrideSummaryTextId": null,
+    "effects": [
+      {
+        "effectType": "Sanity_Decrease",
+        "value": -50,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "CraftSpeed",
+        "value": -20,
+        "targetType": "ToSelf"
+      },
+      {
+        "effectType": "WorldTreeDecayImmunity",
+        "value": 0,
+        "targetType": "ToSelfAndTrainer"
+      }
+    ],
+    "invokeConditions": [
+      "always"
+    ],
+    "canRandomRoll": false,
+    "isRareExclusive": false,
+    "isMutationExclusive": false,
+    "isWorldTreeExclusive": true,
+    "isLegendOrRaidExclusive": false,
+    "sourceCategory": "world_tree",
+    "innatePalIds": [],
+    "surgery": {
+      "supported": true,
+      "tier": "consumable_chip",
+      "cost": 0,
+      "requiredItemId": "PalPassiveSkillChange_Consumable_WorldTree_Sanity"
+    }
+  }
+]

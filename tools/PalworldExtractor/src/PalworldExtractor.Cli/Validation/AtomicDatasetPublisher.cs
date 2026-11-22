@@ -17,6 +17,10 @@ public sealed class AtomicDatasetPublisher
     public const string ManifestFileName = "manifest.json";
     public const string PalsFileName = "pals.json";
     public const string BreedingFileName = "breeding.json";
+    public const string PassivesFileName = "passives.json";
+    public const string ActiveSkillsFileName = "active-skills.json";
+    public const string PartnerSkillsFileName = "partner-skills.json";
+    public const string ItemsFileName = "items.json";
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
@@ -66,12 +70,20 @@ public sealed class AtomicDatasetPublisher
 
         var palsJson = JsonSerializer.Serialize(dataset.Pals, JsonDefaults.PrettyUtf8) + "\n";
         var breedingJson = JsonSerializer.Serialize(dataset.Breeding, JsonDefaults.PrettyUtf8) + "\n";
+        var passivesJson = JsonSerializer.Serialize(dataset.Passives, JsonDefaults.PrettyUtf8) + "\n";
+        var activeSkillsJson = JsonSerializer.Serialize(dataset.ActiveSkills, JsonDefaults.PrettyUtf8) + "\n";
+        var partnerSkillsJson = JsonSerializer.Serialize(dataset.PartnerSkills, JsonDefaults.PrettyUtf8) + "\n";
+        var itemsJson = JsonSerializer.Serialize(dataset.Items, JsonDefaults.PrettyUtf8) + "\n";
 
         var counts = DatasetValidator.ComputeCounts(dataset);
         var modules = new SortedDictionary<string, ModuleManifestEntry>(StringComparer.Ordinal)
         {
+            ["activeSkills"] = new ModuleManifestEntry(ActiveSkillsFileName, dataset.ActiveSkills.Skills.Count, ComputeSha256(activeSkillsJson)),
             ["breeding"] = new ModuleManifestEntry(BreedingFileName, dataset.Breeding.UniqueCombos.Count, ComputeSha256(breedingJson)),
+            ["items"] = new ModuleManifestEntry(ItemsFileName, dataset.Items.Count, ComputeSha256(itemsJson)),
             ["pals"] = new ModuleManifestEntry(PalsFileName, dataset.Pals.Count, ComputeSha256(palsJson)),
+            ["partnerSkills"] = new ModuleManifestEntry(PartnerSkillsFileName, dataset.PartnerSkills.Count, ComputeSha256(partnerSkillsJson)),
+            ["passives"] = new ModuleManifestEntry(PassivesFileName, dataset.Passives.Count, ComputeSha256(passivesJson)),
         };
 
         var manifest = new ManifestDocument(
@@ -98,6 +110,10 @@ public sealed class AtomicDatasetPublisher
         {
             (PalsFileName, palsJson),
             (BreedingFileName, breedingJson),
+            (PassivesFileName, passivesJson),
+            (ActiveSkillsFileName, activeSkillsJson),
+            (PartnerSkillsFileName, partnerSkillsJson),
+            (ItemsFileName, itemsJson),
             (ManifestFileName, manifestJson),
         };
 

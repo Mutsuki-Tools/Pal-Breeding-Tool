@@ -193,6 +193,10 @@ public sealed class CliApp(
         stdOut.WriteLine($"  可遊玩帕魯數:    {manifest.Counts["pals"]}（圖鑑 {manifest.Counts["palsInPaldeck"]} / 一般池 {manifest.Counts["palsStandardBreedable"]}）");
         stdOut.WriteLine($"  特殊配種組合數:  {manifest.Counts["uniqueCombos"]}");
         stdOut.WriteLine($"  功能蛋糕數:      {manifest.Counts["cakes"]}");
+        stdOut.WriteLine($"  被動技能數:      {manifest.Counts["passives"]}（支援手術台 {manifest.Counts["passivesSurgerySupported"]}）");
+        stdOut.WriteLine($"  主動技能數:      {manifest.Counts["activeSkills"]}（純蛋招 {manifest.Counts["activeSkillsEggOnly"]} / 技能果實 {manifest.Counts["activeSkillsWithFruit"]} / 專屬技 {manifest.Counts["activeSkillsExclusive"]}）");
+        stdOut.WriteLine($"  夥伴技能數:      {manifest.Counts["partnerSkills"]}（可騎乘 {manifest.Counts["partnerSkillsMounts"]} / 滑翔傘 {manifest.Counts["partnerSkillsGliders"]}）");
+        stdOut.WriteLine($"  帕魯相關道具數:  {manifest.Counts["items"]}");
         foreach (var note in manifest.Notes)
         {
             stdOut.WriteLine($"  備註: {note}");
@@ -378,7 +382,7 @@ public sealed class CliApp(
               build-id         引導 SteamCMD 並查詢 Palworld Dedicated Server (2394010) 遠端與本機 Build ID
               download         引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
               probe            掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
-              extract          抽取核心帕魯、配種／突變／蛋糕規則與版本清單，通過第一層驗證後原子性發布
+              extract          抽取帕魯、配種／突變／蛋糕、被動／主動／夥伴技能與帕魯相關道具，通過第一層跨表驗證後原子性發布
               verify-breeding  以內建配種公式求解全配對，並與 tylercamp/palcalc 黃金基準進行交叉驗證
 
             常用參數：

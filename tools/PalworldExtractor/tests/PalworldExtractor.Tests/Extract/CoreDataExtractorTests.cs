@@ -164,6 +164,266 @@ public sealed class CoreDataExtractorTests
         Assert.Contains("PalEggRankInfoArray", ex2.Message);
     }
 
+    [Fact]
+    public void Extract_ExtractsPassiveSkillsWithSurgeryTiersAndLegendRaidExclusionFlags()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+
+        // Only Category == SortDisplayable standard passives are included (non-pal / SortNotDisplayable excluded)
+        Assert.DoesNotContain(dataset.Passives, p => p.Id == "HP_ACC_up1");
+        Assert.DoesNotContain(dataset.Passives, p => p.Id == "AttackUp_PartnerSkill_1");
+        Assert.Equal(9, dataset.Passives.Count);
+
+        // 1. Base surgery (no chip required)
+        var brave = dataset.Passives.Single(p => p.Id == "PAL_ALLAttack_up1");
+        Assert.Equal(1, brave.Rank);
+        Assert.True(brave.CanRandomRoll);
+        Assert.Equal("standard", brave.SourceCategory);
+        Assert.False(brave.IsLegendOrRaidExclusive);
+        Assert.True(brave.Surgery.Supported);
+        Assert.Equal("base", brave.Surgery.Tier);
+        Assert.Equal(10000, brave.Surgery.Cost);
+        Assert.Null(brave.Surgery.RequiredItemId);
+        Assert.Single(brave.Effects, e => e.EffectType == "ShotAttack" && e.Value == 10 && e.TargetType == "ToSelf");
+        Assert.Contains("always", brave.InvokeConditions);
+
+        // 2. Reusable chip surgery (Essential_PassiveSkillChange)
+        var musclehead = dataset.Passives.Single(p => p.Id == "Noukin");
+        Assert.Equal(2, musclehead.Rank);
+        Assert.True(musclehead.Surgery.Supported);
+        Assert.Equal("reusable_chip", musclehead.Surgery.Tier);
+        Assert.Equal(50000, musclehead.Surgery.Cost);
+        Assert.Equal("PalPassiveSkillChange_Noukin", musclehead.Surgery.RequiredItemId);
+
+        // 3. Consumable chip surgery (ConsumePassiveSkillChange, cost 0)
+        var demonGod = dataset.Passives.Single(p => p.Id == "PAL_ALLAttack_up3");
+        Assert.Equal(4, demonGod.Rank);
+        Assert.True(demonGod.Surgery.Supported);
+        Assert.Equal("consumable_chip", demonGod.Surgery.Tier);
+        Assert.Equal(0, demonGod.Surgery.Cost);
+        Assert.Equal("PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3", demonGod.Surgery.RequiredItemId);
+
+        // 4. World-tree & Mutation passives (consumable chip)
+        var wtPassive = dataset.Passives.Single(p => p.Id == "WorldTree_Attack");
+        Assert.Equal(5, wtPassive.Rank);
+        Assert.True(wtPassive.IsWorldTreeExclusive);
+        Assert.Equal("world_tree", wtPassive.SourceCategory);
+        Assert.Equal("consumable_chip", wtPassive.Surgery.Tier);
+
+        var mutPassive = dataset.Passives.Single(p => p.Id == "Mutation_Defense");
+        Assert.Equal(4, mutPassive.Rank);
+        Assert.True(mutPassive.IsMutationExclusive);
+        Assert.Equal("mutation", mutPassive.SourceCategory);
+        Assert.Equal("consumable_chip", mutPassive.Surgery.Tier);
+
+        // 5. Non-surgery Legend & Raid & Rare & Emperor passives
+        var legend = dataset.Passives.Single(p => p.Id == "Legend");
+        Assert.Equal(4, legend.Rank);
+        Assert.False(legend.Surgery.Supported);
+        Assert.Equal("none", legend.Surgery.Tier);
+        Assert.True(legend.IsLegendOrRaidExclusive);
+        Assert.Equal("legend", legend.SourceCategory);
+
+        var witch = dataset.Passives.Single(p => p.Id == "Witch");
+        Assert.False(witch.Surgery.Supported);
+        Assert.True(witch.IsLegendOrRaidExclusive);
+        Assert.Equal("raid", witch.SourceCategory);
+
+        var rare = dataset.Passives.Single(p => p.Id == "Rare");
+        Assert.False(rare.Surgery.Supported);
+        Assert.True(rare.IsRareExclusive);
+        Assert.Equal("rare", rare.SourceCategory);
+        Assert.False(rare.IsLegendOrRaidExclusive);
+
+        var earthEmp = dataset.Passives.Single(p => p.Id == "ElementBoost_Earth_2_PAL");
+        Assert.False(earthEmp.Surgery.Supported);
+        Assert.Equal("emperor", earthEmp.SourceCategory);
+        Assert.Contains("Anubis", earthEmp.InnatePalIds);
+    }
+
+    [Fact]
+    public void Extract_ExtractsActiveSkillsEggOnlyMovesAndNormalizedPalLearnsets()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var active = dataset.ActiveSkills;
+
+        // Disabled and non-playable/non-inheritable skills excluded
+        Assert.DoesNotContain(active.Skills, s => s.Id == "TidalWave");
+        Assert.DoesNotContain(active.Skills, s => s.Id == "Human_Punch");
+        Assert.Equal(["DarkBall", "PowerShot", "Psychokinesis", "Unique_Anubis_Tackle"], active.Skills.Select(s => s.Id).ToList());
+
+        // 1. Inheritable with skill fruit
+        var powerShot = active.Skills.Single(s => s.Id == "PowerShot");
+        Assert.Equal("Normal", powerShot.Element);
+        Assert.Equal(35, powerShot.Power);
+        Assert.Equal(4.0, powerShot.CoolTime, precision: 2);
+        Assert.True(powerShot.CanInherit);
+        Assert.False(powerShot.IsExclusive);
+        Assert.True(powerShot.HasSkillFruit);
+        Assert.Equal("SkillCard_PowerShot", powerShot.SkillFruitItemId);
+        Assert.False(powerShot.IsEggOnlyMove);
+        Assert.Equal("inheritable_with_fruit", powerShot.Classification);
+        Assert.Contains("SheepBall", powerShot.LearnedByPalIds);
+
+        // 2. Egg-only move (inheritable, no skill fruit)
+        var darkBall = active.Skills.Single(s => s.Id == "DarkBall");
+        Assert.True(darkBall.CanInherit);
+        Assert.False(darkBall.HasSkillFruit);
+        Assert.Null(darkBall.SkillFruitItemId);
+        Assert.True(darkBall.IsEggOnlyMove);
+        Assert.Equal("egg_only", darkBall.Classification);
+
+        // 3. Signature exclusive move
+        var tackle = active.Skills.Single(s => s.Id == "Unique_Anubis_Tackle");
+        Assert.False(tackle.CanInherit);
+        Assert.True(tackle.IsExclusive);
+        Assert.False(tackle.HasSkillFruit);
+        Assert.Equal("exclusive", tackle.Classification);
+        Assert.Equal(["Anubis"], tackle.LearnedByPalIds);
+
+        // 4. Fruit-only non-inheritable move
+        var psycho = active.Skills.Single(s => s.Id == "Psychokinesis");
+        Assert.False(psycho.CanInherit);
+        Assert.False(psycho.IsExclusive);
+        Assert.True(psycho.HasSkillFruit);
+        Assert.Equal("SkillCard_Psychokinesis", psycho.SkillFruitItemId);
+        Assert.Equal("fruit_only", psycho.Classification);
+
+        // Learnsets: normalized SheepBall casing, excludes BOSS_Anubis, sorted by level
+        Assert.Equal(8, active.PalLearnsets.Count);
+        Assert.False(active.PalLearnsets.ContainsKey("BOSS_Anubis"));
+        Assert.Single(active.PalLearnsets["SheepBall"], e => e.SkillId == "PowerShot" && e.Level == 1);
+        Assert.Equal([1, 30], active.PalLearnsets["Anubis"].Select(e => e.Level).ToList());
+    }
+
+    [Fact]
+    public void Extract_ExtractsPartnerSkillsMountTypesGlidersSaddlesAndUtilityTags()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+
+        Assert.Equal(8, dataset.PartnerSkills.Count);
+
+        // Non-mount with active shield skill & ranch producer
+        var sheep = dataset.PartnerSkills.Single(p => p.Id == "SheepBall");
+        Assert.Equal("SheepBall", sheep.PalId);
+        Assert.Equal("PARTNERSKILL_SheepBall", sheep.NameTextId);
+        Assert.Equal("PARTNERSKILL_SheepBall_DESC", sheep.DescTextId);
+        Assert.Equal("none", sheep.MountType);
+        Assert.False(sheep.CanRide);
+        Assert.False(sheep.IsGlider);
+        // Non-mount Pal Gear is preserved in RestrictionItemIds, while RequiresSaddle remains false
+        Assert.False(sheep.RequiresSaddle);
+        Assert.Equal(["SkillUnlock_SheepBall"], sheep.RestrictionItemIds);
+        Assert.Equal("Shiled", sheep.ActiveSkillName);
+        Assert.Equal("PlayerTrigger", sheep.TriggerType);
+        Assert.Equal(10.0, sheep.CoolDownTime);
+        Assert.Contains("shield_defense", sheep.Tags);
+        Assert.Contains("ranch_producer", sheep.Tags);
+
+        // Ground mount resolved via Blueprint inheritance chain (BP_Alpaca_Normal -> BP_Alpaca)
+        var alpaca = dataset.PartnerSkills.Single(p => p.Id == "Alpaca");
+        Assert.Equal("ground", alpaca.MountType);
+        Assert.True(alpaca.CanRide);
+        Assert.True(alpaca.RequiresSaddle);
+        Assert.Equal(["SkillUnlock_Alpaca"], alpaca.RestrictionItemIds);
+        Assert.Contains("MoveSpeed", alpaca.EffectTypes);
+        Assert.Contains("mount_ground", alpaca.Tags);
+        Assert.Contains("ride_speed_boost", alpaca.Tags);
+
+        // Flying mount
+        var catMage = dataset.PartnerSkills.Single(p => p.Id == "CatMage");
+        Assert.Equal("flying", catMage.MountType);
+        Assert.True(catMage.CanRide);
+        Assert.Equal("Fly", catMage.MovementType);
+        Assert.True(catMage.RequiresSaddle);
+        Assert.Contains("mount_flying", catMage.Tags);
+        Assert.Contains("drop_boost", catMage.Tags);
+
+        // Water mount
+        var foxMage = dataset.PartnerSkills.Single(p => p.Id == "FoxMage");
+        Assert.Equal("water", foxMage.MountType);
+        Assert.True(foxMage.CanRide);
+        Assert.Equal("Swim", foxMage.MovementType);
+        Assert.Contains("mount_water", foxMage.Tags);
+
+        // Glider pal from BP_GliderComponent
+        var foxDark = dataset.PartnerSkills.Single(p => p.Id == "FoxMage_Dark");
+        Assert.Equal("glider", foxDark.MountType);
+        Assert.True(foxDark.IsGlider);
+        Assert.False(foxDark.CanRide);
+        Assert.Contains("glider", foxDark.Tags);
+
+        // Element convert + party attack boost via ActiveSkill + TextReferencePassiveSkills
+        var anubis = dataset.PartnerSkills.Single(p => p.Id == "Anubis");
+        Assert.Equal("StatusUp_GiveElement", anubis.ActiveSkillName);
+        Assert.Contains("element_convert", anubis.Tags);
+        Assert.Contains("party_attack_boost", anubis.Tags);
+    }
+
+    [Fact]
+    public void Extract_ExtractsPalRelatedItemsSubsetAndExcludesUnrelatedGearOrMaterials()
+    {
+        var reader = CreateFixtureReader();
+
+        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var byId = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
+
+        // Unrelated weapons/building materials and dummy unimplemented books must be excluded
+        Assert.False(byId.ContainsKey("AssaultRifle_Default1"));
+        Assert.False(byId.ContainsKey("Wood"));
+        Assert.False(byId.ContainsKey("Dummy_WorkSuitability_AddTicket_OilExtraction"));
+
+        // Defeat drops (canonicalized from lowercase "bone" -> "Bone")
+        Assert.Contains("defeat_drop", byId["Bone"].Categories);
+        Assert.Contains("defeat_drop", byId["PalAwakening_Material_Ground"].Categories);
+
+        // Ranch drops
+        Assert.Contains("ranch_drop", byId["Wool"].Categories);
+
+        // All 5 functional cakes
+        foreach (var cakeId in CoreSchemaConstants.ExpectedCakeIds)
+        {
+            Assert.Contains("breeding_cake", byId[cakeId].Categories);
+        }
+
+        // Applied technique books
+        var handcraftBook = byId["WorkSuitability_AddTicket_Handcraft"];
+        Assert.Contains("work_book", handcraftBook.Categories);
+        Assert.Equal("Handcraft", handcraftBook.WorkSuitability);
+        Assert.True(handcraftBook.IsConsumable);
+
+        // Surgery implants (reusable vs consumable) & gender reversal
+        var noukinChip = byId["PalPassiveSkillChange_Noukin"];
+        Assert.Contains("surgery_implant", noukinChip.Categories);
+        Assert.Equal("Noukin", noukinChip.PassiveSkillId);
+        Assert.False(noukinChip.IsConsumable);
+
+        var demonChip = byId["PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3"];
+        Assert.Contains("surgery_implant", demonChip.Categories);
+        Assert.Equal("PAL_ALLAttack_up3", demonChip.PassiveSkillId);
+        Assert.True(demonChip.IsConsumable);
+
+        Assert.Contains("surgery_utility", byId["PalGenderReverse"].Categories);
+
+        // Skill fruits
+        var powerFruit = byId["SkillCard_PowerShot"];
+        Assert.Contains("skill_fruit", powerFruit.Categories);
+        Assert.Equal("PowerShot", powerFruit.WazaId);
+        Assert.True(powerFruit.IsConsumable);
+
+        // Eggs & saddles/pal gear
+        Assert.Contains("pal_egg", byId["PalEgg_Earth_05"].Categories);
+        Assert.Contains("pal_egg", byId["PalEgg_MutationPal_01"].Categories);
+        Assert.Contains("pal_gear", byId["SkillUnlock_Alpaca"].Categories);
+        Assert.False(byId["SkillUnlock_Alpaca"].IsConsumable);
+    }
+
     internal static InMemoryArchiveReader CreateFixtureReader(
         string? omitMonsterColumn = null,
         string? omitGameSettingProperty = null)
@@ -172,14 +432,14 @@ public sealed class CoreDataExtractorTests
         {
             ["BOSS_SheepBall"] = MonsterRow("SheepBall", isPal: true, isBoss: true, zukan: 1, combiRank: 3050),
             ["GYM_ElecPanda"] = MonsterRow("ElecPanda", isPal: true, isTowerBoss: true, zukan: 185, combiRank: 1020),
-            ["RAID_NightLady"] = MonsterRow("NightLady", isPal: true, isRaidBoss: true, zukan: 195, combiRank: 620),
+            ["RAID_NightLady"] = MonsterRow("NightLady", isPal: true, isRaidBoss: true, zukan: 195, combiRank: 620, passive1: "Witch"),
             ["WorldTreeDragon"] = MonsterRow("WorldTreeDragon", isPal: true, isUncapturable: true, zukan: 204, combiRank: 10, ignoreCombi: true),
             ["ElecLion"] = MonsterRow("ElecLion", isPal: true, zukan: -1, combiRank: 9999, ignoreCombi: true),
             ["LizardMan_Oilrig"] = MonsterRow("LizardMan", isPal: true, zukan: 73, combiRank: 9999, ignoreCombi: true),
             ["Quest_Farmer03_SheepBall"] = MonsterRow("SheepBall", isPal: true, zukan: 1, combiRank: 3050),
             ["SheepBall"] = MonsterRow("SheepBall", isPal: true, zukan: 1, combiRank: 3050, priority: 305000, rarity: 1, food: 1, stomach: 100, monsterFarm: 1, element1: "EPalElementType::Normal"),
             ["Alpaca"] = MonsterRow("Alpaca", isPal: true, zukan: 36, combiRank: 1780, priority: 178000, rarity: 2, food: 3, stomach: 220, monsterFarm: 1, element1: "EPalElementType::Normal"),
-            ["Anubis"] = MonsterRow("Anubis", isPal: true, zukan: 100, combiRank: 1140, priority: 114000, rarity: 10, food: 8, stomach: 540, handcraft: 8, mining: 6, transport: 2, element1: "EPalElementType::Earth", size: "EPalSizeType::M"),
+            ["Anubis"] = MonsterRow("Anubis", isPal: true, zukan: 100, combiRank: 1140, priority: 114000, rarity: 10, food: 8, stomach: 540, handcraft: 8, mining: 6, transport: 2, element1: "EPalElementType::Earth", size: "EPalSizeType::M", passive1: "ElementBoost_Earth_2_PAL"),
             ["CatMage"] = MonsterRow("CatMage", isPal: true, zukan: 56, combiRank: 700, priority: 70000, rarity: 5, food: 4, stomach: 300, element1: "EPalElementType::Dark"),
             ["CatMage_Fire"] = MonsterRow("CatMage_Fire", isPal: true, zukan: 56, suffix: "B", combiRank: 680, priority: 68000, rarity: 6, food: 4, stomach: 300, element1: "EPalElementType::Fire", element2: "EPalElementType::Dark"),
             ["FoxMage"] = MonsterRow("FoxMage", isPal: true, zukan: 57, combiRank: 1160, priority: 116000, rarity: 5, food: 4, stomach: 300, element1: "EPalElementType::Fire"),
@@ -223,7 +483,8 @@ public sealed class CoreDataExtractorTests
             {
                 ["CharacterID"] = "Anubis",
                 ["Level"] = 0,
-                ["ItemId1"] = "Bone",
+                // Intentional lowercase "bone" to verify canonical DT_ItemDataTable key normalization (mirrors official "poppy" -> "Poppy")
+                ["ItemId1"] = "bone",
                 ["Rate1"] = 100.0f,
                 ["min1"] = 3,
                 ["Max1"] = 5,
@@ -251,17 +512,122 @@ public sealed class CoreDataExtractorTests
 
         var items = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
         {
-            ["Cake"] = new Dictionary<string, object?> { ["TypeA"] = "EPalItemTypeA::Food" },
-            ["Cake02"] = new Dictionary<string, object?> { ["TypeA"] = "EPalItemTypeA::Food" },
-            ["Cake03"] = new Dictionary<string, object?> { ["TypeA"] = "EPalItemTypeA::Food" },
-            ["Cake04"] = new Dictionary<string, object?> { ["TypeA"] = "EPalItemTypeA::Food" },
-            ["Cake05"] = new Dictionary<string, object?> { ["TypeA"] = "EPalItemTypeA::Food" },
+            // Functional cakes
+            ["Cake"] = ItemRow("EPalItemTypeA::Food", "EPalItemTypeB::FoodDish", rarity: 2, price: 2000),
+            ["Cake02"] = ItemRow("EPalItemTypeA::Food", "EPalItemTypeB::FoodDish", rarity: 3, price: 3000),
+            ["Cake03"] = ItemRow("EPalItemTypeA::Food", "EPalItemTypeB::FoodDish", rarity: 3, price: 3000),
+            ["Cake04"] = ItemRow("EPalItemTypeA::Food", "EPalItemTypeB::FoodDish", rarity: 4, price: 5000),
+            ["Cake05"] = ItemRow("EPalItemTypeA::Food", "EPalItemTypeB::FoodDish", rarity: 4, price: 8000),
+            // Defeat drops & ranch drops
+            ["Bone"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 1, price: 100),
+            ["PalAwakening_Material_Ground"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 4, price: 1000),
+            ["Wool"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialMonster", rarity: 1, price: 100),
+            // Pal eggs
+            ["PalEgg_Normal_01"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 1, price: 100),
+            ["PalEgg_Leaf_01"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 1, price: 100),
+            ["PalEgg_Dark_03"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 3, price: 300),
+            ["PalEgg_Fire_03"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 3, price: 300),
+            ["PalEgg_Earth_05"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 4, price: 500),
+            ["PalEgg_MutationPal_01"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialPalEgg", rarity: 4, price: 500),
+            // Applied technique books
+            ["WorkSuitability_AddTicket_Handcraft"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumeOther", rarity: 4, price: 10000),
+            ["WorkSuitability_AddTicket_Mining"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumeOther", rarity: 4, price: 10000),
+            // Surgery implants & gender reversal
+            ["PalPassiveSkillChange_Noukin"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PassiveSkillChange", rarity: 3, price: 50000),
+            ["PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePassiveSkillChange", rarity: 4, price: 0),
+            ["PalPassiveSkillChange_Consumable_WorldTree_Attack"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePassiveSkillChange", rarity: 4, price: 0),
+            ["PalPassiveSkillChange_Consumable_Mutation_Defense"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumePassiveSkillChange", rarity: 4, price: 0),
+            ["PalGenderReverse"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumeOther", rarity: 3, price: 5000),
+            // Skill fruits
+            ["SkillCard_PowerShot"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumeWazaMachine", rarity: 1, price: 1000, wazaId: "EPalWazaID::PowerShot"),
+            ["SkillCard_Psychokinesis"] = ItemRow("EPalItemTypeA::Consume", "EPalItemTypeB::ConsumeWazaMachine", rarity: 3, price: 5000, wazaId: "EPalWazaID::Psychokinesis"),
+            // Pal gear / saddles
+            ["SkillUnlock_Alpaca"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 2, price: 500),
+            ["SkillUnlock_CatMage"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 3, price: 800),
+            ["SkillUnlock_FoxMage"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 3, price: 800),
+            ["SkillUnlock_SheepBall"] = ItemRow("EPalItemTypeA::Essential", "EPalItemTypeB::Essential_PalGear", rarity: 1, price: 200),
+            // Unrelated gear/weapons/building items that MUST NOT leak into items.json
+            ["AssaultRifle_Default1"] = ItemRow("EPalItemTypeA::Weapon", "EPalItemTypeB::WeaponAssaultRifle", rarity: 3, price: 5000),
+            ["Wood"] = ItemRow("EPalItemTypeA::Material", "EPalItemTypeB::MaterialProccessing", rarity: 0, price: 10),
         };
 
-        var partnerSkillParam = bpClasses.Keys.ToDictionary(
-            k => k,
-            _ => (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?>(),
-            StringComparer.Ordinal);
+        var passiveSkills = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["HP_ACC_up1"] = PassiveRow(rank: 1, category: "EPalPassiveCategory::SortNotDisplayable", effectType1: "EPalPassiveSkillEffectType::MaxHP", effectValue1: 5),
+            ["AttackUp_PartnerSkill_1"] = PassiveRow(rank: 1, category: "EPalPassiveCategory::SortNotDisplayable", effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 10),
+            ["MoveSpeed_up_PartnerSkill_Ride_1"] = PassiveRow(rank: 1, category: "EPalPassiveCategory::SortNotDisplayable", effectType1: "EPalPassiveSkillEffectType::MoveSpeed", effectValue1: 10),
+            ["ElementAddDrop_Normal_1_PAL"] = PassiveRow(rank: 1, category: "EPalPassiveCategory::SortNotDisplayable", effectType1: "EPalPassiveSkillEffectType::ElementAddItemDrop_Normal", effectValue1: 40),
+            ["PAL_ALLAttack_up1"] = PassiveRow(rank: 1, addPal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 10),
+            ["Noukin"] = PassiveRow(rank: 2, addPal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 30, effectType2: "EPalPassiveSkillEffectType::CraftSpeed", effectValue2: -50),
+            ["PAL_ALLAttack_up3"] = PassiveRow(rank: 4, addPal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 30, effectType2: "EPalPassiveSkillEffectType::Defense", effectValue2: 5),
+            ["WorldTree_Attack"] = PassiveRow(rank: 5, addWorldTreePal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 50, effectType2: "EPalPassiveSkillEffectType::Defense", effectValue2: -30),
+            ["Mutation_Defense"] = PassiveRow(rank: 4, addMutationPal: true, effectType1: "EPalPassiveSkillEffectType::Defense", effectValue1: 30),
+            ["Legend"] = PassiveRow(rank: 4, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 20, effectType2: "EPalPassiveSkillEffectType::Defense", effectValue2: 20, effectType3: "EPalPassiveSkillEffectType::MoveSpeed", effectValue3: 20, overrideDesc: "PASSIVE_Legend_DESC"),
+            ["Witch"] = PassiveRow(rank: 4, effectType1: "EPalPassiveSkillEffectType::ElementBoost_Dark", effectValue1: 30, effectType2: "EPalPassiveSkillEffectType::ElementBoost_Ice", effectValue2: 30),
+            ["Rare"] = PassiveRow(rank: 4, addRarePal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: 15, effectType2: "EPalPassiveSkillEffectType::CraftSpeed", effectValue2: 15),
+            ["ElementBoost_Earth_2_PAL"] = PassiveRow(rank: 3, effectType1: "EPalPassiveSkillEffectType::ElementBoost_Earth", effectValue1: 30),
+        };
+
+        var operatingTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["PAL_ALLAttack_up1"] = new Dictionary<string, object?> { ["PassiveSkill"] = "PAL_ALLAttack_up1", ["Price"] = 10000, ["RequireItemId"] = "None" },
+            ["Noukin"] = new Dictionary<string, object?> { ["PassiveSkill"] = "Noukin", ["Price"] = 50000, ["RequireItemId"] = "PalPassiveSkillChange_Noukin" },
+            ["PAL_ALLAttack_up3"] = new Dictionary<string, object?> { ["PassiveSkill"] = "PAL_ALLAttack_up3", ["Price"] = 0, ["RequireItemId"] = "PalPassiveSkillChange_Consumable_PAL_ALLAttack_up3" },
+            ["WorldTree_Attack"] = new Dictionary<string, object?> { ["PassiveSkill"] = "WorldTree_Attack", ["Price"] = 0, ["RequireItemId"] = "PalPassiveSkillChange_Consumable_WorldTree_Attack" },
+            ["Mutation_Defense"] = new Dictionary<string, object?> { ["PassiveSkill"] = "Mutation_Defense", ["Price"] = 0, ["RequireItemId"] = "PalPassiveSkillChange_Consumable_Mutation_Defense" },
+        };
+
+        var wazaTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Row_PowerShot"] = WazaRow("EPalWazaID::PowerShot", "EPalElementType::Normal", power: 35, coolTime: 4.0f, ignoreRandomInherit: false),
+            ["Row_DarkBall"] = WazaRow("EPalWazaID::DarkBall", "EPalElementType::Dark", power: 40, coolTime: 4.0f, ignoreRandomInherit: false),
+            ["Row_AnubisExclusive"] = WazaRow("EPalWazaID::Unique_Anubis_Tackle", "EPalElementType::Earth", power: 120, coolTime: 18.0f, ignoreRandomInherit: true),
+            ["Row_Psychokinesis"] = WazaRow("EPalWazaID::Psychokinesis", "EPalElementType::Dark", power: 70, coolTime: 16.0f, ignoreRandomInherit: true),
+            ["Row_Disabled"] = WazaRow("EPalWazaID::TidalWave", "EPalElementType::Water", power: 1, coolTime: 15.0f, ignoreRandomInherit: true, disabled: true),
+            ["Row_HumanPunch"] = WazaRow("EPalWazaID::Human_Punch", "EPalElementType::Normal", power: 10, coolTime: 1.0f, ignoreRandomInherit: true),
+        };
+
+        var wazaMasterLevel = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            // Intentional case difference on SheepBall -> sheepBall to verify case-insensitive PalID normalization
+            ["SheepBall001"] = new Dictionary<string, object?> { ["PalID"] = "sheepBall", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+            ["Alpaca001"] = new Dictionary<string, object?> { ["PalID"] = "Alpaca", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+            ["Anubis001"] = new Dictionary<string, object?> { ["PalID"] = "Anubis", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+            ["Anubis030"] = new Dictionary<string, object?> { ["PalID"] = "Anubis", ["WazaID"] = "EPalWazaID::Unique_Anubis_Tackle", ["Level"] = 30 },
+            ["CatMage001"] = new Dictionary<string, object?> { ["PalID"] = "CatMage", ["WazaID"] = "EPalWazaID::DarkBall", ["Level"] = 1 },
+            ["CatMage_Fire001"] = new Dictionary<string, object?> { ["PalID"] = "CatMage_Fire", ["WazaID"] = "EPalWazaID::DarkBall", ["Level"] = 1 },
+            ["FoxMage001"] = new Dictionary<string, object?> { ["PalID"] = "FoxMage", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+            ["FoxMage_Dark001"] = new Dictionary<string, object?> { ["PalID"] = "FoxMage_Dark", ["WazaID"] = "EPalWazaID::DarkBall", ["Level"] = 1 },
+            ["Yakushima001"] = new Dictionary<string, object?> { ["PalID"] = "YakushimaMonster001", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+            ["Boss_Anubis001"] = new Dictionary<string, object?> { ["PalID"] = "BOSS_Anubis", ["WazaID"] = "EPalWazaID::PowerShot", ["Level"] = 1 },
+        };
+
+        var partnerSkillTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["Unknown"] = new Dictionary<string, object?> { ["TriggerType"] = "EPalPartnerSkillTriggerType::PlayerTrigger", ["CoolDownTime"] = 0.0f, ["EffectTime"] = 0.0f, ["ExecCost"] = 0.0f, ["IdleCost"] = 0.0f },
+            ["Shiled"] = new Dictionary<string, object?> { ["TriggerType"] = "EPalPartnerSkillTriggerType::PlayerTrigger", ["CoolDownTime"] = 10.0f, ["EffectTime"] = 30.0f, ["ExecCost"] = 1.0f, ["IdleCost"] = 1.0f },
+            ["StatusUp_GiveElement"] = new Dictionary<string, object?> { ["TriggerType"] = "EPalPartnerSkillTriggerType::PlayerTrigger", ["CoolDownTime"] = 50.0f, ["EffectTime"] = 30.0f, ["ExecCost"] = 0.0f, ["IdleCost"] = 1.0f },
+        };
+
+        var partnerSkillParam = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            // Non-mount with Pal Gear restriction item (shield/weapon harness, NOT a mount saddle)
+            ["SheepBall"] = PartnerSkillParamRow(activeSkillName: "Shiled", restrictionItems: ["SkillUnlock_SheepBall"]),
+            ["Alpaca"] = PartnerSkillParamRow(restrictionItems: ["SkillUnlock_Alpaca"], passiveSkillIds: ["MoveSpeed_up_PartnerSkill_Ride_1"]),
+            ["Anubis"] = PartnerSkillParamRow(activeSkillName: "StatusUp_GiveElement", textRefPassiveIds: ["AttackUp_PartnerSkill_1"]),
+            ["CatMage"] = PartnerSkillParamRow(restrictionItems: ["SkillUnlock_CatMage"], passiveSkillIds: ["ElementAddDrop_Normal_1_PAL"]),
+            ["CatMage_Fire"] = PartnerSkillParamRow(),
+            ["FoxMage"] = PartnerSkillParamRow(restrictionItems: ["SkillUnlock_FoxMage"]),
+            ["FoxMage_Dark"] = PartnerSkillParamRow(),
+            ["YakushimaMonster001"] = PartnerSkillParamRow(),
+        };
+
+        var gainWorkRankItems = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
+        {
+            ["WorkSuitability_AddTicket_Handcraft"] = new Dictionary<string, object?> { ["WorkSuitability"] = "EPalWorkSuitability::Handcraft" },
+            ["WorkSuitability_AddTicket_Mining"] = new Dictionary<string, object?> { ["WorkSuitability"] = "EPalWorkSuitability::Mining" },
+            ["Dummy_WorkSuitability_AddTicket_OilExtraction"] = new Dictionary<string, object?> { ["WorkSuitability"] = "EPalWorkSuitability::OilExtraction" },
+        };
 
         var tables = new Dictionary<string, TableReadResult>(StringComparer.OrdinalIgnoreCase)
         {
@@ -271,6 +637,12 @@ public sealed class CoreDataExtractorTests
             ["Pal/Content/Pal/DataTable/Character/DT_PalDropItem.uasset"] = TableReadResult.Ok(dropItems),
             ["Pal/Content/Pal/DataTable/Item/DT_ItemLotteryDataTable.uasset"] = TableReadResult.Ok(itemLottery),
             ["Pal/Content/Pal/DataTable/Item/DT_ItemDataTable.uasset"] = TableReadResult.Ok(items),
+            ["Pal/Content/Pal/DataTable/Item/DT_GainWorkSuitabilityRankItem.uasset"] = TableReadResult.Ok(gainWorkRankItems),
+            ["Pal/Content/Pal/DataTable/PassiveSkill/DT_PassiveSkill_Main.uasset"] = TableReadResult.Ok(passiveSkills),
+            ["Pal/Content/Pal/DataTable/MapObject/DT_OperatingTablePassiveSkillDataTable.uasset"] = TableReadResult.Ok(operatingTable),
+            ["Pal/Content/Pal/DataTable/Waza/DT_WazaDataTable.uasset"] = TableReadResult.Ok(wazaTable),
+            ["Pal/Content/Pal/DataTable/Waza/DT_WazaMasterLevel.uasset"] = TableReadResult.Ok(wazaMasterLevel),
+            ["Pal/Content/Pal/DataTable/PartnerSkill/DT_PartnerSkill.uasset"] = TableReadResult.Ok(partnerSkillTable),
             ["Pal/Content/Pal/DataTable/PassiveSkill/DT_PartnerSkillParameter.uasset"] = TableReadResult.Ok(partnerSkillParam),
         };
 
@@ -367,6 +739,7 @@ public sealed class CoreDataExtractorTests
             ]),
             ["Pal/Content/Pal/Blueprint/Character/Monster/PalActorBP/Alpaca/BP_Alpaca.uasset"] = AssetExportsReadResult.Ok(
             [
+                new AssetExportData("BP_PalRideMarkerSaddle_GEN_VARIABLE", "BP_PalRideMarkerSaddle_C", null, new Dictionary<string, object?>()),
                 new AssetExportData("StaticCharacterParameterComponent", "PalStaticCharacterParameterComponent", null, new Dictionary<string, object?>
                 {
                     ["SpawnItem"] = new Dictionary<string, object?>
@@ -374,6 +747,35 @@ public sealed class CoreDataExtractorTests
                         ["FieldLotteryNameByRank"] = new List<KeyValuePair<object?, object?>>
                         {
                             new(1, new Dictionary<string, object?> { ["Key"] = "CharacterSpawnItem_Alpaca_1" }),
+                        },
+                    },
+                }),
+            ]),
+            ["Pal/Content/Pal/Blueprint/Character/Monster/PalActorBP/CatMage/BP_CatMage.uasset"] = AssetExportsReadResult.Ok(
+            [
+                new AssetExportData("BP_PalRideMarkerSaddle_GEN_VARIABLE", "BP_PalRideMarkerSaddle_C", null, new Dictionary<string, object?>()),
+                new AssetExportData("StaticCharacterParameterComponent", "PalStaticCharacterParameterComponent", null, new Dictionary<string, object?>
+                {
+                    ["MovementType"] = "EPalMonsterMovementType::Fly",
+                }),
+            ]),
+            ["Pal/Content/Pal/Blueprint/Character/Monster/PalActorBP/FoxMage/BP_FoxMage.uasset"] = AssetExportsReadResult.Ok(
+            [
+                new AssetExportData("BP_PalRideMarkerBiggerHorse_GEN_VARIABLE", "BP_PalRideMarkerBiggerHorse_C", null, new Dictionary<string, object?>()),
+                new AssetExportData("StaticCharacterParameterComponent", "PalStaticCharacterParameterComponent", null, new Dictionary<string, object?>
+                {
+                    ["MovementType"] = "EPalMonsterMovementType::Swim",
+                }),
+            ]),
+            ["Pal/Content/Pal/Blueprint/Component/Glider/BP_GliderComponent.uasset"] = AssetExportsReadResult.Ok(
+            [
+                new AssetExportData("Default__BP_GliderComponent_C", "BP_GliderComponent_C", null, new Dictionary<string, object?>
+                {
+                    ["GliderPalInfos"] = new List<object?>
+                    {
+                        new Dictionary<string, object?>
+                        {
+                            ["PalName"] = new Dictionary<string, object?> { ["Key"] = "FoxMage_Dark" },
                         },
                     },
                 }),
@@ -410,7 +812,8 @@ public sealed class CoreDataExtractorTests
         int monsterFarm = 0,
         string element1 = "EPalElementType::Normal",
         string element2 = "EPalElementType::None",
-        string size = "EPalSizeType::XS") =>
+        string size = "EPalSizeType::XS",
+        string passive1 = "None") =>
         new(StringComparer.Ordinal)
         {
             ["Tribe"] = $"EPalTribeID::{tribe}",
@@ -422,6 +825,12 @@ public sealed class CoreDataExtractorTests
             ["ZukanIndex"] = zukan,
             ["ZukanIndexSuffix"] = suffix,
             ["OverrideNameTextID"] = "None",
+            ["OverridePartnerSkillNameTextID"] = "None",
+            ["OverridePartnerSkillDescTextID"] = "None",
+            ["PassiveSkill1"] = passive1,
+            ["PassiveSkill2"] = "None",
+            ["PassiveSkill3"] = "None",
+            ["PassiveSkill4"] = "None",
             ["CombiRank"] = combiRank,
             ["CombiDuplicatePriority"] = priority,
             ["IgnoreCombi"] = ignoreCombi,
@@ -478,6 +887,149 @@ public sealed class CoreDataExtractorTests
             ["ParentTribeB"] = parentTribeB,
             ["ParentGenderB"] = parentGenderB,
             ["ChildCharacterID"] = childCharacterId,
+        };
+
+    private static Dictionary<string, object?> ItemRow(
+        string typeA,
+        string typeB,
+        int rarity = 1,
+        int rank = 1,
+        int price = 100,
+        float weight = 1.0f,
+        int maxStack = 9999,
+        string wazaId = "EPalWazaID::None",
+        string passiveSkillName = "None") =>
+        new(StringComparer.Ordinal)
+        {
+            ["TypeA"] = typeA,
+            ["TypeB"] = typeB,
+            ["Rarity"] = rarity,
+            ["Rank"] = rank,
+            ["Price"] = price,
+            ["Weight"] = weight,
+            ["MaxStackCount"] = maxStack,
+            ["IconName"] = "None",
+            ["OverrideName"] = "None",
+            ["OverrideDescription"] = "None",
+            ["WazaID"] = wazaId,
+            ["PassiveSkillName"] = passiveSkillName,
+            ["bNotConsumed"] = false,
+        };
+
+    private static Dictionary<string, object?> PassiveRow(
+        int rank = 1,
+        string category = "EPalPassiveCategory::SortDisplayable",
+        bool addPal = false,
+        bool addRarePal = false,
+        bool addMutationPal = false,
+        bool addWorldTreePal = false,
+        string effectType1 = "EPalPassiveSkillEffectType::no",
+        float effectValue1 = 0,
+        string effectType2 = "EPalPassiveSkillEffectType::no",
+        float effectValue2 = 0,
+        string effectType3 = "EPalPassiveSkillEffectType::no",
+        float effectValue3 = 0,
+        string overrideName = "None",
+        string overrideDesc = "None") =>
+        new(StringComparer.Ordinal)
+        {
+            ["Rank"] = rank,
+            ["LotteryWeight"] = 100,
+            ["Category"] = category,
+            ["AddPal"] = addPal,
+            ["AddRarePal"] = addRarePal,
+            ["AddMutationPal"] = addMutationPal,
+            ["AddWorldTreePal"] = addWorldTreePal,
+            ["InvokeAlways"] = true,
+            ["InvokeInOtomo"] = false,
+            ["InvokeActiveOtomo"] = false,
+            ["InvokeRiding"] = false,
+            ["InvokeReserve"] = false,
+            ["InvokeInBaseCamp"] = false,
+            ["InvokeWorker"] = false,
+            ["EffectType1"] = effectType1,
+            ["EffectValue1"] = effectValue1,
+            ["TargetType1"] = "EPalPassiveSkillEffectTargetType::ToSelf",
+            ["EffectType2"] = effectType2,
+            ["EffectValue2"] = effectValue2,
+            ["TargetType2"] = "EPalPassiveSkillEffectTargetType::ToSelf",
+            ["EffectType3"] = effectType3,
+            ["EffectValue3"] = effectValue3,
+            ["TargetType3"] = "EPalPassiveSkillEffectTargetType::ToSelf",
+            ["EffectType4"] = "EPalPassiveSkillEffectType::no",
+            ["EffectValue4"] = 0.0f,
+            ["TargetType4"] = "EPalPassiveSkillEffectTargetType::None",
+            ["OverrideNameTextId"] = overrideName,
+            ["OverrideDescMsgID"] = overrideDesc,
+            ["OverrideSummaryTextId"] = "None",
+        };
+
+    private static Dictionary<string, object?> WazaRow(
+        string wazaType,
+        string element,
+        int power,
+        float coolTime,
+        bool ignoreRandomInherit,
+        bool disabled = false) =>
+        new(StringComparer.Ordinal)
+        {
+            ["WazaType"] = wazaType,
+            ["Element"] = element,
+            ["Category"] = "EPalWazaCategory::Shot",
+            ["Power"] = power,
+            ["DisplayPower"] = power,
+            ["CoolTime"] = coolTime,
+            ["MinRange"] = 500,
+            ["MaxRange"] = 3000,
+            ["IgnoreRandomInherit"] = ignoreRandomInherit,
+            ["DisabledData"] = disabled,
+            ["EffectType1"] = "EPalAdditionalEffectType::None",
+            ["EffectValue1"] = 0,
+            ["EffectValueEx1"] = 0,
+            ["EffectType2"] = "EPalAdditionalEffectType::None",
+            ["EffectValue2"] = 0,
+            ["EffectValueEx2"] = 0,
+        };
+
+    private static Dictionary<string, object?> PartnerSkillParamRow(
+        string activeSkillName = "Unknown",
+        string activeSkillWazaId = "EPalWazaID::None",
+        string[]? restrictionItems = null,
+        string[]? passiveSkillIds = null,
+        string[]? textRefPassiveIds = null,
+        float[]? mainValuesByRank = null) =>
+        new(StringComparer.Ordinal)
+        {
+            ["RestrictionItems"] = (restrictionItems ?? [])
+                .Select(id => (object?)new Dictionary<string, object?> { ["Key"] = id })
+                .ToList(),
+            ["ActiveSkill"] = new Dictionary<string, object?>
+            {
+                ["SkillName"] = activeSkillName,
+                ["WazaID"] = activeSkillWazaId,
+                ["ActiveSkill_MainValueByRank"] = (mainValuesByRank ?? []).Select(v => (object?)v).ToList(),
+            },
+            ["PassiveSkills"] = passiveSkillIds is { Length: > 0 }
+                ? new List<object?>
+                {
+                    new Dictionary<string, object?>
+                    {
+                        ["SkillAndParametersArray"] = passiveSkillIds.Select(pid => (object?)new Dictionary<string, object?>
+                        {
+                            ["SkillName"] = new Dictionary<string, object?> { ["Key"] = pid },
+                        }).ToList(),
+                    },
+                }
+                : new List<object?>(),
+            ["TextReferencePassiveSkills"] = textRefPassiveIds is { Length: > 0 }
+                ? new List<object?>
+                {
+                    new Dictionary<string, object?>
+                    {
+                        ["PassiveSkillIds"] = textRefPassiveIds.Select(pid => (object?)new Dictionary<string, object?> { ["Key"] = pid }).ToList(),
+                    },
+                }
+                : new List<object?>(),
         };
 
     internal sealed class InMemoryArchiveReader(

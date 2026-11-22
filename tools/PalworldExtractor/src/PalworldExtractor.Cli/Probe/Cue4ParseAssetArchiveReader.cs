@@ -55,7 +55,13 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
 
     public IReadOnlyCollection<string> ListMountedFiles() => _provider.Files.Keys.ToList();
 
-    public TableReadResult ReadDataTable(string virtualPath)
+    public TableReadResult ReadDataTable(string virtualPath) =>
+        ReadDataTableInternal(virtualPath, structured: false);
+
+    public TableReadResult ReadStructuredDataTable(string virtualPath) =>
+        ReadDataTableInternal(virtualPath, structured: true);
+
+    private TableReadResult ReadDataTableInternal(string virtualPath, bool structured)
     {
         try
         {
@@ -75,7 +81,10 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
                 var fields = new Dictionary<string, object?>(StringComparer.Ordinal);
                 foreach (var property in rowStruct.Properties)
                 {
-                    fields[property.Name.Text] = ConvertValue(property.Tag?.GenericValue);
+                    var genericValue = property.Tag?.GenericValue;
+                    fields[property.Name.Text] = structured
+                        ? ConvertStructuredValue(genericValue)
+                        : ConvertValue(genericValue);
                 }
 
                 rows[rowKey.Text] = fields;

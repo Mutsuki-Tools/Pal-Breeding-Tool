@@ -46,7 +46,7 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- probe 
   --output .cache/custom-probe-report.json
 ```
 
-### 4. 抽取核心帕魯、配種／突變／蛋糕規則與版本清單（第一層驗證＋原子性發布）
+### 4. 抽取核心帕魯、配種／突變／蛋糕、技能／夥伴技能與帕魯相關道具（第一層跨表驗證＋原子性發布）
 
 ```bash
 # 使用本機快取之 Dedicated Server 抽取並發布至 data/palworld/

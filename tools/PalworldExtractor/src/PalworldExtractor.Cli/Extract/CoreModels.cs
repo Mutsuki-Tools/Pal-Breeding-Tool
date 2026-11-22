@@ -49,6 +49,56 @@ public static class CoreSchemaConstants
         "male",
         "female",
     };
+
+    public static readonly IReadOnlySet<string> ValidSurgeryTiers = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "none",
+        "base",
+        "reusable_chip",
+        "consumable_chip",
+    };
+
+    public static readonly IReadOnlySet<string> ValidPassiveSourceCategories = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "standard",
+        "rare",
+        "mutation",
+        "world_tree",
+        "legend",
+        "raid",
+        "emperor",
+        "special",
+    };
+
+    public static readonly IReadOnlySet<string> ValidActiveSkillClassifications = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "inheritable_with_fruit",
+        "egg_only",
+        "exclusive",
+        "fruit_only",
+    };
+
+    public static readonly IReadOnlySet<string> ValidMountTypes = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "none",
+        "ground",
+        "flying",
+        "water",
+        "glider",
+    };
+
+    public static readonly IReadOnlySet<string> ValidItemCategories = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "defeat_drop",
+        "ranch_drop",
+        "breeding_cake",
+        "work_book",
+        "surgery_implant",
+        "surgery_utility",
+        "skill_fruit",
+        "pal_egg",
+        "pal_gear",
+    };
 }
 
 public sealed record PalStats(
@@ -212,4 +262,8 @@ public sealed record ExtractedCoreDataset(
     bool UsedUsmap,
     IReadOnlyList<PalRecord> Pals,
     BreedingDocument Breeding,
+    IReadOnlyList<PassiveSkillRecord> Passives,
+    ActiveSkillsDocument ActiveSkills,
+    IReadOnlyList<PartnerSkillRecord> PartnerSkills,
+    IReadOnlyList<ItemRecord> Items,
     IReadOnlyList<string> Notes);

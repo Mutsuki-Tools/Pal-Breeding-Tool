@@ -53,6 +53,7 @@ public interface IAssetArchiveReader : IDisposable
 
     IReadOnlyCollection<string> ListMountedFiles();
     TableReadResult ReadDataTable(string virtualPath);
+    TableReadResult ReadStructuredDataTable(string virtualPath) => ReadDataTable(virtualPath);
     AssetExportsReadResult ReadAssetExports(string virtualPath);
     string? ReadTextFile(string virtualPath);
     TextureProbeInfo InspectTexture(string virtualPath);

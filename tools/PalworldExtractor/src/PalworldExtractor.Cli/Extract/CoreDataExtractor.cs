@@ -1,5 +1,5 @@
-using System.Globalization;
 using PalworldExtractor.Cli.Probe;
+using static PalworldExtractor.Cli.Extract.DataTableValueHelper;
 
 namespace PalworldExtractor.Cli.Extract;
 
@@ -11,9 +11,16 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
     private const string DropItemTableName = "DT_PalDropItem";
     private const string ItemLotteryTableName = "DT_ItemLotteryDataTable";
     private const string ItemTableName = "DT_ItemDataTable";
+    private const string GainWorkRankItemTableName = "DT_GainWorkSuitabilityRankItem";
+    private const string PassiveSkillTableName = "DT_PassiveSkill_Main";
+    private const string OperatingTablePassiveTableName = "DT_OperatingTablePassiveSkillDataTable";
+    private const string WazaTableName = "DT_WazaDataTable";
+    private const string WazaMasterLevelTableName = "DT_WazaMasterLevel";
+    private const string PartnerSkillTableName = "DT_PartnerSkill";
     private const string PartnerSkillParamTableName = "DT_PartnerSkillParameter";
     private const string BreedingItemEffectAssetName = "DA_BreedingItemEffectData";
     private const string GameSettingAssetName = "BP_PalGameSetting";
+    private const string GliderComponentAssetName = "BP_GliderComponent";
     private const string DefaultGameIniPath = "Pal/Config/DefaultGame.ini";
 
     private static readonly string[] RequiredMonsterColumns =
@@ -55,10 +62,17 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         var dropItemRows = ReadRequiredTable(uassetFiles, DropItemTableName);
         var itemLotteryRows = ReadRequiredTable(uassetFiles, ItemLotteryTableName);
         var itemRows = ReadRequiredTable(uassetFiles, ItemTableName);
-        var partnerSkillParamRows = ReadRequiredTable(uassetFiles, PartnerSkillParamTableName);
+        var gainWorkRankRows = ReadRequiredTable(uassetFiles, GainWorkRankItemTableName);
+        var passiveSkillRows = ReadRequiredTable(uassetFiles, PassiveSkillTableName);
+        var operatingTableRows = ReadRequiredTable(uassetFiles, OperatingTablePassiveTableName);
+        var wazaRows = ReadRequiredTable(uassetFiles, WazaTableName);
+        var wazaMasterLevelRows = ReadRequiredTable(uassetFiles, WazaMasterLevelTableName);
+        var partnerSkillRows = ReadRequiredTable(uassetFiles, PartnerSkillTableName);
+        var partnerSkillParamRows = ReadRequiredTable(uassetFiles, PartnerSkillParamTableName, structured: true);
 
         var breedingItemEffectExports = ReadRequiredAssetExports(uassetFiles, BreedingItemEffectAssetName);
         var gameSettingExports = ReadRequiredAssetExports(uassetFiles, GameSettingAssetName);
+        var gliderComponentExports = ReadRequiredAssetExports(uassetFiles, GliderComponentAssetName);
 
         var gameVersion = !string.IsNullOrWhiteSpace(gameVersionOverride)
             ? gameVersionOverride.Trim()
@@ -95,9 +109,11 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             .Select(c => c.Child)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        // 4. Index defeat drops & ranch lottery tables
-        var dropsByCharacter = BuildDefeatDropsLookup(dropItemRows);
-        var lotteryItemsByField = BuildItemLotteryLookup(itemLotteryRows);
+        // 4. Index defeat drops & ranch lottery tables (canonicalizing item ID casing against DT_ItemDataTable)
+        var canonicalItemIds = itemRows.Keys.ToDictionary(k => k, k => k, StringComparer.OrdinalIgnoreCase);
+        var dropsByCharacter = BuildDefeatDropsLookup(dropItemRows, canonicalItemIds);
+        var lotteryItemsByField = BuildItemLotteryLookup(itemLotteryRows, canonicalItemIds);
+        var bpExportsCache = new Dictionary<string, AssetExportsReadResult>(StringComparer.OrdinalIgnoreCase);
 
         // 5. Build PalRecord list (sorted deterministically by Id)
         var pals = new List<PalRecord>(playableRows.Count);
@@ -124,7 +140,7 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
                 ? charDrops
                 : [];
             var ranchDrops = workSuitability.GetValueOrDefault("MonsterFarm") > 0
-                ? ExtractRanchDrops(rowKey, bpClassRows, lotteryItemsByField, mountedSet)
+                ? ExtractRanchDrops(rowKey, bpClassRows, lotteryItemsByField, mountedSet, bpExportsCache)
                 : [];
 
             var partnerSkillId = partnerSkillParamRows.ContainsKey(rowKey) ? rowKey : null;
@@ -189,12 +205,64 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             Cakes: cakes,
             UniqueCombos: uniqueCombos);
 
+        var playablePalIdSet = pals.Select(p => p.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var passives = PassiveSkillExtractor.Extract(
+            passiveSkillRows,
+            operatingTableRows,
+            itemRows,
+            canonicalItemIds,
+            monsterRows,
+            playablePalIdSet);
+
+        var partnerSkills = PartnerSkillExtractor.Extract(
+            reader,
+            mountedSet,
+            bpExportsCache,
+            pals,
+            monsterRows,
+            bpClassRows,
+            partnerSkillRows,
+            partnerSkillParamRows,
+            passiveSkillRows,
+            canonicalItemIds,
+            gliderComponentExports);
+
+        var partnerSkillWazaIds = partnerSkills
+            .Select(ps => ps.ActiveSkillWazaId)
+            .Where(w => !string.IsNullOrWhiteSpace(w))
+            .Select(w => w!)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var activeSkills = ActiveSkillExtractor.Extract(
+            wazaRows,
+            wazaMasterLevelRows,
+            itemRows,
+            pals,
+            partnerSkillWazaIds);
+
+        var items = PalItemExtractor.Extract(
+            itemRows,
+            canonicalItemIds,
+            gainWorkRankRows,
+            pals,
+            breeding,
+            passives,
+            activeSkills,
+            partnerSkills);
+
+        notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、牧場產出、5 種功能蛋糕、12 本應用技術書、35 項手術植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋手術台變性功能，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear) 與帕魯性轉藥 (PalGenderReverse)。");
+        notes.Add("DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。");
+
         return new ExtractedCoreDataset(
             BuildId: buildId,
             GameVersion: gameVersion,
             UsedUsmap: reader.UsedUsmap,
             Pals: pals,
             Breeding: breeding,
+            Passives: passives,
+            ActiveSkills: activeSkills,
+            PartnerSkills: partnerSkills,
+            Items: items,
             Notes: notes);
     }
 
@@ -627,7 +695,8 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
     }
 
     private static Dictionary<string, IReadOnlyList<PalDefeatDrop>> BuildDefeatDropsLookup(
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> dropRows)
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> dropRows,
+        IReadOnlyDictionary<string, string> canonicalItemIds)
     {
         var grouped = new Dictionary<string, List<PalDefeatDrop>>(StringComparer.OrdinalIgnoreCase);
 
@@ -642,13 +711,14 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             var minLevel = GetInt(fields, "Level");
             for (var slot = 1; slot <= 10; slot++)
             {
-                var itemId = NormalizeOptionalString(GetString(fields, $"ItemId{slot}"));
+                var rawItemId = NormalizeOptionalString(GetString(fields, $"ItemId{slot}"));
                 var rate = Math.Round(GetDouble(fields, $"Rate{slot}", 0.0), 4);
-                if (string.IsNullOrWhiteSpace(itemId) || rate <= 0)
+                if (string.IsNullOrWhiteSpace(rawItemId) || rate <= 0)
                 {
                     continue;
                 }
 
+                var itemId = canonicalItemIds.TryGetValue(rawItemId, out var canonical) ? canonical : rawItemId;
                 var minQty = GetInt(fields, $"min{slot}");
                 var maxQty = GetInt(fields, $"Max{slot}");
 
@@ -678,18 +748,20 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
     }
 
     private static Dictionary<string, HashSet<string>> BuildItemLotteryLookup(
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> lotteryRows)
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> lotteryRows,
+        IReadOnlyDictionary<string, string> canonicalItemIds)
     {
         var map = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         foreach (var (_, fields) in lotteryRows)
         {
             var fieldName = NormalizeOptionalString(GetString(fields, "FieldName"));
-            var itemId = NormalizeOptionalString(GetString(fields, "StaticItemId"));
-            if (string.IsNullOrWhiteSpace(fieldName) || string.IsNullOrWhiteSpace(itemId))
+            var rawItemId = NormalizeOptionalString(GetString(fields, "StaticItemId"));
+            if (string.IsNullOrWhiteSpace(fieldName) || string.IsNullOrWhiteSpace(rawItemId))
             {
                 continue;
             }
 
+            var itemId = canonicalItemIds.TryGetValue(rawItemId, out var canonical) ? canonical : rawItemId;
             if (!map.TryGetValue(fieldName, out var items))
             {
                 items = new HashSet<string>(StringComparer.Ordinal);
@@ -706,44 +778,14 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         string palId,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> bpClassRows,
         IReadOnlyDictionary<string, HashSet<string>> lotteryItemsByField,
-        IReadOnlySet<string> mountedSet)
+        IReadOnlySet<string> mountedSet,
+        Dictionary<string, AssetExportsReadResult> bpExportsCache)
     {
-        if (!bpClassRows.TryGetValue(palId, out var bpRow))
+        foreach (var exports in EnumeratePalBlueprintChain(palId, bpClassRows, mountedSet, reader, bpExportsCache, maxDepth: 5, stopAtMonsterBase: false))
         {
-            return [];
-        }
-
-        var bpAssetPath = ConvertObjectPathToVirtualUasset(GetString(bpRow, "BPClass"));
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        for (var depth = 0; depth < 5 && !string.IsNullOrWhiteSpace(bpAssetPath); depth++)
-        {
-            if (!visited.Add(bpAssetPath) || !mountedSet.Contains(bpAssetPath))
-            {
-                break;
-            }
-
-            var exportsResult = reader.ReadAssetExports(bpAssetPath);
-            if (!exportsResult.Succeeded)
-            {
-                break;
-            }
-
             var items = new HashSet<string>(StringComparer.Ordinal);
-            string? parentBpPath = null;
-
-            foreach (var export in exportsResult.Exports)
+            foreach (var export in exports)
             {
-                if (parentBpPath is null && !string.IsNullOrWhiteSpace(export.SuperStructPath))
-                {
-                    var candidateParent = ConvertObjectPathToVirtualUasset(export.SuperStructPath);
-                    if (!string.IsNullOrWhiteSpace(candidateParent) &&
-                        !candidateParent.Equals(bpAssetPath, StringComparison.OrdinalIgnoreCase))
-                    {
-                        parentBpPath = candidateParent;
-                    }
-                }
-
                 if (!export.Properties.TryGetValue("SpawnItem", out var rawSpawnItem) ||
                     rawSpawnItem is not IReadOnlyDictionary<string, object?> spawnItemDict)
                 {
@@ -774,8 +816,6 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             {
                 return items.OrderBy(x => x, StringComparer.Ordinal).ToList();
             }
-
-            bpAssetPath = parentBpPath;
         }
 
         return [];
@@ -783,12 +823,15 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
 
     private IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> ReadRequiredTable(
         IReadOnlyList<string> uassetFiles,
-        string tableName)
+        string tableName,
+        bool structured = false)
     {
         var path = FindAssetPathByBaseName(uassetFiles, tableName)
             ?? throw new FileNotFoundException($"封裝檔中找不到必要資料表：{tableName}");
 
-        var result = reader.ReadDataTable(path);
+        var result = structured
+            ? reader.ReadStructuredDataTable(path)
+            : reader.ReadDataTable(path);
         if (!result.Succeeded)
         {
             throw new InvalidDataException($"讀取資料表 {tableName} ({path}) 失敗：{result.Error}");
@@ -831,60 +874,6 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
             ?? matches[0];
     }
 
-    private static string? ConvertObjectPathToVirtualUasset(string? objectPath)
-    {
-        if (string.IsNullOrWhiteSpace(objectPath))
-        {
-            return null;
-        }
-
-        var normalized = NormalizePath(objectPath.Trim());
-        var dotIdx = normalized.IndexOf('.');
-        if (dotIdx >= 0)
-        {
-            normalized = normalized[..dotIdx];
-        }
-
-        if (normalized.StartsWith("/Game/", StringComparison.OrdinalIgnoreCase))
-        {
-            normalized = "Pal/Content/" + normalized["/Game/".Length..];
-        }
-        else if (normalized.StartsWith("/Script/", StringComparison.OrdinalIgnoreCase))
-        {
-            return null;
-        }
-
-        if (!normalized.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
-        {
-            normalized += ".uasset";
-        }
-
-        return normalized;
-    }
-
-    private static string NormalizePath(string path) => path.Replace('\\', '/');
-
-    private static string? NormalizeOptionalString(string? raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw) || raw.Equals("None", StringComparison.OrdinalIgnoreCase))
-        {
-            return null;
-        }
-
-        return raw.Trim();
-    }
-
-    private static string? StripEnumPrefix(string? raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw))
-        {
-            return null;
-        }
-
-        var sepIndex = raw.LastIndexOf("::", StringComparison.Ordinal);
-        return sepIndex >= 0 ? raw[(sepIndex + 2)..] : raw;
-    }
-
     private static string NormalizeGender(string? raw)
     {
         var stripped = StripEnumPrefix(raw);
@@ -904,27 +893,6 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         }
 
         return "any";
-    }
-
-    private static string? ExtractStructKey(object? raw)
-    {
-        if (raw is null)
-        {
-            return null;
-        }
-
-        if (raw is string s)
-        {
-            return NormalizeOptionalString(s);
-        }
-
-        if (raw is IReadOnlyDictionary<string, object?> dict &&
-            dict.TryGetValue("Key", out var inner))
-        {
-            return NormalizeOptionalString(inner?.ToString());
-        }
-
-        return NormalizeOptionalString(raw.ToString());
     }
 
     private static IReadOnlyList<double> GetRequiredDoubleList(
@@ -949,123 +917,5 @@ public sealed class CoreDataExtractor(IAssetArchiveReader reader)
         }
 
         throw new InvalidDataException($"{GameSettingAssetName} 缺少必填數值陣列屬性 {key}。");
-    }
-
-    private static int GetRequiredInt(IReadOnlyDictionary<string, object?> fields, string key, string context)
-    {
-        if (fields.TryGetValue(key, out var value) && value is not null && TryToInt(value, out var parsed))
-        {
-            return parsed;
-        }
-
-        throw new InvalidDataException($"{context} 缺少必填整數欄位 {key}。");
-    }
-
-    private static double GetRequiredDouble(IReadOnlyDictionary<string, object?> fields, string key, string context)
-    {
-        if (fields.TryGetValue(key, out var value) && value is not null && TryToDouble(value, out var parsed))
-        {
-            return parsed;
-        }
-
-        throw new InvalidDataException($"{context} 缺少必填數值欄位 {key}。");
-    }
-
-    private static bool GetBool(IReadOnlyDictionary<string, object?> fields, string key)
-    {
-        if (!fields.TryGetValue(key, out var value) || value is null)
-        {
-            return false;
-        }
-
-        return value switch
-        {
-            bool b => b,
-            string s when bool.TryParse(s, out var parsed) => parsed,
-            int i => i != 0,
-            _ => false,
-        };
-    }
-
-    private static int GetInt(IReadOnlyDictionary<string, object?> fields, string key, int fallback = 0)
-    {
-        if (!fields.TryGetValue(key, out var value) || value is null)
-        {
-            return fallback;
-        }
-
-        return TryToInt(value, out var parsed) ? parsed : fallback;
-    }
-
-    private static double GetDouble(IReadOnlyDictionary<string, object?> fields, string key, double fallback = 0.0)
-    {
-        if (!fields.TryGetValue(key, out var value) || value is null)
-        {
-            return fallback;
-        }
-
-        return TryToDouble(value, out var parsed) ? parsed : fallback;
-    }
-
-    private static string? GetString(IReadOnlyDictionary<string, object?> fields, string key) =>
-        fields.TryGetValue(key, out var value) ? value?.ToString() : null;
-
-    private static bool TryToInt(object? value, out int parsed)
-    {
-        switch (value)
-        {
-            case int i:
-                parsed = i;
-                return true;
-            case long l:
-                parsed = (int)l;
-                return true;
-            case short s:
-                parsed = s;
-                return true;
-            case byte b:
-                parsed = b;
-                return true;
-            case float f:
-                parsed = (int)Math.Round(f);
-                return true;
-            case double d:
-                parsed = (int)Math.Round(d);
-                return true;
-            case string str when int.TryParse(str, NumberStyles.Integer, CultureInfo.InvariantCulture, out var iParsed):
-                parsed = iParsed;
-                return true;
-            default:
-                parsed = 0;
-                return false;
-        }
-    }
-
-    private static bool TryToDouble(object? value, out double parsed)
-    {
-        switch (value)
-        {
-            case double d:
-                parsed = d;
-                return true;
-            case float f:
-                parsed = f;
-                return true;
-            case int i:
-                parsed = i;
-                return true;
-            case long l:
-                parsed = l;
-                return true;
-            case decimal m:
-                parsed = (double)m;
-                return true;
-            case string str when double.TryParse(str, NumberStyles.Float, CultureInfo.InvariantCulture, out var dParsed):
-                parsed = dParsed;
-                return true;
-            default:
-                parsed = 0.0;
-                return false;
-        }
     }
 }

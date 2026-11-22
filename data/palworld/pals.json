@@ -8249,7 +8249,7 @@
         "maxQty": 2
       },
       {
-        "itemId": "poppy",
+        "itemId": "Poppy",
         "minLevel": 0,
         "rate": 100,
         "minQty": 2,
@@ -8267,6 +8267,13 @@
         "minLevel": 70,
         "rate": 50,
         "minQty": 1,
+        "maxQty": 3
+      },
+      {
+        "itemId": "Poppy",
+        "minLevel": 70,
+        "rate": 100,
+        "minQty": 2,
         "maxQty": 3
       },
       {
@@ -8310,13 +8317,6 @@
         "rate": 2,
         "minQty": 1,
         "maxQty": 1
-      },
-      {
-        "itemId": "poppy",
-        "minLevel": 70,
-        "rate": 100,
-        "minQty": 2,
-        "maxQty": 3
       }
     ],
     "ranchDrops": [],

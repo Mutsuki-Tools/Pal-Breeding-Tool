@@ -21,6 +21,11 @@ public static class DatasetValidator
 
         ValidatePals(dataset.Pals, errors);
         ValidateBreeding(dataset.Breeding, dataset.Pals, errors);
+        ValidatePassives(dataset.Passives, dataset.Pals, errors);
+        ValidateActiveSkills(dataset.ActiveSkills, dataset.Pals, errors);
+        ValidatePartnerSkills(dataset.PartnerSkills, dataset.Pals, errors);
+        ValidateItems(dataset.Items, errors);
+        ValidateCrossTableReferences(dataset, errors);
         ValidateRegression(dataset, previousManifest, allowRegression, errors, warnings);
 
         return new ValidationReport(errors.Count == 0, errors, warnings);
@@ -29,11 +34,21 @@ public static class DatasetValidator
     public static IReadOnlyDictionary<string, int> ComputeCounts(ExtractedCoreDataset dataset) =>
         new SortedDictionary<string, int>(StringComparer.Ordinal)
         {
+            ["activeSkills"] = dataset.ActiveSkills.Skills.Count,
+            ["activeSkillsEggOnly"] = dataset.ActiveSkills.Skills.Count(s => s.IsEggOnlyMove),
+            ["activeSkillsExclusive"] = dataset.ActiveSkills.Skills.Count(s => s.IsExclusive),
+            ["activeSkillsWithFruit"] = dataset.ActiveSkills.Skills.Count(s => s.HasSkillFruit),
             ["cakes"] = dataset.Breeding.Cakes.Count,
+            ["items"] = dataset.Items.Count,
             ["pals"] = dataset.Pals.Count,
             ["palsBreedable"] = dataset.Pals.Count(p => p.IsBreedable),
             ["palsInPaldeck"] = dataset.Pals.Count(p => p.IsInPaldeck),
             ["palsStandardBreedable"] = dataset.Pals.Count(p => p.IsStandardBreedable),
+            ["partnerSkills"] = dataset.PartnerSkills.Count,
+            ["partnerSkillsGliders"] = dataset.PartnerSkills.Count(ps => ps.IsGlider),
+            ["partnerSkillsMounts"] = dataset.PartnerSkills.Count(ps => ps.CanRide),
+            ["passives"] = dataset.Passives.Count,
+            ["passivesSurgerySupported"] = dataset.Passives.Count(p => p.Surgery.Supported),
             ["uniqueCombos"] = dataset.Breeding.UniqueCombos.Count,
         };
 
@@ -232,6 +247,341 @@ public static class DatasetValidator
         }
     }
 
+    private static void ValidatePassives(
+        IReadOnlyList<PassiveSkillRecord> passives,
+        IReadOnlyList<PalRecord> pals,
+        List<string> errors)
+    {
+        if (passives is null || passives.Count == 0)
+        {
+            errors.Add("被動技能清單 (passives) 不可為空。");
+            return;
+        }
+
+        var palIds = pals.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var passive in passives)
+        {
+            if (string.IsNullOrWhiteSpace(passive.Id))
+            {
+                errors.Add("被動技能清單發現缺少主鍵 Id 的條目。");
+                continue;
+            }
+
+            if (!seenIds.Add(passive.Id))
+            {
+                errors.Add($"被動技能清單發現重複主鍵：{passive.Id}");
+            }
+
+            if (!CoreSchemaConstants.ValidPassiveSourceCategories.Contains(passive.SourceCategory))
+            {
+                errors.Add($"被動技能 {passive.Id} 的 SourceCategory 無效：{passive.SourceCategory}");
+            }
+
+            if (passive.Surgery is null || !CoreSchemaConstants.ValidSurgeryTiers.Contains(passive.Surgery.Tier))
+            {
+                errors.Add($"被動技能 {passive.Id} 的手術台分類 (Surgery.Tier) 無效：{passive.Surgery?.Tier}");
+            }
+            else
+            {
+                if (passive.Surgery.Cost < 0)
+                {
+                    errors.Add($"被動技能 {passive.Id} 的手術費用不可為負數：{passive.Surgery.Cost}");
+                }
+
+                var requiresChip = passive.Surgery.Tier is "reusable_chip" or "consumable_chip";
+                if (requiresChip && string.IsNullOrWhiteSpace(passive.Surgery.RequiredItemId))
+                {
+                    errors.Add($"被動技能 {passive.Id} 手術分類為 {passive.Surgery.Tier} 但缺少 RequiredItemId。");
+                }
+            }
+
+            foreach (var innatePalId in passive.InnatePalIds)
+            {
+                if (!palIds.Contains(innatePalId))
+                {
+                    errors.Add($"被動技能 {passive.Id} 的 InnatePalIds 參照了不存在的帕魯：{innatePalId}");
+                }
+            }
+        }
+    }
+
+    private static void ValidateActiveSkills(
+        ActiveSkillsDocument activeSkills,
+        IReadOnlyList<PalRecord> pals,
+        List<string> errors)
+    {
+        if (activeSkills is null || activeSkills.Skills.Count == 0)
+        {
+            errors.Add("主動技能清單 (activeSkills.skills) 不可為空。");
+            return;
+        }
+
+        var palIds = pals.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var skill in activeSkills.Skills)
+        {
+            if (string.IsNullOrWhiteSpace(skill.Id))
+            {
+                errors.Add("主動技能清單發現缺少主鍵 Id 的條目。");
+                continue;
+            }
+
+            if (!seenIds.Add(skill.Id))
+            {
+                errors.Add($"主動技能清單發現重複主鍵：{skill.Id}");
+            }
+
+            if (!CoreSchemaConstants.ValidElements.Contains(skill.Element))
+            {
+                errors.Add($"主動技能 {skill.Id} 包含無效屬性 Element：{skill.Element}");
+            }
+
+            if (skill.Power < 0 || skill.CoolTime < 0)
+            {
+                errors.Add($"主動技能 {skill.Id} 的威力或冷卻時間不可為負數（Power={skill.Power}, CoolTime={skill.CoolTime}）。");
+            }
+
+            if (!CoreSchemaConstants.ValidActiveSkillClassifications.Contains(skill.Classification))
+            {
+                errors.Add($"主動技能 {skill.Id} 的分類 Classification 無效：{skill.Classification}");
+            }
+
+            if (skill.HasSkillFruit && string.IsNullOrWhiteSpace(skill.SkillFruitItemId))
+            {
+                errors.Add($"主動技能 {skill.Id} 標記 HasSkillFruit=true 但缺少 SkillFruitItemId。");
+            }
+
+            foreach (var learnerPalId in skill.LearnedByPalIds)
+            {
+                if (!palIds.Contains(learnerPalId))
+                {
+                    errors.Add($"主動技能 {skill.Id} 的 LearnedByPalIds 參照了不存在的帕魯：{learnerPalId}");
+                }
+            }
+        }
+    }
+
+    private static void ValidatePartnerSkills(
+        IReadOnlyList<PartnerSkillRecord> partnerSkills,
+        IReadOnlyList<PalRecord> pals,
+        List<string> errors)
+    {
+        if (partnerSkills is null || partnerSkills.Count == 0)
+        {
+            errors.Add("夥伴技能清單 (partnerSkills) 不可為空。");
+            return;
+        }
+
+        var palIds = pals.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var ps in partnerSkills)
+        {
+            if (string.IsNullOrWhiteSpace(ps.Id))
+            {
+                errors.Add("夥伴技能清單發現缺少主鍵 Id 的條目。");
+                continue;
+            }
+
+            if (!seenIds.Add(ps.Id))
+            {
+                errors.Add($"夥伴技能清單發現重複主鍵：{ps.Id}");
+            }
+
+            if (!palIds.Contains(ps.PalId))
+            {
+                errors.Add($"夥伴技能 {ps.Id} 參照了不存在的帕魯 PalId：{ps.PalId}");
+            }
+
+            if (!CoreSchemaConstants.ValidMountTypes.Contains(ps.MountType))
+            {
+                errors.Add($"夥伴技能 {ps.Id} 的坐騎類型 MountType 無效：{ps.MountType}");
+            }
+
+            if (string.IsNullOrWhiteSpace(ps.NameTextId) || string.IsNullOrWhiteSpace(ps.DescTextId))
+            {
+                errors.Add($"夥伴技能 {ps.Id} 缺少 NameTextId 或 DescTextId。");
+            }
+        }
+    }
+
+    private static void ValidateItems(IReadOnlyList<ItemRecord> items, List<string> errors)
+    {
+        if (items is null || items.Count == 0)
+        {
+            errors.Add("帕魯相關道具清單 (items) 不可為空。");
+            return;
+        }
+
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in items)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id))
+            {
+                errors.Add("道具清單發現缺少主鍵 Id 的條目。");
+                continue;
+            }
+
+            if (!seenIds.Add(item.Id))
+            {
+                errors.Add($"道具清單發現重複主鍵：{item.Id}");
+            }
+
+            if (string.IsNullOrWhiteSpace(item.TypeA))
+            {
+                errors.Add($"道具 {item.Id} 缺少必填欄位 TypeA。");
+            }
+
+            if (item.Categories is null || item.Categories.Count == 0)
+            {
+                errors.Add($"道具 {item.Id} 缺少帕魯領域分類 Categories（不得收錄未分類之無關道具）。");
+            }
+            else
+            {
+                foreach (var cat in item.Categories)
+                {
+                    if (!CoreSchemaConstants.ValidItemCategories.Contains(cat))
+                    {
+                        errors.Add($"道具 {item.Id} 包含無效分類：{cat}");
+                    }
+                }
+            }
+        }
+    }
+
+    private static void ValidateCrossTableReferences(ExtractedCoreDataset dataset, List<string> errors)
+    {
+        var palIds = dataset.Pals.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var itemIds = dataset.Items.Select(i => i.Id).ToHashSet(StringComparer.Ordinal);
+        var passiveIds = dataset.Passives.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var activeSkillIds = dataset.ActiveSkills.Skills.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
+        var partnerSkillIds = dataset.PartnerSkills.Select(ps => ps.Id).ToHashSet(StringComparer.Ordinal);
+        var implementedWork = new HashSet<string>(CoreSchemaConstants.ImplementedWorkSuitabilities, StringComparer.Ordinal);
+
+        // 1. Pals -> Items (defeatDrops, ranchDrops, egg.itemId) & PartnerSkills
+        foreach (var pal in dataset.Pals)
+        {
+            foreach (var drop in pal.DefeatDrops)
+            {
+                if (!itemIds.Contains(drop.ItemId))
+                {
+                    errors.Add($"帕魯 {pal.Id} 的擊敗掉落物參照了不存在的道具：{drop.ItemId}");
+                }
+            }
+
+            foreach (var ranchItemId in pal.RanchDrops)
+            {
+                if (!itemIds.Contains(ranchItemId))
+                {
+                    errors.Add($"帕魯 {pal.Id} 的牧場產出參照了不存在的道具：{ranchItemId}");
+                }
+            }
+
+            if (pal.Egg is not null && !string.IsNullOrWhiteSpace(pal.Egg.ItemId) && !itemIds.Contains(pal.Egg.ItemId))
+            {
+                errors.Add($"帕魯 {pal.Id} 的帕魯蛋參照了不存在的道具：{pal.Egg.ItemId}");
+            }
+
+            if (string.IsNullOrWhiteSpace(pal.PartnerSkillId) || !partnerSkillIds.Contains(pal.PartnerSkillId))
+            {
+                errors.Add($"帕魯 {pal.Id} 的夥伴技能參照不存在：{pal.PartnerSkillId ?? "<null>"}");
+            }
+
+            if (!dataset.ActiveSkills.PalLearnsets.TryGetValue(pal.Id, out var learnset) || learnset.Count == 0)
+            {
+                errors.Add($"帕魯 {pal.Id} 在 active-skills.palLearnsets 中缺少升級習得表。");
+            }
+        }
+
+        // 2. Breeding Cakes -> Items
+        foreach (var cake in dataset.Breeding.Cakes)
+        {
+            if (!itemIds.Contains(cake.Id))
+            {
+                errors.Add($"配種蛋糕 {cake.Id} 不存在於道具模組 (items) 中。");
+            }
+        }
+
+        // 3. Passives -> Surgery Items
+        foreach (var passive in dataset.Passives)
+        {
+            if (!string.IsNullOrWhiteSpace(passive.Surgery.RequiredItemId) &&
+                !itemIds.Contains(passive.Surgery.RequiredItemId))
+            {
+                errors.Add($"被動技能 {passive.Id} 的手術台植入體參照了不存在的道具：{passive.Surgery.RequiredItemId}");
+            }
+        }
+
+        // 4. ActiveSkills -> Skill Fruits & PalLearnsets -> Pals / ActiveSkills
+        foreach (var skill in dataset.ActiveSkills.Skills)
+        {
+            if (!string.IsNullOrWhiteSpace(skill.SkillFruitItemId) && !itemIds.Contains(skill.SkillFruitItemId))
+            {
+                errors.Add($"主動技能 {skill.Id} 的技能果實參照了不存在的道具：{skill.SkillFruitItemId}");
+            }
+        }
+
+        foreach (var (palId, entries) in dataset.ActiveSkills.PalLearnsets)
+        {
+            if (!palIds.Contains(palId))
+            {
+                errors.Add($"主動技能升級習得表 (palLearnsets) 參照了不存在的帕魯：{palId}");
+            }
+
+            foreach (var entry in entries)
+            {
+                if (!activeSkillIds.Contains(entry.SkillId))
+                {
+                    errors.Add($"帕魯 {palId} 的升級習得表參照了不存在的主動技能：{entry.SkillId}");
+                }
+
+                if (entry.Level < 1)
+                {
+                    errors.Add($"帕魯 {palId} 習得技能 {entry.SkillId} 的等級無效：{entry.Level}");
+                }
+            }
+        }
+
+        // 5. PartnerSkills -> Restriction Items (Saddles / Pal Gear) & ActiveSkillWazaId
+        foreach (var ps in dataset.PartnerSkills)
+        {
+            foreach (var itemId in ps.RestrictionItemIds)
+            {
+                if (!itemIds.Contains(itemId))
+                {
+                    errors.Add($"夥伴技能 {ps.Id} 的鞍具／裝備需求參照了不存在的道具：{itemId}");
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(ps.ActiveSkillWazaId) && !activeSkillIds.Contains(ps.ActiveSkillWazaId))
+            {
+                errors.Add($"夥伴技能 {ps.Id} 觸發的主動技能 WazaID 不存在於 active-skills：{ps.ActiveSkillWazaId}");
+            }
+        }
+
+        // 6. Items -> ActiveSkills / Passives / WorkSuitability
+        foreach (var item in dataset.Items)
+        {
+            if (!string.IsNullOrWhiteSpace(item.WazaId) && !activeSkillIds.Contains(item.WazaId))
+            {
+                errors.Add($"道具 {item.Id} 參照了不存在的主動技能 WazaId：{item.WazaId}");
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.PassiveSkillId) && !passiveIds.Contains(item.PassiveSkillId))
+            {
+                errors.Add($"道具 {item.Id} 參照了不存在的被動技能 PassiveSkillId：{item.PassiveSkillId}");
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.WorkSuitability) && !implementedWork.Contains(item.WorkSuitability))
+            {
+                errors.Add($"道具 {item.Id} 參照了未實裝或無效的工作適應性 WorkSuitability：{item.WorkSuitability}");
+            }
+        }
+    }
+
     private static void ValidateRegression(
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
@@ -245,7 +595,17 @@ public static class DatasetValidator
         }
 
         var currentCounts = ComputeCounts(dataset);
-        string[] guardedKeys = ["pals", "uniqueCombos", "cakes"];
+        string[] guardedKeys =
+        [
+            "pals",
+            "uniqueCombos",
+            "cakes",
+            "passives",
+            "passivesSurgerySupported",
+            "activeSkills",
+            "partnerSkills",
+            "items",
+        ];
 
         foreach (var key in guardedKeys)
         {
