@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "buildId": "25247047",
   "gameVersion": "1.0.5.102999",
-  "extractedAtUtc": "2026-11-22T18:06:46.2181265+00:00",
+  "extractedAtUtc": "2026-11-22T18:37:10.4059452+00:00",
   "usedUsmap": false,
   "source": "Palworld Dedicated Server (Steam App 2394010)",
   "counts": {
@@ -15,9 +15,9 @@
     "expLevels": 100,
     "friendshipRanks": 14,
     "items": 449,
-    "l10n:en": 1671,
-    "l10n:ja": 1671,
-    "l10n:zh-Hant": 1671,
+    "l10n:en": 1704,
+    "l10n:ja": 1704,
+    "l10n:zh-Hant": 1704,
     "labResearch": 168,
     "palGearWithTechUnlock": 124,
     "palSoulUpgrades": 20,
@@ -51,18 +51,18 @@
     },
     "l10n:en": {
       "file": "l10n/en.json",
-      "count": 1671,
-      "sha256": "d2969c9dfc5eba50e274ace1fcbbc4e65082d6f943af9d4c358d018634709de5"
+      "count": 1704,
+      "sha256": "80575ed54e353e7f7fd74683f917c0d8184f57148cb3ebf7018d1db705c63a48"
     },
     "l10n:ja": {
       "file": "l10n/ja.json",
-      "count": 1671,
-      "sha256": "a7287008122c3730dbbf61dfb645d0a8e82a94a76e602455f90095f818610867"
+      "count": 1704,
+      "sha256": "816814690f94e9ebb1bf09eef34507209330543761b29c9ace6e01f2cc9357d8"
     },
     "l10n:zh-Hant": {
       "file": "l10n/zh-Hant.json",
-      "count": 1671,
-      "sha256": "6c2a7d9f7d52b4133c8acd7cddbc00b3d3ed4d645cdc29f32b5968f2b142aa39"
+      "count": 1704,
+      "sha256": "79d6f654f71f01064b2c11c21bc5b367490f71301c7701ad34a41b38b4535ab8"
     },
     "pals": {
       "file": "pals.json",

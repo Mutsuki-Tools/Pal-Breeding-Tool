@@ -62,6 +62,47 @@
       "description": "農園への水やりなど、水を使う作業ができる。\nLvが高いほど、より速く作業できる。"
     }
   },
+  "statusEffects": {
+    "Burn": "炎上",
+    "Darkness": "暗闇",
+    "Electrical": "帯電",
+    "Freeze": "氷まみれ",
+    "IvyCling": "ツタまみれ",
+    "Muddy": "泥まみれ",
+    "Poison": "毒",
+    "Stun": "スタン",
+    "Wetness": "ずぶ濡れ"
+  },
+  "workModes": {
+    "Easy": "リラックス",
+    "Hard": "ハードワーク",
+    "Normal": "ノーマル",
+    "VeryHard": "超ハードワーク"
+  },
+  "captureSpheres": {
+    "Ancient_1": "ソルスフィア",
+    "Ancient_2": "エンシェントスフィア",
+    "Exotic": "インフィニティスフィア",
+    "Giga": "ギガスフィア",
+    "Legend": "レジェンドスフィア",
+    "Master": "ウルトラスフィア",
+    "Mega": "メガスフィア",
+    "Normal": "パルスフィア",
+    "Tera": "テラスフィア",
+    "Ultimate": "アルティメットスフィア"
+  },
+  "stats": {
+    "Attack": "攻撃",
+    "Defense": "防御",
+    "FoodAmount": "食事量",
+    "HP": "HP",
+    "Hunger": "満腹度",
+    "Potential": "ポテンシャル",
+    "Sanity": "SAN",
+    "Stamina": "スタミナ",
+    "Trust": "信頼度",
+    "WorkSpeed": "作業速度"
+  },
   "pals": {
     "Alpaca": {
       "name": "メルパカ",

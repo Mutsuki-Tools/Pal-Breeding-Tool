@@ -383,6 +383,16 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
             WorkSuitabilities = zh.WorkSuitabilities
                 .Where(kv => kv.Key != "Mining")
                 .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            StatusEffects = new Dictionary<string, string>(StringComparer.Ordinal),
+            WorkModes = zh.WorkModes
+                .Where(kv => kv.Key != "VeryHard")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            CaptureSpheres = zh.CaptureSpheres
+                .Where(kv => kv.Key != "Ancient_2")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
+            Stats = zh.Stats
+                .Where(kv => kv.Key != "Potential")
+                .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
             Pals = zh.Pals
                 .Where(kv => kv.Key != "Anubis")
                 .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal),
@@ -423,6 +433,10 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.Contains(report.Errors, e => e.Contains("ja"));
         Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Fire"));
         Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Mining"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Darkness"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("VeryHard"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Ancient_2"));
+        Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Potential"));
         Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Anubis"));
         Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("Legend"));
         Assert.Contains(report.Errors, e => e.Contains("zh-Hant") && e.Contains("PowerShot"));

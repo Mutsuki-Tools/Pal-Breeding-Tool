@@ -62,6 +62,47 @@
       "description": "可從事農園澆水等需要用水的工作。\nLv越高，工作速度越快。"
     }
   },
+  "statusEffects": {
+    "Burn": "點燃",
+    "Darkness": "黑暗",
+    "Electrical": "感電",
+    "Freeze": "凍結",
+    "IvyCling": "纏繞",
+    "Muddy": "泥濘",
+    "Poison": "中毒",
+    "Stun": "眩暈",
+    "Wetness": "浸濕"
+  },
+  "workModes": {
+    "Easy": "輕鬆",
+    "Hard": "繁重",
+    "Normal": "普通",
+    "VeryHard": "非常繁重"
+  },
+  "captureSpheres": {
+    "Ancient_1": "烈陽帕魯球",
+    "Ancient_2": "遠古帕魯球",
+    "Exotic": "超限帕魯球",
+    "Giga": "優質帕魯球",
+    "Legend": "傳奇帕魯球",
+    "Master": "大師帕魯球",
+    "Mega": "高級帕魯球",
+    "Normal": "帕魯球",
+    "Tera": "特級帕魯球",
+    "Ultimate": "究極帕魯球"
+  },
+  "stats": {
+    "Attack": "攻擊",
+    "Defense": "防禦",
+    "FoodAmount": "食量",
+    "HP": "生命值",
+    "Hunger": "飽足度",
+    "Potential": "潛力",
+    "Sanity": "SAN",
+    "Stamina": "耐力",
+    "Trust": "信賴度",
+    "WorkSpeed": "工作速度"
+  },
   "pals": {
     "Alpaca": {
       "name": "美露帕",

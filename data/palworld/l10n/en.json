@@ -62,6 +62,47 @@
       "description": "Can perform water-related tasks such as watering crops. Higher levels increase work speed."
     }
   },
+  "statusEffects": {
+    "Burn": "Burn",
+    "Darkness": "Blind",
+    "Electrical": "Electrify",
+    "Freeze": "Freeze",
+    "IvyCling": "Ivy-Covered",
+    "Muddy": "Muddy",
+    "Poison": "Poison",
+    "Stun": "Stun",
+    "Wetness": "Soak"
+  },
+  "workModes": {
+    "Easy": "Relaxed Work",
+    "Hard": "Hard Work",
+    "Normal": "Normal Work",
+    "VeryHard": "Super Hard Work"
+  },
+  "captureSpheres": {
+    "Ancient_1": "Sol Sphere",
+    "Ancient_2": "Ancient Sphere",
+    "Exotic": "Exotic Sphere",
+    "Giga": "Giga Sphere",
+    "Legend": "Legendary Sphere",
+    "Master": "Ultra Sphere",
+    "Mega": "Mega Sphere",
+    "Normal": "Pal Sphere",
+    "Tera": "Hyper Sphere",
+    "Ultimate": "Ultimate Sphere"
+  },
+  "stats": {
+    "Attack": "Attack",
+    "Defense": "Defense",
+    "FoodAmount": "Food",
+    "HP": "Health",
+    "Hunger": "Hunger",
+    "Potential": "Potential",
+    "Sanity": "SAN",
+    "Stamina": "Stamina",
+    "Trust": "Trust",
+    "WorkSpeed": "Work Speed"
+  },
   "pals": {
     "Alpaca": {
       "name": "Melpaca",

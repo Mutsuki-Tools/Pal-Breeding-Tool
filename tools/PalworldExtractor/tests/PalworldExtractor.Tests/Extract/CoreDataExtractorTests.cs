@@ -676,6 +676,19 @@ public sealed class CoreDataExtractorTests
         Assert.Equal("Handiwork", en.WorkSuitabilities["Handcraft"].Name);
         Assert.Equal("手作業", ja.WorkSuitabilities["Handcraft"].Name);
 
+        // Status effects, work modes, capture spheres, and core stats
+        Assert.Equal("黑暗", zh.StatusEffects["Darkness"]);
+        Assert.Equal("Blind", en.StatusEffects["Darkness"]);
+        Assert.Equal("暗闇", ja.StatusEffects["Darkness"]);
+        Assert.Equal(4, zh.WorkModes.Count);
+        Assert.Equal("輕鬆", zh.WorkModes["Easy"]);
+        Assert.Equal("非常繁重", zh.WorkModes["VeryHard"]);
+        Assert.Equal(3, zh.CaptureSpheres.Count);
+        Assert.Equal("遠古帕魯球", zh.CaptureSpheres["Ancient_2"]);
+        Assert.Equal(10, zh.Stats.Count);
+        Assert.Equal("工作速度", zh.Stats["WorkSpeed"]);
+        Assert.Equal("潛力", zh.Stats["Potential"]);
+
         // Pals + rich text resolution (<characterName>, \r\n -> \n)
         Assert.Equal(8, zh.Pals.Count);
         Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
@@ -1019,7 +1032,7 @@ public sealed class CoreDataExtractorTests
         var wazaTable = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
         {
             ["Row_PowerShot"] = WazaRow("EPalWazaID::PowerShot", "EPalElementType::Normal", power: 35, coolTime: 4.0f, ignoreRandomInherit: false),
-            ["Row_DarkBall"] = WazaRow("EPalWazaID::DarkBall", "EPalElementType::Dark", power: 40, coolTime: 4.0f, ignoreRandomInherit: false),
+            ["Row_DarkBall"] = WazaRow("EPalWazaID::DarkBall", "EPalElementType::Dark", power: 40, coolTime: 4.0f, ignoreRandomInherit: false, effectType1: "EPalAdditionalEffectType::Darkness", effectValue1: 50),
             ["Row_AnubisExclusive"] = WazaRow("EPalWazaID::Unique_Anubis_Tackle", "EPalElementType::Earth", power: 120, coolTime: 18.0f, ignoreRandomInherit: true),
             ["Row_Psychokinesis"] = WazaRow("EPalWazaID::Psychokinesis", "EPalElementType::Dark", power: 70, coolTime: 16.0f, ignoreRandomInherit: true),
             ["Row_Disabled"] = WazaRow("EPalWazaID::TidalWave", "EPalElementType::Water", power: 1, coolTime: 15.0f, ignoreRandomInherit: true, disabled: true),
@@ -1746,6 +1759,21 @@ public sealed class CoreDataExtractorTests
             ["COMMON_WORK_SUITABILITY_Transport_DESC"] = Pick("可搬運道具至箱子。", "Transports items.", "アイテムを運搬できる。"),
             ["COMMON_WORK_SUITABILITY_Watering"] = Pick("澆水", "Watering", "水やり"),
             ["COMMON_WORK_SUITABILITY_Watering_DESC"] = Pick("可為農園澆水。", "Waters crops.", "水やりができる。"),
+            ["ADDITIONAL_EFFECT_Darkness"] = Pick("黑暗", "Blind", "暗闇"),
+            ["MONITORING_WORKHARD_LEVEL_0"] = Pick("輕鬆", "Relaxed Work", "リラックス"),
+            ["MONITORING_WORKHARD_LEVEL_1"] = Pick("普通", "Normal Work", "ノーマル"),
+            ["MONITORING_WORKHARD_LEVEL_2"] = Pick("繁重", "Hard Work", "ハードワーク"),
+            ["MONITORING_WORKHARD_LEVEL_3"] = Pick("非常繁重", "Super Hard Work", "超ハードワーク"),
+            ["COMMON_STATUS_HP"] = Pick("生命值", "Health", "HP"),
+            ["COMMON_STATUS_RANGE_ATTACK"] = Pick("攻擊", "Attack", "攻撃"),
+            ["COMMON_STATUS_DEFENCE"] = Pick("防禦", "Defense", "防御"),
+            ["COMMON_STATUS_SPEED"] = Pick("工作速度", "Work Speed", "作業速度"),
+            ["COMMON_STATUS_SP"] = Pick("耐力", "Stamina", "スタミナ"),
+            ["COMMON_STATUS_AMOUNT_FOOD"] = Pick("食量", "Food", "食事量"),
+            ["COMMON_STATUS_HUNGER"] = Pick("飽足度", "Hunger", "満腹度"),
+            ["COMMON_STATUS_SANITY"] = Pick("SAN", "SAN", "SAN"),
+            ["COMMON_STATUS_FRIENDSHIP"] = Pick("信賴度", "Trust", "信頼度"),
+            ["PAL_STATUS_POTENTIAL"] = Pick("潛力", "Potential", "ポテンシャル"),
         };
 
         var mapObjects = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -1770,6 +1798,11 @@ public sealed class CoreDataExtractorTests
             itemNames[$"ITEM_NAME_{itemId}"] = name;
             itemDescs[$"ITEM_DESC_{itemId}"] = desc;
         }
+
+        // Official Pal Sphere names for captureSphereLevelMap localization
+        itemNames["ITEM_NAME_PalSphere"] = Pick("帕魯球", "Pal Sphere", "パルスフィア");
+        itemNames["ITEM_NAME_PalSphere_Mega"] = Pick("高級帕魯球", "Mega Sphere", "メガスフィア");
+        itemNames["ITEM_NAME_PalSphere_Ancient_2"] = Pick("遠古帕魯球", "Ancient Sphere", "エンシェントスフィア");
 
         var labText = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -2069,7 +2102,9 @@ public sealed class CoreDataExtractorTests
         int power,
         float coolTime,
         bool ignoreRandomInherit,
-        bool disabled = false) =>
+        bool disabled = false,
+        string effectType1 = "EPalAdditionalEffectType::None",
+        int effectValue1 = 0) =>
         new(StringComparer.Ordinal)
         {
             ["WazaType"] = wazaType,
@@ -2082,8 +2117,8 @@ public sealed class CoreDataExtractorTests
             ["MaxRange"] = 3000,
             ["IgnoreRandomInherit"] = ignoreRandomInherit,
             ["DisabledData"] = disabled,
-            ["EffectType1"] = "EPalAdditionalEffectType::None",
-            ["EffectValue1"] = 0,
+            ["EffectType1"] = effectType1,
+            ["EffectValue1"] = effectValue1,
             ["EffectValueEx1"] = 0,
             ["EffectType2"] = "EPalAdditionalEffectType::None",
             ["EffectValue2"] = 0,

@@ -117,6 +117,62 @@ internal static partial class LocalizationExtractor
                 }
             }
 
+            // 2b. Active Skill Status Effects (referenced by active-skills.json effects[].effectType)
+            var statusEffects = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            var distinctStatusEffects = context.ActiveSkills.Skills
+                .SelectMany(s => s.Effects)
+                .Select(e => e.EffectType)
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(t => t, StringComparer.Ordinal);
+            foreach (var effectType in distinctStatusEffects)
+            {
+                var raw = lookup.TryGet(LocalizationTableNames.UiCommon, $"ADDITIONAL_EFFECT_{effectType}");
+                if (raw is not null)
+                {
+                    statusEffects[effectType] = resolver.Resolve(raw);
+                }
+            }
+
+            // 2c. Base Camp Work Modes (referenced by progression.json friendshipSettings.workHardRateByMode)
+            var workModes = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var mode in context.Progression.FriendshipSettings.WorkHardRateByMode.Keys.OrderBy(k => k, StringComparer.Ordinal))
+            {
+                if (LocalizationSystemKeys.WorkModeUiKeys.TryGetValue(mode, out var uiKey))
+                {
+                    var raw = lookup.TryGet(LocalizationTableNames.UiCommon, uiKey);
+                    if (raw is not null)
+                    {
+                        workModes[mode] = resolver.Resolve(raw);
+                    }
+                }
+            }
+
+            // 2d. Capture Spheres (referenced by progression.json captureSphereLevelMap)
+            var captureSpheres = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var sphereKey in context.Progression.CaptureSphereLevelMap.Keys.OrderBy(k => k, StringComparer.Ordinal))
+            {
+                if (LocalizationSystemKeys.CaptureSphereItemKeys.TryGetValue(sphereKey, out var itemKey))
+                {
+                    var raw = lookup.TryGet(LocalizationTableNames.ItemName, itemKey);
+                    if (raw is not null)
+                    {
+                        captureSpheres[sphereKey] = resolver.Resolve(raw);
+                    }
+                }
+            }
+
+            // 2e. Core Pal & Progression Stats (referenced by pals.json stats/movement/food & progression.json formulas/talents)
+            var stats = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var (statKey, uiKey) in LocalizationSystemKeys.StatUiKeys)
+            {
+                var raw = lookup.TryGet(LocalizationTableNames.UiCommon, uiKey);
+                if (raw is not null)
+                {
+                    stats[statKey] = resolver.Resolve(raw);
+                }
+            }
+
             // 3. Pals
             var localizedPals = new SortedDictionary<string, LocalizedNameDesc>(StringComparer.Ordinal);
             foreach (var pal in context.Pals)
@@ -267,6 +323,10 @@ internal static partial class LocalizationExtractor
                 Source: source,
                 Elements: elements,
                 WorkSuitabilities: workSuitabilities,
+                StatusEffects: statusEffects,
+                WorkModes: workModes,
+                CaptureSpheres: captureSpheres,
+                Stats: stats,
                 Pals: localizedPals,
                 Passives: localizedPassives,
                 ActiveSkills: localizedActiveSkills,

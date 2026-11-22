@@ -16,9 +16,9 @@
 ### 2026-11-23 實機抽取與驗證結果
 
 - **對應伺服器建置**：Steam Build ID `25247047`（遊戲版本 `1.0.5.102999`，鎖定 `CUE4Parse 1.2.2`，無 `.usmap` 裸讀全數通過）。
-- **三語本地化輸出（`data/palworld/l10n/{zh-Hant,en,ja}.json`，每語系 1,671 條，100% 源自官方 Dedicated Server）**：
+- **三語本地化輸出（`data/palworld/l10n/{zh-Hant,en,ja}.json`，每語系 1,704 條，100% 源自官方 Dedicated Server）**：
   - 依語系路徑前綴明確讀取三語文字表（`zh-Hant`：`Pal/Content/L10N/zh-Hant/Pal/DataTable/Text/`、`en`：`Pal/Content/L10N/en/Pal/DataTable/Text/`、`ja`：`Pal/Content/Pal/DataTable/Text/`），並支援注入額外 `LocaleSourceDescriptor` 擴充新語系。
-  - 完整涵蓋 8 大領域：屬性（9）、工作適應性名稱與說明（12）、帕魯名稱與圖鑑說明（299，含 `overrideNameTextId` 與 `PlantSlime_Flower` 基礎種族回退）、被動技能（115，含 `overrideNameTextId`／`overrideDescMsgId`／`overrideSummaryTextId`）、主動技能（320）、夥伴技能（299，對接 `DT_PalFirstActivatedInfoText`）、帕魯相關道具（449，含帕魯之魂、覺醒晶石、雙底線 `Fruit__defense_01` 堅壁之果等潛力果實與 124 項 `SkillUnlock_*` 鞍具／裝備）與帕魯工作研究所（168，含 `textId` 與 10 項 `effectDescriptionTextIdOverride`）。
+  - 完整涵蓋 12 大領域：屬性（9）、工作適應性名稱與說明（12）、異常狀態（9）、據點工作體制（4）、帕魯球（10）、基礎能力值（10）、帕魯名稱與圖鑑說明（299，含 `overrideNameTextId` 與 `PlantSlime_Flower` 基礎種族回退）、被動技能（115，含 `overrideNameTextId`／`overrideDescMsgId`／`overrideSummaryTextId`）、主動技能（320）、夥伴技能（299，對接 `DT_PalFirstActivatedInfoText`）、帕魯相關道具（449，含帕魯之魂、覺醒晶石、雙底線 `Fruit__defense_01` 堅壁之果等潛力果實與 124 項 `SkillUnlock_*` 鞍具／裝備）與帕魯工作研究所（168，含 `textId` 與 10 項 `effectDescriptionTextIdOverride`）。
   - 自動解析 Unreal Engine 富文本參照標籤（`<characterName>`、`<itemName>`、`<mapObjectName>`、`<uiCommon>`、`<activeSkillName>`，含官方 `zh-Hant` `PAL_LONG_DESC_Mothman` 中 `Mothmon` 拼字勘誤），並統一 `\n` 換行、移除顯示樣式標籤，保留等級動態變數 `{...}` 與原文彩蛋文字（如 `< ://Error_Code:146DC >`）。
 - **可插拔 ADR-0001 備援與原子發布**：
   - 實作 `ILocalizationFallbackProvider`、`LocalizationLicensePolicy`（僅放行本機官方客戶端與 MIT／Apache-2.0／BSD／ISC／CC0／Unlicense，嚴格封鎖 GPL 與非商業授權）與 `LocalClientLocalizationFallbackProvider`（支援 `--client-pak-dir` 選填參數與自訂語系擴充），伺服器缺漏或回傳佔位符時自動補齊並於 `manifest.json` 的 `localizationSources` 標記來源。

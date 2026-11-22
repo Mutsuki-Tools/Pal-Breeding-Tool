@@ -28,6 +28,48 @@ public static class LocalizationTableNames
     ];
 }
 
+public static class LocalizationSystemKeys
+{
+    public static readonly IReadOnlyDictionary<string, string> WorkModeUiKeys =
+        new SortedDictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["Easy"] = "MONITORING_WORKHARD_LEVEL_0",
+            ["Hard"] = "MONITORING_WORKHARD_LEVEL_2",
+            ["Normal"] = "MONITORING_WORKHARD_LEVEL_1",
+            ["VeryHard"] = "MONITORING_WORKHARD_LEVEL_3",
+        };
+
+    public static readonly IReadOnlyDictionary<string, string> CaptureSphereItemKeys =
+        new SortedDictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["Ancient_1"] = "ITEM_NAME_PalSphere_Ancient_1",
+            ["Ancient_2"] = "ITEM_NAME_PalSphere_Ancient_2",
+            ["Exotic"] = "ITEM_NAME_PalSphere_Exotic",
+            ["Giga"] = "ITEM_NAME_PalSphere_Giga",
+            ["Legend"] = "ITEM_NAME_PalSphere_Legend",
+            ["Master"] = "ITEM_NAME_PalSphere_Master",
+            ["Mega"] = "ITEM_NAME_PalSphere_Mega",
+            ["Normal"] = "ITEM_NAME_PalSphere",
+            ["Tera"] = "ITEM_NAME_PalSphere_Tera",
+            ["Ultimate"] = "ITEM_NAME_PalSphere_Ultimate",
+        };
+
+    public static readonly IReadOnlyDictionary<string, string> StatUiKeys =
+        new SortedDictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["Attack"] = "COMMON_STATUS_RANGE_ATTACK",
+            ["Defense"] = "COMMON_STATUS_DEFENCE",
+            ["FoodAmount"] = "COMMON_STATUS_AMOUNT_FOOD",
+            ["HP"] = "COMMON_STATUS_HP",
+            ["Hunger"] = "COMMON_STATUS_HUNGER",
+            ["Potential"] = "PAL_STATUS_POTENTIAL",
+            ["Sanity"] = "COMMON_STATUS_SANITY",
+            ["Stamina"] = "COMMON_STATUS_SP",
+            ["Trust"] = "COMMON_STATUS_FRIENDSHIP",
+            ["WorkSpeed"] = "COMMON_STATUS_SPEED",
+        };
+}
+
 public static class LocalizationTextQuality
 {
     public static bool IsMissingOrPlaceholder(string? value)
@@ -69,6 +111,10 @@ public sealed record LocalizationLocaleDocument(
     string Source,
     IReadOnlyDictionary<string, string> Elements,
     IReadOnlyDictionary<string, LocalizedNameDesc> WorkSuitabilities,
+    IReadOnlyDictionary<string, string> StatusEffects,
+    IReadOnlyDictionary<string, string> WorkModes,
+    IReadOnlyDictionary<string, string> CaptureSpheres,
+    IReadOnlyDictionary<string, string> Stats,
     IReadOnlyDictionary<string, LocalizedNameDesc> Pals,
     IReadOnlyDictionary<string, LocalizedPassiveEntry> Passives,
     IReadOnlyDictionary<string, LocalizedNameDesc> ActiveSkills,
@@ -79,6 +125,10 @@ public sealed record LocalizationLocaleDocument(
     public int ComputeEntryCount() =>
         (Elements?.Count ?? 0) +
         (WorkSuitabilities?.Count ?? 0) +
+        (StatusEffects?.Count ?? 0) +
+        (WorkModes?.Count ?? 0) +
+        (CaptureSpheres?.Count ?? 0) +
+        (Stats?.Count ?? 0) +
         (Pals?.Count ?? 0) +
         (Passives?.Count ?? 0) +
         (ActiveSkills?.Count ?? 0) +

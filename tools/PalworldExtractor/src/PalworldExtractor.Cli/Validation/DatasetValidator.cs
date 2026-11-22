@@ -935,16 +935,51 @@ public static class DatasetValidator
                 errors.Add($"本地化語系 {localeKey} 缺少資料出處標記 (Source)。");
             }
 
-            // 1. Elements (9)
-            foreach (var element in CoreSchemaConstants.ValidElements.OrderBy(e => e, StringComparer.Ordinal))
+            // 1. Elements (9) & System UI enum maps (statusEffects, workModes, captureSpheres, stats)
+            ValidateStringEntries(
+                localeKey,
+                "elements",
+                "屬性",
+                CoreSchemaConstants.ValidElements.OrderBy(e => e, StringComparer.Ordinal),
+                doc.Elements,
+                errors);
+
+            if (dataset.ActiveSkills is not null)
             {
-                if (doc.Elements is null ||
-                    !doc.Elements.TryGetValue(element, out var text) ||
-                    LocalizationTextQuality.IsMissingOrPlaceholder(text))
-                {
-                    errors.Add($"本地化 [{localeKey}] 缺少或空白屬性翻譯：elements.{element}");
-                }
+                var expectedEffects = dataset.ActiveSkills.Skills
+                    .SelectMany(s => s.Effects)
+                    .Select(e => e.EffectType)
+                    .Where(t => !string.IsNullOrWhiteSpace(t))
+                    .Distinct(StringComparer.Ordinal)
+                    .OrderBy(t => t, StringComparer.Ordinal);
+                ValidateStringEntries(localeKey, "statusEffects", "異常狀態", expectedEffects, doc.StatusEffects, errors);
             }
+
+            if (dataset.Progression is not null)
+            {
+                ValidateStringEntries(
+                    localeKey,
+                    "workModes",
+                    "工作體制",
+                    dataset.Progression.FriendshipSettings.WorkHardRateByMode.Keys.OrderBy(k => k, StringComparer.Ordinal),
+                    doc.WorkModes,
+                    errors);
+                ValidateStringEntries(
+                    localeKey,
+                    "captureSpheres",
+                    "帕魯球",
+                    dataset.Progression.CaptureSphereLevelMap.Keys.OrderBy(k => k, StringComparer.Ordinal),
+                    doc.CaptureSpheres,
+                    errors);
+            }
+
+            ValidateStringEntries(
+                localeKey,
+                "stats",
+                "基礎能力值",
+                LocalizationSystemKeys.StatUiKeys.Keys,
+                doc.Stats,
+                errors);
 
             // 2. Work Suitabilities (12), 3. Pals, 6. Partner Skills, 7. Items (shared LocalizedNameDesc check)
             ValidateNameDescEntries(
@@ -1065,6 +1100,25 @@ public static class DatasetValidator
                         errors.Add($"本地化 [{localeKey}] 研究所效果說明為空白或佔位符：labResearch.{research.Id}.effectDescription");
                     }
                 }
+            }
+        }
+    }
+
+    private static void ValidateStringEntries(
+        string localeKey,
+        string sectionKey,
+        string sectionLabel,
+        IEnumerable<string> expectedKeys,
+        IReadOnlyDictionary<string, string>? entries,
+        List<string> errors)
+    {
+        foreach (var key in expectedKeys)
+        {
+            if (entries is null ||
+                !entries.TryGetValue(key, out var text) ||
+                LocalizationTextQuality.IsMissingOrPlaceholder(text))
+            {
+                errors.Add($"本地化 [{localeKey}] 缺少或空白{sectionLabel}翻譯：{sectionKey}.{key}");
             }
         }
     }
