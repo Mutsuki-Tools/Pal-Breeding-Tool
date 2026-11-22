@@ -1,3 +1,67 @@
-__pycache__
-output
+skills/
+
+# === Palworld Dedicated Server ===
+.cache/
+steamcmd/
+palworld-server/
+*.pak
+*.ucas
+*.utoc
+*.usmap
+*.uasset
+*.uexp
+
+# === .NET / C# ===
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.nupkg
+*.snupkg
+*.pdb
+
+# === Node / 前端（預留給新一代應用程式） ===
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === Python（既有與輔助腳本） ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+output/
 save.txt
+
+# === 環境變數與敏感設定 ===
+.env
+.env.local
+.env.*.local
+
+# === 作業系統與編輯器雜檔（Windows / macOS） ===
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.idea/
+*.swp
+*.swo
+*~
+*.log
