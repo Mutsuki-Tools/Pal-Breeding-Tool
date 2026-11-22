@@ -1,11 +1,7 @@
 using System.Collections;
-using System.IO.Compression;
-using System.Runtime.InteropServices;
-using CUE4Parse.Compression;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider;
 using CUE4Parse.MappingsProvider;
-using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Exports.Engine;
 using CUE4Parse.UE4.Assets.Exports.Texture;
 using CUE4Parse.UE4.Assets.Objects;
@@ -15,39 +11,37 @@ using CUE4Parse.UE4.Objects.Core.i18N;
 using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Cli.Probe;
 
 public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
 {
-    private const string OodleUeReleaseBaseUrl = "https://github.com/WorkingRobot/OodleUE/releases/download/2026-06-04-1357";
-    private static readonly HttpClient SharedHttpClient = new() { Timeout = TimeSpan.FromMinutes(3) };
-
     private readonly DefaultFileProvider _provider;
 
     public bool UsedUsmap { get; }
     public string? UsmapPath { get; }
 
-    public Cue4ParseAssetArchiveReader(string pakDirectory, string? usmapPath = null, string? nativeLibCacheDir = null)
+    public Cue4ParseAssetArchiveReader(ArchiveOpenOptions options)
     {
-        if (!Directory.Exists(pakDirectory))
+        if (!Directory.Exists(options.PakDirectory))
         {
-            throw new DirectoryNotFoundException($"找不到封裝檔目錄：{pakDirectory}");
+            throw new DirectoryNotFoundException($"找不到封裝檔目錄：{options.PakDirectory}");
         }
 
-        if (!string.IsNullOrWhiteSpace(usmapPath) && !File.Exists(usmapPath))
+        if (!string.IsNullOrWhiteSpace(options.UsmapPath) && !File.Exists(options.UsmapPath))
         {
-            throw new FileNotFoundException($"找不到指定的 .usmap 映射檔：{usmapPath}", usmapPath);
+            throw new FileNotFoundException($"找不到指定的 .usmap 映射檔：{options.UsmapPath}", options.UsmapPath);
         }
 
-        InitializeCompressionHelpers(nativeLibCacheDir ?? Path.Combine(Path.GetTempPath(), "palworld-extractor-native"));
+        NativeCompressionBootstrap.EnsureInitialized(options.NativeLibCacheDirectory);
 
         var versions = new VersionContainer(EGame.GAME_UE5_1);
-        _provider = new DefaultFileProvider(pakDirectory, SearchOption.AllDirectories, versions, StringComparer.OrdinalIgnoreCase);
+        _provider = new DefaultFileProvider(options.PakDirectory, SearchOption.AllDirectories, versions, StringComparer.OrdinalIgnoreCase);
 
-        if (!string.IsNullOrWhiteSpace(usmapPath))
+        if (!string.IsNullOrWhiteSpace(options.UsmapPath))
         {
-            var fullUsmapPath = Path.GetFullPath(usmapPath);
+            var fullUsmapPath = Path.GetFullPath(options.UsmapPath);
             _provider.MappingsContainer = new FileUsmapTypeMappingsProvider(fullUsmapPath);
             UsedUsmap = true;
             UsmapPath = fullUsmapPath;
@@ -169,110 +163,6 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
     public void Dispose()
     {
         _provider.Dispose();
-    }
-
-    private static void InitializeCompressionHelpers(string nativeLibCacheDir)
-    {
-        Directory.CreateDirectory(nativeLibCacheDir);
-
-        try
-        {
-            if (ZlibHelper.Instance is null)
-            {
-                var zlibPath = Path.Combine(nativeLibCacheDir, ZlibHelper.DLL_NAME);
-                if (!File.Exists(zlibPath))
-                {
-                    ZlibHelper.DownloadDll(zlibPath);
-                }
-
-                if (File.Exists(zlibPath))
-                {
-                    ZlibHelper.Initialize(zlibPath);
-                }
-            }
-        }
-        catch
-        {
-            // Managed fallback remains available for standard Zlib streams.
-        }
-
-        if (OodleHelper.Instance is null)
-        {
-            var oodlePath = EnsureOodleLibrary(nativeLibCacheDir);
-            OodleHelper.Initialize(oodlePath);
-        }
-    }
-
-    private static string EnsureOodleLibrary(string nativeLibCacheDir)
-    {
-        var (zipName, libraryExtension, localFileName) = ResolveOodleUeAsset();
-        var destinationPath = Path.Combine(nativeLibCacheDir, localFileName);
-        if (File.Exists(destinationPath))
-        {
-            return destinationPath;
-        }
-
-        var url = $"{OodleUeReleaseBaseUrl}/{zipName}";
-        using var response = SharedHttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
-        response.EnsureSuccessStatusCode();
-
-        using var memoryStream = new MemoryStream();
-        using (var responseStream = response.Content.ReadAsStream())
-        {
-            responseStream.CopyTo(memoryStream);
-        }
-
-        memoryStream.Position = 0;
-        using var zip = new ZipArchive(memoryStream, ZipArchiveMode.Read);
-        var entry = zip.Entries.FirstOrDefault(e =>
-            e.FullName.EndsWith(libraryExtension, StringComparison.OrdinalIgnoreCase) &&
-            e.Name.Contains("oodle", StringComparison.OrdinalIgnoreCase));
-
-        if (entry is null)
-        {
-            throw new FileNotFoundException($"在 OodleUE 壓縮檔 ({zipName}) 中找不到 {libraryExtension} 動態函式庫。");
-        }
-
-        using (var entryStream = entry.Open())
-        using (var fileStream = File.Create(destinationPath))
-        {
-            entryStream.CopyTo(fileStream);
-        }
-
-        if (!OperatingSystem.IsWindows())
-        {
-            var mode = File.GetUnixFileMode(destinationPath);
-            File.SetUnixFileMode(destinationPath, mode | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
-        }
-
-        return destinationPath;
-    }
-
-    private static (string ZipName, string LibraryExtension, string LocalFileName) ResolveOodleUeAsset()
-    {
-        var arch = RuntimeInformation.ProcessArchitecture;
-        if (OperatingSystem.IsWindows())
-        {
-            return arch == Architecture.Arm64
-                ? ("msvc-arm64-release.zip", ".dll", "oodle-data-shared.dll")
-                : ("clang-cl-x64-release.zip", ".dll", "oodle-data-shared.dll");
-        }
-
-        if (OperatingSystem.IsMacOS())
-        {
-            return arch == Architecture.Arm64
-                ? ("clang-arm64-release.zip", ".dylib", "liboodle-data-shared.dylib")
-                : ("clang-x64-release.zip", ".dylib", "liboodle-data-shared.dylib");
-        }
-
-        if (OperatingSystem.IsLinux())
-        {
-            return arch == Architecture.Arm64
-                ? ("gcc-arm64-release.zip", ".so", "liboodle-data-shared.so")
-                : ("gcc-x64-release.zip", ".so", "liboodle-data-shared.so");
-        }
-
-        throw new PlatformNotSupportedException($"不支援的 Oodle 平台：{RuntimeInformation.OSDescription}");
     }
 
     private static object? ConvertValue(object? raw)

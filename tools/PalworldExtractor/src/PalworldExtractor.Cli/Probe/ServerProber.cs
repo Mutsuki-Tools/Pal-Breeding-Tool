@@ -196,10 +196,10 @@ public sealed class ServerProber(IAssetArchiveReader reader)
             ["IsPal_NotBoss_NotTowerBoss"] = 0,
             ["IsPal_NotBoss_NotTowerBoss_Capturable"] = 0,
             ["IsPal_NoBossOrGymPrefix"] = 0,
-            ["IsPal_ZukanIndexPositive_NotBoss"] = 0,
-            ["IsPal_ZukanIndexPositive_NotBoss_Capturable"] = 0,
-            ["IsPal_NotBoss_CombiRankPositive"] = 0,
-            ["IsPal_NotBoss_NotIgnoreCombi"] = 0,
+            ["IsPal_NotBoss_NotTowerBoss_ZukanPositive"] = 0,
+            ["IsPal_NotBoss_NotTowerBoss_ZukanPositive_Capturable"] = 0,
+            ["IsPal_NotBoss_NotTowerBoss_CombiRankPositive"] = 0,
+            ["IsPal_NotBoss_NotTowerBoss_NotIgnoreCombi"] = 0,
         };
 
         foreach (var (rowKey, fields) in rows)
@@ -231,21 +231,21 @@ public sealed class ServerProber(IAssetArchiveReader reader)
 
                     if (zukanIndex > 0)
                     {
-                        candidateCounts["IsPal_ZukanIndexPositive_NotBoss"]++;
+                        candidateCounts["IsPal_NotBoss_NotTowerBoss_ZukanPositive"]++;
                         if (!isUncapturable)
                         {
-                            candidateCounts["IsPal_ZukanIndexPositive_NotBoss_Capturable"]++;
+                            candidateCounts["IsPal_NotBoss_NotTowerBoss_ZukanPositive_Capturable"]++;
                         }
                     }
 
                     if (combiRank > 0)
                     {
-                        candidateCounts["IsPal_NotBoss_CombiRankPositive"]++;
+                        candidateCounts["IsPal_NotBoss_NotTowerBoss_CombiRankPositive"]++;
                     }
 
                     if (!ignoreCombi)
                     {
-                        candidateCounts["IsPal_NotBoss_NotIgnoreCombi"]++;
+                        candidateCounts["IsPal_NotBoss_NotTowerBoss_NotIgnoreCombi"]++;
                     }
                 }
 
@@ -278,14 +278,14 @@ public sealed class ServerProber(IAssetArchiveReader reader)
             return "GymTowerBoss";
         }
 
-        if (isBoss || rowKey.StartsWith("BOSS_", StringComparison.OrdinalIgnoreCase))
-        {
-            return "BossVariant";
-        }
-
         if (!isPal)
         {
             return "HumanNpc";
+        }
+
+        if (isBoss || rowKey.StartsWith("BOSS_", StringComparison.OrdinalIgnoreCase))
+        {
+            return "BossVariant";
         }
 
         if (zukanIndex <= 0)
@@ -444,19 +444,7 @@ public sealed class ServerProber(IAssetArchiveReader reader)
 
         var inspections = iconTextures
             .Take(5)
-            .Select(path =>
-            {
-                var info = reader.InspectTexture(path);
-                return new TextureSampleInspection(
-                    VirtualPath: path,
-                    Succeeded: info.Succeeded,
-                    SizeX: info.SizeX,
-                    SizeY: info.SizeY,
-                    Format: info.Format,
-                    MipCount: info.MipCount,
-                    HasPixelData: info.HasPixelData,
-                    Error: info.Error);
-            })
+            .Select(path => new TextureSampleInspection(path, reader.InspectTexture(path)))
             .ToList();
 
         var sampleEntries = iconTableResult is { Succeeded: true }
@@ -469,7 +457,7 @@ public sealed class ServerProber(IAssetArchiveReader reader)
         return new IconAssetProbeAnalysis(
             HasPalIconTextures: iconTextures.Count > 0,
             IconTextureCount: iconTextures.Count,
-            IconTexturesContainPixelData: inspections.Any(i => i.Succeeded && i.HasPixelData),
+            IconTexturesContainPixelData: inspections.Any(i => i.Info.Succeeded && i.Info.HasPixelData),
             SampleTextureInspections: inspections,
             SampleIconTexturePaths: iconTextures.Take(10).ToList(),
             IconDataTableExists: iconTableResult is { Succeeded: true },

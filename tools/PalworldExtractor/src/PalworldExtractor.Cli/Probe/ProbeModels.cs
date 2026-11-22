@@ -59,13 +59,7 @@ public sealed record LocaleResourceSummary(
 
 public sealed record TextureSampleInspection(
     string VirtualPath,
-    bool Succeeded,
-    int SizeX,
-    int SizeY,
-    string? Format,
-    int MipCount,
-    bool HasPixelData,
-    string? Error);
+    TextureProbeInfo Info);
 
 public sealed record IconAssetProbeAnalysis(
     bool HasPalIconTextures,

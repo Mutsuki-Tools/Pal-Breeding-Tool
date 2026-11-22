@@ -1,6 +1,6 @@
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
+using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
 
@@ -9,17 +9,10 @@ namespace PalworldExtractor.Cli.Cli;
 public sealed class CliApp(
     SteamCmdBootstrap steamBootstrap,
     SteamCmdClient steamClient,
-    Func<string, string?, string, IAssetArchiveReader> archiveReaderFactory,
+    Func<ArchiveOpenOptions, IAssetArchiveReader> archiveReaderFactory,
     TextWriter stdOut,
     TextWriter stdErr)
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true,
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
-
     public async Task<int> RunAsync(string[] args, CancellationToken cancellationToken = default)
     {
         if (args.Length == 0 || IsHelpFlag(args[0]))
@@ -64,14 +57,12 @@ public sealed class CliApp(
         HashSet<string> flags,
         CancellationToken cancellationToken)
     {
-        var cacheDir = ResolveCacheDirectory(options);
+        var cache = ResolveCacheLayout(options);
         var branch = options.GetValueOrDefault("--branch", "public");
-        var steamCmdDir = Path.Combine(cacheDir, "steamcmd");
-        var serverDir = Path.Combine(cacheDir, "palworld-server");
 
-        var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(steamCmdDir, cancellationToken);
+        var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
         var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, branch, cancellationToken: cancellationToken);
-        var localBuildId = SteamCmdClient.ReadLocalInstalledBuildId(serverDir);
+        var localBuildId = SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
 
         if (flags.Contains("--json"))
         {
@@ -84,7 +75,7 @@ public sealed class CliApp(
                 localBuildId,
                 isUpToDate = string.Equals(remoteInfo.BuildId, localBuildId, StringComparison.Ordinal),
             };
-            stdOut.WriteLine(JsonSerializer.Serialize(payload, JsonOptions));
+            stdOut.WriteLine(JsonSerializer.Serialize(payload, JsonDefaults.PrettyUtf8));
         }
         else
         {
@@ -107,26 +98,23 @@ public sealed class CliApp(
         HashSet<string> flags,
         CancellationToken cancellationToken)
     {
-        var cacheDir = ResolveCacheDirectory(options);
-        var steamCmdDir = Path.Combine(cacheDir, "steamcmd");
-        var serverDir = Path.Combine(cacheDir, "palworld-server");
+        var cache = ResolveCacheLayout(options);
         var validate = !flags.Contains("--no-validate");
 
-        stdOut.WriteLine($"SteamCMD 快取目錄: {steamCmdDir}");
-        var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(steamCmdDir, cancellationToken);
+        stdOut.WriteLine($"SteamCMD 快取目錄: {cache.SteamCmdDirectory}");
+        var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
 
-        stdOut.WriteLine($"開始匿名下載／更新 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId}) 至: {serverDir}");
+        stdOut.WriteLine($"開始匿名下載／更新 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId}) 至: {cache.ServerDirectory}");
         await steamClient.DownloadOrUpdateServerAsync(
             steamCmdExe,
-            serverDir,
+            cache.ServerDirectory,
             validate: validate,
             onProgressLine: line => stdOut.WriteLine($"[steamcmd] {line}"),
             cancellationToken: cancellationToken);
 
-        var localBuildId = SteamCmdClient.ReadLocalInstalledBuildId(serverDir);
-        var paksDir = Path.Combine(serverDir, "Pal", "Content", "Paks");
+        var localBuildId = SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
         stdOut.WriteLine($"下載完成！本機 Build ID: {localBuildId ?? "(未知)"}");
-        stdOut.WriteLine($"封裝檔目錄: {paksDir}");
+        stdOut.WriteLine($"封裝檔目錄: {cache.ServerPaksDirectory}");
         return 0;
     }
 
@@ -135,10 +123,9 @@ public sealed class CliApp(
         HashSet<string> flags,
         CancellationToken cancellationToken)
     {
-        var cacheDir = ResolveCacheDirectory(options);
+        var cache = ResolveCacheLayout(options);
         var usmapPath = options.GetValueOrDefault("--usmap") ?? options.GetValueOrDefault("--mappings");
-        var outputPath = options.GetValueOrDefault("--output", Path.Combine(cacheDir, "probe-report.json"));
-        var branch = options.GetValueOrDefault("--branch", "public");
+        var outputPath = options.GetValueOrDefault("--output", cache.DefaultProbeReportPath);
 
         string pakDir;
         string? buildId = options.GetValueOrDefault("--build-id");
@@ -149,38 +136,34 @@ public sealed class CliApp(
         }
         else
         {
-            var steamCmdDir = Path.Combine(cacheDir, "steamcmd");
-            var serverDir = Path.Combine(cacheDir, "palworld-server");
-            pakDir = Path.Combine(serverDir, "Pal", "Content", "Paks");
-
+            pakDir = cache.ServerPaksDirectory;
             var skipDownload = flags.Contains("--skip-download") && Directory.Exists(pakDir);
             if (!skipDownload)
             {
-                var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(steamCmdDir, cancellationToken);
+                var steamCmdExe = await steamBootstrap.EnsureInstalledAsync(cache.SteamCmdDirectory, cancellationToken);
                 var validate = !flags.Contains("--no-validate");
                 stdOut.WriteLine($"準備 Palworld Linux Dedicated Server (App {SteamCmdClient.PalworldDedicatedServerAppId})...");
                 await steamClient.DownloadOrUpdateServerAsync(
                     steamCmdExe,
-                    serverDir,
+                    cache.ServerDirectory,
                     validate: validate,
                     onProgressLine: line => stdOut.WriteLine($"[steamcmd] {line}"),
                     cancellationToken: cancellationToken);
 
-                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(serverDir);
+                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
                 if (buildId is null)
                 {
-                    var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, branch, cancellationToken: cancellationToken);
+                    var remoteInfo = await steamClient.QueryRemoteBuildInfoAsync(steamCmdExe, cancellationToken: cancellationToken);
                     buildId = remoteInfo.BuildId;
                 }
             }
             else
             {
-                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(serverDir);
+                buildId ??= SteamCmdClient.ReadLocalInstalledBuildId(cache.ServerDirectory);
             }
         }
 
-        var nativeLibCacheDir = Path.Combine(cacheDir, "native");
-        using var reader = archiveReaderFactory(pakDir, usmapPath, nativeLibCacheDir);
+        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
         var report = new ServerProber(reader).Probe(pakDir, buildId);
 
         var summary = ProbeReportFormatter.FormatTextSummary(report);
@@ -226,20 +209,20 @@ public sealed class CliApp(
               --output <file>     probe 專用：JSON 探測報告輸出路徑（預設 <cache-dir>/probe-report.json）
               --skip-download     probe 專用：若快取目錄已存在伺服器封裝檔則略過下載更新
               --no-validate       download / probe 專用：更新伺服器時略過 SteamCMD validate 校驗
-              --branch <name>     build-id / probe 專用：指定 Steam 分支（預設 public）
+              --branch <name>     build-id 專用：指定 Steam 分支（預設 public）
               --json              build-id 專用：以 JSON 格式輸出查詢結果
             """);
     }
 
-    private static string ResolveCacheDirectory(Dictionary<string, string> options)
+    private static CacheLayout ResolveCacheLayout(Dictionary<string, string> options)
     {
         if (options.TryGetValue("--cache-dir", out var explicitCacheDir))
         {
-            return Path.GetFullPath(explicitCacheDir);
+            return new CacheLayout(Path.GetFullPath(explicitCacheDir));
         }
 
         var root = FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
-        return Path.Combine(root, ".cache");
+        return new CacheLayout(Path.Combine(root, ".cache"));
     }
 
     private static string? FindGitRoot(string startDirectory)

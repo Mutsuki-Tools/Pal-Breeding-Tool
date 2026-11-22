@@ -11,7 +11,7 @@ var steamClient = new SteamCmdClient(new ProcessRunner());
 var app = new CliApp(
     bootstrap,
     steamClient,
-    (pakDir, usmapPath, nativeCacheDir) => new Cue4ParseAssetArchiveReader(pakDir, usmapPath, nativeCacheDir),
+    options => new Cue4ParseAssetArchiveReader(options),
     Console.Out,
     Console.Error);
 

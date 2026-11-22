@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using PalworldExtractor.Cli.Cli;
+using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
 
@@ -35,10 +36,10 @@ public sealed class CliAppTests : IDisposable
         var app = CreateApp(
             stdOut: stdOut,
             stdErr: stdErr,
-            readerFactory: (_, usmap, _) =>
+            readerFactory: openOptions =>
             {
-                receivedUsmap = usmap;
-                return new StubArchiveReader(usmap);
+                receivedUsmap = openOptions.UsmapPath;
+                return new StubArchiveReader(openOptions.UsmapPath);
             });
 
         var exitCode = await app.RunAsync([
@@ -92,7 +93,7 @@ public sealed class CliAppTests : IDisposable
         TextWriter stdOut,
         TextWriter stdErr,
         PlatformInfo? platform = null,
-        Func<string, string?, string, IAssetArchiveReader>? readerFactory = null)
+        Func<ArchiveOpenOptions, IAssetArchiveReader>? readerFactory = null)
     {
         var effectivePlatform = platform ?? new PlatformInfo(OSPlatform.Windows, Architecture.X64, IsRosetta2Installed: true);
         var bootstrap = new SteamCmdBootstrap(new NoOpDownloader(), effectivePlatform);
@@ -100,7 +101,7 @@ public sealed class CliAppTests : IDisposable
         return new CliApp(
             bootstrap,
             client,
-            readerFactory ?? ((_, usmap, _) => new StubArchiveReader(usmap)),
+            readerFactory ?? (openOptions => new StubArchiveReader(openOptions.UsmapPath)),
             stdOut,
             stdErr);
     }

@@ -161,7 +161,37 @@ public sealed class ServerProberTests
         Assert.Equal(1, special.FlagDistributions["IgnoreCombi"]["True"]);
         Assert.Contains(special.Samples, s => s.RowKey == "TerrariaSlime");
         Assert.Equal(3, report.MonsterAnalysis.CandidateFilterCounts["IsPal_NotBoss_NotTowerBoss"]);
-        Assert.Equal(2, report.MonsterAnalysis.CandidateFilterCounts["IsPal_ZukanIndexPositive_NotBoss"]);
+        Assert.Equal(2, report.MonsterAnalysis.CandidateFilterCounts["IsPal_NotBoss_NotTowerBoss_ZukanPositive"]);
+    }
+
+    [Fact]
+    public void Probe_ClassifiesNonPalWithBossFlagAsHumanNpc()
+    {
+        var reader = new FakeAssetArchiveReader(
+            usedUsmap: false,
+            mountedFiles:
+            [
+                "Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter.uasset",
+            ],
+            tables: new Dictionary<string, TableReadResult>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter.uasset"] = TableReadResult.Ok(
+                    new Dictionary<string, IReadOnlyDictionary<string, object?>>
+                    {
+                        ["BOSS_HumanLeader"] = new Dictionary<string, object?>
+                        {
+                            ["IsPal"] = false,
+                            ["IsBoss"] = true,
+                            ["IsTowerBoss"] = false,
+                            ["ZukanIndex"] = -1,
+                        },
+                    }),
+            });
+
+        var report = new ServerProber(reader).Probe(pakDirectory: "/fake/Paks");
+
+        Assert.Equal(1, report.MonsterAnalysis!.Categories["HumanNpc"].Count);
+        Assert.Equal(0, report.MonsterAnalysis.Categories["BossVariant"].Count);
     }
 
     [Fact]

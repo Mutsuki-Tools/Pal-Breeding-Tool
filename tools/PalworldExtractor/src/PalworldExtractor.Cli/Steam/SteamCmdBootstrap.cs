@@ -1,5 +1,6 @@
 using System.Formats.Tar;
 using System.IO.Compression;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Cli.Steam;
 
@@ -59,7 +60,7 @@ public sealed class SteamCmdBootstrap(
                 $"SteamCMD 解壓縮完成，但找不到預期的執行檔：{executablePath}");
         }
 
-        EnsureUnixExecutablePermission(executablePath);
+        FilePermissions.EnsureUnixExecutable(executablePath);
         return executablePath;
     }
 
@@ -94,16 +95,5 @@ public sealed class SteamCmdBootstrap(
         using var fileStream = File.OpenRead(archivePath);
         using var gzipStream = new GZipStream(fileStream, CompressionMode.Decompress);
         TarFile.ExtractToDirectory(gzipStream, destinationDirectory, overwriteFiles: true);
-    }
-
-    private static void EnsureUnixExecutablePermission(string executablePath)
-    {
-        if (OperatingSystem.IsWindows())
-        {
-            return;
-        }
-
-        var mode = File.GetUnixFileMode(executablePath);
-        File.SetUnixFileMode(executablePath, mode | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
     }
 }

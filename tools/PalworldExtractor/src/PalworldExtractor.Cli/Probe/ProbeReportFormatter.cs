@@ -1,20 +1,13 @@
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Cli.Probe;
 
 public static class ProbeReportFormatter
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true,
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
-
     public static string FormatJson(ProbeReport report) =>
-        JsonSerializer.Serialize(report, JsonOptions);
+        JsonSerializer.Serialize(report, JsonDefaults.PrettyUtf8);
 
     public static string FormatTextSummary(ProbeReport report)
     {
@@ -82,7 +75,7 @@ public static class ProbeReportFormatter
         sb.AppendLine($"頭像貼圖存在: {(report.IconAssets.HasPalIconTextures ? "是" : "否")} (數量={report.IconAssets.IconTextureCount} | 含實際像素資料={(report.IconAssets.IconTexturesContainPixelData ? "是" : "否（僅伺服器空殼）")})");
         foreach (var tex in report.IconAssets.SampleTextureInspections.Take(3))
         {
-            sb.AppendLine($"  * {Path.GetFileName(tex.VirtualPath)}: {tex.SizeX}x{tex.SizeY} {tex.Format} Mips={tex.MipCount} HasPixels={tex.HasPixelData}");
+            sb.AppendLine($"  * {Path.GetFileName(tex.VirtualPath)}: {tex.Info.SizeX}x{tex.Info.SizeY} {tex.Info.Format} Mips={tex.Info.MipCount} HasPixels={tex.Info.HasPixelData}");
         }
         sb.AppendLine($"DT_PalCharacterIconDataTable 存在: {(report.IconAssets.IconDataTableExists ? "是" : "否")} (筆數={report.IconAssets.IconDataTableRowCount})");
 
