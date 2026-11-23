@@ -8,11 +8,11 @@ status: accepted
 
 ## Considered Options
 
-- **直接呼叫或同步第三方社群 API（如 `palworld-paldex-api`、`palworld.wiki.gg`）**：早期社群 API 多已停更；Wiki API 缺乏繁體中文且更新仰賴人工編輯。
-- **直接依賴單一開源資料集（如 `palsphere-data`、`palworld-save-pal`）**：存在非商業或 GPL-3.0 授權限制，且部分欄位（如 v1.0.5 食量調整）出現上游未同步落差。
-- **官方 Dedicated Server 自主拆包 + 可插拔展示資產補齊（採用）**：不需購買遊戲或登入 Steam，遊戲一更新即可一鍵同步最準確的官方數值；僅針對 Server 精簡掉的純展示層資產（如帕魯頭像）保留 MIT 或本機客戶端來源的可插拔補齊步驟，排除非商業與 GPL 授權來源。
+- **直接呼叫或同步第三方社群 API（如 `palworld-paldex-api`、`palworld.wiki.gg` 文字數值）**：早期社群 API 多已停更；Wiki 文字數值缺乏繁體中文且更新仰賴人工編輯。
+- **直接依賴單一開源資料集（如 `palsphere-data`、`palworld-save-pal`）**：存在非商業（NC）或 GPL-3.0 傳染性授權限制，且部分欄位（如 v1.0.5 食量調整）出現上游未同步落差。
+- **官方 Dedicated Server 自主拆包 ＋ 零登入網路展示資產補齊（採用）**：不需購買遊戲或登入 Steam，遊戲一更新即可透過公開網路資源一鍵重建全部數值與展示圖示；遊戲數值與配種規則 100% 來自官方 Dedicated Server，僅針對 Server 精簡掉的純展示層圖示資產（如帕魯頭像、道具／介面圖示）採可插拔補齊模組，授權白名單涵蓋 `Official-Local-Client`、`MIT`、`Apache-2.0`、`BSD-*`、`ISC`、`CC0-1.0`、`Unlicense` 與 **`CC-BY-SA-4.0`（SPDX 識別碼，附完整署名標記，供 `palworld.wiki.gg` 公開圖檔來源使用）**，並持續嚴格排除非商業（NC）與 GPL 授權來源。
 
 ## Consequences
 
-- 資料管線需要 `.NET` 執行環境與 SteamCMD（支援 Windows、macOS 與 Linux），每次更新伺服器端檔案需約 3–5 GB 本機快取空間（不納入 Git 版控）。
-- 由於伺服器端不包含客戶端部分展示資產，需在首次實測拆包時盤點確切缺口（特別是頭像貼圖與本地化文字表），再接入對應的授權乾淨補齊模組。
+- 資料管線需要 `.NET` 執行環境與 SteamCMD（支援 Windows、macOS 與 Linux），每次更新伺服器端檔案需約 3–5 GB 本機快取空間（不納入 Git 版控），且完整資料重建不需任何帳號登入或本機遊戲客戶端。
+- 使用 `CC-BY-SA-4.0` 來源之展示圖示資產時，須於 `manifest.json` 與應用程式關於／授權聲明處明確標註出處與授權條款。
