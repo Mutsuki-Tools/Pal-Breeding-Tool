@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: 跨平台 SteamCMD 引導與 Dedicated Server 探測（Probe）, 03: 技能、夥伴技能與帕魯相關道具模組, 03b: 數值養成公式、鞍具科技解鎖與帕魯取得方式模組
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] 管線獨立產出 `zh-Hant`、`en`、`ja` 三語本地化 JSON，結構具備語系鍵值擴充性，且涵蓋帕魯、屬性、工作適應性、被動、主動技、夥伴技能與相關道具
 - [x] 若伺服器端缺少部分語系資源，可插拔補齊模組僅使用符合 ADR-0001 授權規範之來源並於 manifest 標記資料出處

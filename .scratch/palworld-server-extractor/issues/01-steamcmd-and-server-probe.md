@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] 在 Windows 與 macOS（及 Linux）皆能透過同一指令建置並執行 CLI 的探測命令與 Steam Build ID 查詢，且不依賴 OS 專屬 shell 腳本
 - [x] SteamCMD 自動依當前作業系統下載對應版本至受版控排除的本地快取，不需登入 Steam 帳號即可匿名下載／更新 Palworld Linux Dedicated Server（`2394010`）

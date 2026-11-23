@@ -20,7 +20,7 @@
 
 **Blocked by:** 03: 技能、夥伴技能與帕魯相關道具模組
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] 成功自官方 Dedicated Server 產出 `data/palworld/progression.json`，完整包含數值公式常數、工速 Lv 1–10 曲線、帕魯之魂 Lv 1–20 表、信賴度 Lv -3～10 門檻表、9 屬性覺醒道具與 3 種 IV 果實對照、Lv 1–100 升級經驗曲線，以及 168 項帕魯工作研究所永久加成
 - [x] `data/palworld/pals.json` 補齊每隻帕魯專屬之 `friendshipGrowth` 4 項係數、`captureRateCorrect`、`expRatio` 以及結構化取得方式 `acquisition`（涵蓋野外日夜、頭目、地下城、釣魚、討伐蛋、牢籠、商人、招募與純配種標記及等級區間，不含龐大地圖座標）

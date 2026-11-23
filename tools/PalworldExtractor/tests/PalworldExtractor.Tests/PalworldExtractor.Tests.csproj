@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <!-- CUE4Parse 1.2.2 將原生 CUE4Parse-Natives.dll 置於 lib/net8.0/，會觸發無害的 MSB3246 -->
+    <NoWarn>$(NoWarn);MSB3246</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

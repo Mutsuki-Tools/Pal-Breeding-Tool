@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 
 # Palworld Dedicated Server 拆包驗證與跨平台資料管線
 

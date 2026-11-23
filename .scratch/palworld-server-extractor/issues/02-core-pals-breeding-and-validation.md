@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: 跨平台 SteamCMD 引導與 Dedicated Server 探測（Probe）
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] 物種收錄規則與 Ticket 01 實證結果一致（只收錄可放入帕魯箱的物種並以旗標區分是否登錄圖鑑與是否可配種），且輸出鍵序穩定、Git diff 乾淨
 - [x] 成功自真實 Dedicated Server 產出帕魯本體、配種／突變／蛋糕規則與版本清單 JSON，工作適應性完整涵蓋 v1.0 擴張後之等級（不截斷於 Lv 5），食量等數值以官方伺服器為準
