@@ -141,7 +141,7 @@ public sealed class CliApp(
 
         var (pakDir, buildId) = await PrepareServerPaksAsync(cache, options, flags, cancellationToken);
 
-        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
+        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, ResolveToolsLayout(options).NativeLibDirectory));
         var report = new ServerProber(reader).Probe(pakDir, buildId);
 
         var summary = ProbeReportFormatter.FormatTextSummary(report);
@@ -182,6 +182,7 @@ public sealed class CliApp(
             usmapPath,
             clientPakDir,
             cache,
+            ResolveToolsLayout(options),
             iconOptions,
             jsonOutput: false,
             cancellationToken);
@@ -326,6 +327,7 @@ public sealed class CliApp(
             usmapPath,
             clientPakDir,
             cache,
+            ResolveToolsLayout(options),
             iconOptions,
             jsonOutput,
             cancellationToken);
@@ -432,13 +434,14 @@ public sealed class CliApp(
         string? usmapPath,
         string? clientPakDir,
         CacheLayout cache,
+        ToolsLayout tools,
         IconSyncOptions iconOptions,
         bool jsonOutput,
         CancellationToken cancellationToken)
     {
-        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, cache.NativeLibDirectory));
+        using var reader = archiveReaderFactory(new ArchiveOpenOptions(pakDir, usmapPath, tools.NativeLibDirectory));
         using var clientReader = !string.IsNullOrWhiteSpace(clientPakDir)
-            ? archiveReaderFactory(new ArchiveOpenOptions(Path.GetFullPath(clientPakDir), usmapPath, cache.NativeLibDirectory))
+            ? archiveReaderFactory(new ArchiveOpenOptions(Path.GetFullPath(clientPakDir), usmapPath, tools.NativeLibDirectory))
             : null;
         ILocalizationFallbackProvider? l10nFallback = clientReader is not null
             ? new LocalClientLocalizationFallbackProvider(clientReader)
@@ -798,6 +801,7 @@ public sealed class CliApp(
             常用參數：
               --force                 sync：即使遠端 Build ID 與已發布 manifest 相同仍強制重建
               --cache-dir <dir>       指定本機快取目錄（預設為專案根目錄下的 .cache）
+              --tools-dir <dir>       指定第三方拆包工具目錄（原生壓縮函式庫等；預設為專案根目錄下的 .extractor）
               --pak-dir <dir>         sync / probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
               --client-pak-dir <dir>  sync / extract：選填本機官方 Steam 客戶端 Paks 目錄（作為本地化缺漏與頭像來源）
               --usmap <file>          sync / probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
@@ -828,6 +832,17 @@ public sealed class CliApp(
 
         var root = FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
         return new CacheLayout(Path.Combine(root, ".cache"));
+    }
+
+    private static ToolsLayout ResolveToolsLayout(Dictionary<string, string> options)
+    {
+        if (options.TryGetValue("--tools-dir", out var explicitToolsDir))
+        {
+            return new ToolsLayout(Path.GetFullPath(explicitToolsDir));
+        }
+
+        var root = FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
+        return new ToolsLayout(Path.Combine(root, ".extractor"));
     }
 
     private static string? FindGitRoot(string startDirectory)

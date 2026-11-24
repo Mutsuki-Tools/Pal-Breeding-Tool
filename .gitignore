@@ -1,4 +1,13 @@
 .agents/
+.claude/settings.local.json
+.claude/memory/
+
+# === 歷史文件與遊戲本體（僅存本機，不進版控） ===
+.archive/
+.game/
+
+# === 第三方拆包與反組譯工具（NuGet 套件、原生壓縮庫、Ghidra、IDA Pro 等；僅存本機，不進版控） ===
+.extractor/
 
 # === Palworld Dedicated Server ===
 .cache/
@@ -24,7 +33,10 @@ TestResults/
 *.snupkg
 *.pdb
 
-# === Node / 前端（預留給新一代應用程式） ===
+# === Rust / Tauri（新一代應用程式 app/） ===
+target/
+
+# === Node / 前端（新一代應用程式 app/） ===
 node_modules/
 dist/
 build/

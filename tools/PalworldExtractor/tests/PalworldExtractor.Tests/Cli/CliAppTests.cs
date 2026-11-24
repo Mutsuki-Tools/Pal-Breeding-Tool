@@ -65,6 +65,39 @@ public sealed class CliAppTests : IDisposable
     }
 
     [Fact]
+    public async Task RunAsync_Probe_NativeLibrariesResolveFromToolsDirNotCacheDir()
+    {
+        var cacheDir = Path.Combine(_tempRoot, "cache");
+        var toolsDir = Path.Combine(_tempRoot, "tools");
+        var received = new List<string>();
+
+        var app = CreateApp(
+            stdOut: new StringWriter(),
+            stdErr: new StringWriter(),
+            readerFactory: openOptions =>
+            {
+                received.Add(openOptions.NativeLibCacheDirectory);
+                return new StubArchiveReader(openOptions.UsmapPath);
+            });
+
+        var baseArgs = new[]
+        {
+            "probe",
+            "--pak-dir", _tempRoot,
+            "--build-id", "25247047",
+            "--cache-dir", cacheDir,
+            "--output", Path.Combine(_tempRoot, "probe.json"),
+        };
+
+        Assert.Equal(0, await app.RunAsync([.. baseArgs, "--tools-dir", toolsDir]));
+        Assert.Equal(0, await app.RunAsync(baseArgs));
+
+        Assert.Equal(Path.Combine(Path.GetFullPath(toolsDir), "native"), received[0]);
+        Assert.EndsWith(Path.Combine(".extractor", "native"), received[1]);
+        Assert.DoesNotContain(Path.GetFullPath(cacheDir), received[1]);
+    }
+
+    [Fact]
     public async Task RunAsync_BuildIdOnAppleSiliconWithoutRosetta2_ReturnsNonZeroWithGuidance()
     {
         var stdOut = new StringWriter();

@@ -37,9 +37,10 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync -
 
 - **.NET 9 SDK**（`dotnet --version` 需為 `9.0.x`）
 - **Git LFS**（`git lfs install`）：用於追蹤 `data/palworld/assets/pals/*.webp` 等輕量圖片資產，避免 Git 儲存庫膨脹。
-- **磁碟空間**：約 5 GB（存放於專案根目錄 `.cache/`，已由 `.gitignore` 排除，不納入版控）。
+- **磁碟空間**：約 5 GB 快取（專案根目錄 `.cache/`）加約 0.9 GB 第三方套件（專案根目錄 `.extractor/`），兩者都已由 `.gitignore` 排除，不納入版控。
+- **NuGet 套件位置**：本解決方案的 `nuget.config` 把套件還原到 `.extractor/nuget/packages`，不使用家目錄的全域快取。第一次 `dotnet restore`／`dotnet build` 會從 nuget.org 下載到該處。
 - **Windows（x64 / ARM64）**：
-  - 於 PowerShell 或命令提示字元執行 `dotnet run ...`，CLI 會自動下載官方 `steamcmd.zip` 與 Windows 版 Oodle 解壓縮函式庫至 `.cache/`。
+  - 於 PowerShell 或命令提示字元執行 `dotnet run ...`，CLI 會自動下載官方 `steamcmd.zip` 至 `.cache/steamcmd/`，以及 Windows 版 Oodle 解壓縮函式庫至 `.extractor/native/`。
 - **macOS（Apple Silicon M 系列 / Intel x64）**：
   - Valve 官方提供的 macOS 版 SteamCMD 為 x86_64 執行檔，Apple Silicon 機型需透過 **Rosetta 2** 執行。
   - 若系統尚未安裝 Rosetta 2，CLI 會在引導階段自動偵測並提前中止；請先於終端機執行以下指令安裝後再重試：
@@ -125,6 +126,7 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- sync [
 - `--allow-regression`：明確允許模組筆數相對前版 `manifest.json` 縮減。
 - `--output-dir <dir>`：正式輸出目錄（預設 `<repo-root>/data/palworld`）。
 - `--cache-dir <dir>`：本機快取目錄（預設 `<repo-root>/.cache`）。
+- `--tools-dir <dir>`：第三方拆包工具目錄（原生壓縮函式庫等；預設 `<repo-root>/.extractor`）。
 - `--branch <name>`：Steam 分支名稱（預設 `public`）。
 - `--json`：以 JSON 格式輸出同步摘要。
 
@@ -185,10 +187,17 @@ dotnet test tools/PalworldExtractor/PalworldExtractor.sln
 
 - `.cache/steamcmd/`：依作業系統自動引導之官方 SteamCMD（Windows `.zip`、macOS/Linux `.tar.gz`）。
 - `.cache/palworld-server/`：透過 `+@sSteamCmdForcePlatformType linux` 匿名下載之 Palworld Linux Dedicated Server（約 4.9 GB）。
-- `.cache/native/`：依 OS 與 CPU 架構自動從開源 `WorkingRobot/OodleUE` Release 下載的 Oodle 解壓縮函式庫。
 - `.cache/assets/palcalc/`：PalCalc（MIT）原始 PNG 頭像快取，避免重複對 GitHub 下載。
 - `.cache/golden/palcalc/breeding.json`：PalCalc 配種黃金交叉驗證基準快取。
 - `.cache/probe-report.json`：最近一次 `probe` 的結構化探測報告。
+
+### 第三方拆包工具目錄（`.extractor/`，已由 `.gitignore` 排除）
+
+非自行開發的拆包與反組譯工具集中放在這裡，與快取（`.cache/`）和自行開發的程式（`tools/`）分開：
+
+- `.extractor/nuget/packages/`：本解決方案的 NuGet 套件（CUE4Parse、BCnEncoder.Net、SkiaSharp 與測試套件），由 `nuget.config` 的 `globalPackagesFolder` 指定。
+- `.extractor/native/`：Oodle（`oodle-data-shared.dll`，自動從 `WorkingRobot/OodleUE` Release 下載）與 zlib-ng（`zlib-ng2.dll`）原生解壓縮函式庫；可用 `--tools-dir` 改指其他目錄。
+- 維護者自行放置的反組譯工具（例如 Ghidra、IDA Pro）也放在這裡。
 
 ### 正式發布輸出目錄（`data/palworld/`，納入版控）
 

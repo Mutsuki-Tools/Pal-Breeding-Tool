@@ -19,6 +19,11 @@
 *.yaml text eol=lf
 *.py text eol=lf
 *.sh text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.svg text eol=lf
+*.tsv text eol=lf
 
 # Windows 專屬腳本維持 CRLF
 *.bat text eol=crlf
