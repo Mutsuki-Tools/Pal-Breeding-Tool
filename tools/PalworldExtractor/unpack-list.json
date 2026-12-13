@@ -32,6 +32,8 @@
       // 突襲頭目表不在 DataTable 資料夾下（實機確認位於 Blueprint/RaidBoss）
       "Pal/Content/Pal/Blueprint/RaidBoss/DT_PalRaidBoss*",
       "Pal/Content/Pal/DataTable/**/DT_PalRecruitDataTable",
+      // DT_PalRecruitDataTable 各列指向的子表（工單 03 實機比對時發現缺漏：沒有它們就少了「招募」取得管道）
+      "Pal/Content/Pal/DataTable/**/DT_PalRecruitMonster_*",
       "Pal/Content/Pal/DataTable/**/DT_PalShopCreateData",
       "Pal/Content/Pal/DataTable/**/DT_PalWildSpawner",
       "Pal/Content/Pal/DataTable/**/DT_PaldexDistributionData",
@@ -120,7 +122,12 @@
       { "executable": "server", "address": "0x14272DC40", "name": "exec CanProceedBreeding" },
       { "executable": "server", "address": "0x14272F2A0", "name": "exec FindConsumableBreedItem" },
       { "executable": "server", "address": "0x1428515D0", "name": "exec CanConsumeBreedItem" },
-      { "executable": "server", "address": "0x142A52CA0", "name": "exec IsAssignableFixedOnly（配種牧場放入條件）" }
+      { "executable": "server", "address": "0x142A52CA0", "name": "exec IsAssignableFixedOnly（配種牧場放入條件）" },
+      // 工單 03：描述佔位符的格式化（以 UTF-16 字串的 RIP 相對 LEA 引用定位，函式範圍取自 .pdata）
+      { "executable": "server", "address": "0x14318D5A0", "name": "夥伴技能描述佔位符（引用 Passive%d_EffectValue、ReferenceMsgId_、%s_RANK_%d、ActiveSkillMainValueByRank）" },
+      { "executable": "server", "address": "0x143139CB0", "name": "被動技能描述佔位符候選 1（引用 EffectValue）" },
+      { "executable": "server", "address": "0x1431B9220", "name": "被動技能描述佔位符候選 2（引用 EffectValue）" },
+      { "executable": "server", "address": "0x1431B9440", "name": "被動技能描述佔位符候選 3（引用 EffectValue）" }
     ]
   }
 }
