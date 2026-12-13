@@ -1,4 +1,4 @@
-Status: needs-triage
+Status: ready-for-agent
 Type: task
 
 # 02: 第一手檔案拆包指令
@@ -29,3 +29,19 @@ Type: task
 - [ ] 不寫入任何遊戲路徑
 
 ## Comments
+
+- **2026-12-14（Claude，分流為 ready-for-agent）**：開工前定案以下事項：
+  - **工具路線**：照可行性報告 §8.1、§8.2。改良 `tools/PalworldExtractor`，不另起爐灶。
+    - 資料表與文字表讀 Windows 伺服器 pak，不需要 usmap。
+    - 貼圖讀用戶端 pak，用固定結構解析（報告 §4.1）。
+    - `Steam/*` 改為讀遊戲檔案本身的版本訊號（報告 §2.3）。
+    - 移除 `palcalc` 頭像來源（D21）。
+  - **Oodle 原生函式庫（維護者已同意）**：可從 GitHub `WorkingRobot/OodleUE` 發布版 `2026-06-04-1357` 自動下載，但每個平台的壓縮檔都要核對寫死在程式中的 SHA-256，不符就拒絕載入並說明原因。雜湊取自發布頁，例如 `clang-arm64-release.zip` 為 `04767c300934fe5466cb0bf221f05351890e63f3634b24ec9b2ecb243c2ce9c8`。zlib 等其他會從網路下載的原生檔案也比照辦理；若來源不是官方，先回報再決定。
+  - **反組譯**：只用 Ghidra 12.2，IDA 不列入。
+    - Ghidra 位於 `.extractor/ghidra_12.2_PUBLIC`。
+    - macOS 上的 JDK 25 是 `/opt/homebrew/opt/openjdk@25`，不在 PATH 上。
+    - Ghidra 與 JDK 的位置都要能設定，並依平台解析。
+    - 操作方式見報告 §6.2。報告 §6.4 列的 `AppData` 問題是 Windows 專用的。
+  - **usmap 與反射標頭檔**：P7 尚未進行，目前沒有這些檔案。指令要能讀取放好的檔案；缺少時，只把需要它們的步驟標為略過並給出指引，不讓整個指令失敗。
+  - **環境變數與 CLI 選項名稱**：由本工單決定，寫進 `tools/PalworldExtractor/README.md`。
+  - **舊 `.cache/` 歸檔**：macOS 上沒有舊的 `.cache/`。這一項改為確認並記錄這件事即可；Windows 那台的舊快取由維護者自行處理。
