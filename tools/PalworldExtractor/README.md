@@ -75,7 +75,7 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- unpack
     "rawFiles": ["Pal/Config/DefaultGame.ini"]                          // 含副檔名的原始檔
   },
   "client": {
-    "textures": ["Pal/Content/Pal/Texture/PalIcon/Normal/*"],
+    "textures": ["Pal/Content/Pal/Texture/PalIcon/Normal/**"],
     "packagesWithUsmap": ["Pal/Content/Pal/DataTable/**/DT_PalMonsterParameter"]
   },
   "decompile": {

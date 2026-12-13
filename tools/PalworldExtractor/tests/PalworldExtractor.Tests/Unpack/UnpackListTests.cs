@@ -82,9 +82,29 @@ public sealed class UnpackListTests
 
         Assert.Contains(list.Server.Packages, p => p.EndsWith("DT_PalMonsterParameter", StringComparison.Ordinal));
         Assert.Contains("Pal/Config/DefaultGame.ini", list.Server.RawFiles);
-        Assert.Contains("Pal/Content/Pal/Texture/PalIcon/Normal/*", list.Client.Textures);
         Assert.NotEmpty(list.Client.PackagesWithUsmap);
         Assert.Contains(list.Decompile.Functions, f => f.Address == "0x142D1ACF0");
+    }
+
+    // 實機冒煙（1.0.5.102999）確認的實際位置：清單必須涵蓋。
+    [Theory]
+    [InlineData("server", "Pal/Content/Pal/Blueprint/RaidBoss/DT_PalRaidBoss")]
+    [InlineData("server", "Pal/Content/Pal/DataTable/Text/DT_PalNameText_Common")]
+    [InlineData("server", "Pal/Content/L10N/zh-Hant/Pal/DataTable/Text/DT_PalNameText_Common")]
+    [InlineData("client", "Pal/Content/Pal/Texture/PalIcon/Normal/T_SheepBall_icon_normal")]
+    [InlineData("client", "Pal/Content/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_icon_normal")]
+    public void ShippedList_CoversPathsConfirmedOnRealGameFiles(string section, string path)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "unpack-list.json")))
+        {
+            dir = dir.Parent;
+        }
+
+        var list = UnpackListParser.Load(Path.Combine(dir!.FullName, "unpack-list.json"));
+        var patterns = section == "server" ? list.Server.Packages : list.Client.Textures;
+
+        Assert.Contains(patterns, p => new PathPattern(p).IsMatch(path));
     }
 
     [Fact]
