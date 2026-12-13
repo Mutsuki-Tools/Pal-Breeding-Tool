@@ -1,0 +1,6 @@
+{
+  "$comment": "複製成 game-paths.local.json（不進版控）後填入本機路徑。三個資料夾一律只讀。未設定的項目預設為 .game/client/Palworld、.game/server/PalServer、.game/client/PalworldModUploader。",
+  "palworld": "/Volumes/PalworldShare/Palworld",
+  "palServer": "/Volumes/PalworldShare/PalServer",
+  "palworldModUploader": "/Volumes/PalworldShare/PalworldModUploader"
+}

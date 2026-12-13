@@ -19,11 +19,12 @@ Status: needs-triage
 | 階段 | 工單 | 產出 |
 | --- | --- | --- |
 | 1 | 01 可行性評估（**閘門**） | 研究報告：Windows 版用戶端與伺服器能否取代現行三個來源；不通過就停下來重新討論 |
-| 2 | 02 第一手檔案拆包指令 | 以單一 CLI 指令把 `.game/` 拆成第一手檔案，輸出到 `.cache/` |
+| 2 | 02 第一手檔案拆包指令 | 以單一 CLI 指令把設定的遊戲路徑拆成第一手檔案，輸出到 `.cache/` |
 | 3 | 03 資料解讀指令 | 以單一 CLI 指令把第一手檔案解讀成 app 需要的資料與縮圖，輸出到 `data/` |
 | 4 | 04 機制規則原型 | 把虛擬碼中可用的規則寫成可驗證的原型程式碼，放在 `tools/` |
 | 5 | 05 研究報告重構 | 依原型與第一手證據，對既有研究解惑、糾錯、補充，系統性重構 `docs/research/` |
 | 6 | 06 藍圖審查 | 依新研究對 `new_spec_scratch.md` 解惑、糾錯與改良 |
+| — | 07 Windows 移植確認 | 維護者在 Windows 上跑一次拆包、解讀與原型測試，回報平台問題 |
 
 ## User Stories
 
@@ -40,24 +41,45 @@ Status: needs-triage
 11. As a 專案維護者, I want 研究報告依第一手證據重構，標出哪些舊結論被證實、更正或推翻, so that 我知道藍圖哪些地方需要跟著改。
 12. As a 專案維護者, I want 最後依新研究審查 app 藍圖, so that 開發前的設計建立在已驗證的機制上。
 13. As a 專案維護者, I want 每個階段都有工單追蹤狀態與驗收條件, so that 進度與目標一目了然。
+14. As a 專案維護者, I want 分別設定 `Palworld`、`PalServer`、`PalworldModUploader` 三個資料夾的唯讀路徑, so that 我可以直接讀網路共享上的遊戲檔案，不必把 40 多 GB 複製進專案。
+15. As a 專案維護者, I want 在 macOS 上開發與驗收，最後再到 Windows 上確認一次, so that 我能用主要的開發機工作，同時保證工具在 Windows 上也能用。
 
 ## Implementation Decisions
 
 ### 輸入與輸出
 
-- **輸入**（唯讀，絕不寫入）：
-  - `.game/client/Palworld/`：Steam 版遊戲本體（`Pal-Windows.pak` 約 37GB；`Palworld-Win64-Shipping.exe` 約 154MB；**沒有附除錯符號檔**，建置清單中列有 `.pdb` 但未發行）。
-  - `.game/server/PalServer/`：Windows 版專用伺服器（`Pal-WindowsServer.pak` 約 4.9GB；`PalServer-Win64-Shipping.exe` 約 146MB）。
-  - `.game/client/PalworldModUploader/`：只參考它的說明文件（官方模組載入器支援 UE4SS、Lua、PalSchema、LogicMods、Paks）。
+- **輸入**（唯讀，絕不寫入）：三個資料夾，路徑都可以設定（見下一節「遊戲檔案路徑設定」）：
+  - **`Palworld`**：Steam 版遊戲本體（`Pal-Windows.pak` 約 37GB；`Palworld-Win64-Shipping.exe` 約 154MB；**沒有附除錯符號檔**，建置清單中列有 `.pdb` 但未發行）。
+  - **`PalServer`**：Windows 版專用伺服器（`Pal-WindowsServer.pak` 約 4.9GB；`PalServer-Win64-Shipping.exe` 約 146MB）。
+  - **`PalworldModUploader`**：只參考它的說明文件（官方模組載入器支援 UE4SS、Lua、PalSchema、LogicMods、Paks）。
 - **第一手檔案**（`.cache/`，不進版控）：直接從遊戲檔案取得、尚未依 app 需求解讀的產出。包括資料表與文字表的原始匯出、貼圖原圖、結構對照檔（usmap）、反射標頭檔、選定函式的虛擬碼、反組譯專案，以及記錄來源版本與雜湊的清單檔。
 - **解讀後資料**（`data/`，進版控）：app 直接讀取的帕魯、道具資料與縮圖。格式限 CSV、JSON、PNG、JPG、WebP，可附 Markdown 說明檔。
 - 兩個指令都要記錄遊戲建置版本（Build ID 或執行檔雜湊）；用戶端與伺服器版本不一致時拒絕執行。
 
+### 遊戲檔案路徑設定
+
+維護者以網路共享掛載遊戲資料夾（例如 macOS 上的 `/Volumes/<共享名稱>/Palworld`），不再要求複製到 `.game/`。
+
+- 三個路徑各自設定，來源優先順序：**CLI 選項 > 環境變數 > 本機設定檔 > 預設值**。
+  - 本機設定檔：倉庫根目錄的 `game-paths.local.json`（不進版控）；倉庫另附 `game-paths.example.json` 範本。
+  - 環境變數與 CLI 選項的名稱由工單 02 定案。
+  - 預設值：`.game/client/Palworld`、`.game/server/PalServer`、`.game/client/PalworldModUploader`（沿用舊配置，讓已複製到本機的人不必設定）。
+- 啟動時檢查每個路徑：不存在、或缺少必要檔案時，指出是哪一個、目前從哪個來源取得、要怎麼設定。
+- 一律以唯讀方式開檔；建議維護者把共享掛載成唯讀。
+- 網路共享讀取慢，快取判斷不可每次讀完整個檔案：先比對「檔案大小＋修改時間＋pak 內的版本」這組指紋，指紋改變時才計算完整 SHA-256 並寫入清單檔。
+- 反組譯前先把執行檔複製到 `.cache/`，反組譯專案也放在 `.cache/`，不在共享上分析。
+
+### 開發平台
+
+- **macOS 為主要開發環境**，Windows 也必須能執行。程式不得寫死路徑分隔符、磁碟代號或大小寫；外部工具（JDK、Ghidra、原生函式庫）依平台解析。
+- **TDD 與驗收在 macOS 上完成即可**。全部工單完成後，由維護者在 Windows 上實際執行一次，確認沒有平台問題（工單 07）。
+- **只能在 Windows 上做的事**：遊戲與專用伺服器只能在 Windows 上執行，所以 UE4SS 匯出 usmap、反射標頭檔，以及以 Lua 在遊戲內實測，都由維護者在 Windows 電腦上操作，再把產出放進 macOS 端 `.cache/` 中指定的位置。工具只讀取這些產出，不負責執行遊戲。
+
 ### 工具
 
-- 延用 `tools/PalworldExtractor` 的 C#／.NET 與 CUE4Parse，改良或取代由工單 02、03 決定。
-- 反組譯以 Ghidra 無介面模式（headless）加腳本執行，需要 JDK（本機已有 JDK 21），Ghidra 本身尚未安裝。
-- UE4SS 透過**官方模組載入器與 Steam 工作坊**取得，由維護者本人訂閱並啟用，用於匯出 usmap 與反射標頭檔，必要時以 Lua 在遊戲內呼叫函式驗證規則。只在單人離線模式下使用。
+- 延用 `tools/PalworldExtractor` 的 C#／.NET 與 CUE4Parse，改良或取代由工單 02、03 決定。原生解壓縮函式庫（Oodle、zlib）已依平台下載（含 macOS arm64／x64），需在 macOS 上實際驗證。
+- 反組譯以 Ghidra 12.2 無介面模式（headless）加腳本執行，需要 JDK 25。外部工具放在 `.extractor/`（不進版控），macOS 與 Windows 各自安裝。IDA Pro 只有 Windows 授權，不列入路線。
+- UE4SS 透過**官方模組載入器與 Steam 工作坊**取得，由維護者本人訂閱並啟用，用於匯出 usmap 與反射標頭檔，必要時以 Lua 在遊戲內呼叫函式驗證規則。只在單人離線模式或專用伺服器的複本上使用。
 - 不從非官方來源下載可執行檔；需要下載任何工具時，先向維護者說明檔名、來源與大小並取得同意。
 
 ### 階段之間的規則
@@ -72,14 +94,16 @@ Status: needs-triage
 
 ### 著作權與版控（D21）
 
-- 遊戲檔案、拆包原始產出、虛擬碼與反組譯專案**一律不進版控**（`.game/`、`.cache/` 已排除）。
+- 遊戲檔案、拆包原始產出、虛擬碼與反組譯專案**一律不進版控**（`.game/`、`.cache/`、`game-paths.local.json` 已排除）。
 - 研究報告可以引用函式名稱、位址、常數，並用文字或公式重述邏輯；不貼整段虛擬碼。
 - `data/` 中的遊戲圖示隨發行包散布；應用程式的版權聲明註明遊戲圖示、名稱與機制公式等著作權屬於 Pocketpair。
 
 ## Testing Decisions
 
 - **好的測試**只看對外行為：給定輸入檔案，檢查產出的檔案、欄位與數值；不鎖定內部實作。
-- **工單 02、03**：以 CLI 指令為主要測試接縫。離線測試使用小型夾具（fixture）；實機冒煙測試對 `.game/` 跑一次，並與舊資料逐欄比對，差異逐條解釋。延用既有測試專案的先例（`tools/PalworldExtractor/tests`）。
+- **工單 02、03**：以 CLI 指令為主要測試接縫。離線測試使用小型夾具（fixture），測試不依賴遊戲檔案是否存在；實機冒煙測試在 macOS 上對設定的遊戲路徑跑一次，並與舊資料逐欄比對，差異逐條解釋。延用既有測試專案的先例（`tools/PalworldExtractor/tests`）。
+- **路徑設定**：優先順序、缺路徑時的錯誤訊息、指紋與快取判斷，都以離線夾具測試。
+- **跨平台**：測試在 macOS 上全綠即算驗收；Windows 的確認留給工單 07。
 - **工單 04**：每條規則一組測試。預期值的來源優先順序：遊戲內實測 > 虛擬碼推導 > 既有黃金基準（PalCalc）。測試名稱或註解標明證據來源與遊戲版本。
 - **工單 01、05、06** 是研究與審查，驗收看報告是否逐項回答工單列出的問題。
 
@@ -88,7 +112,8 @@ Status: needs-triage
 - 開發「帕魯配種世界線」app 本體（`app/`）。
 - 主動技能相關資料的解讀與規則（D12；拆包時可以順帶匯出，但不解讀）。
 - 修改遊戲檔案、製作或發布模組、連線到多人伺服器。
-- macOS 與 Linux 上的拆包流程：遊戲本體只有 Windows 版，本階段只要求在 Windows 上執行。
+- 在 macOS 上執行遊戲或專用伺服器（例如透過 Wine）。
+- Linux 上的執行：不刻意阻擋，但不驗收。
 
 ## Further Notes
 

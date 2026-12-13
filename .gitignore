@@ -5,6 +5,7 @@
 # === 歷史文件與遊戲本體（僅存本機，不進版控） ===
 .archive/
 .game/
+game-paths.local.json
 
 # === 第三方拆包與反組譯工具（NuGet 套件、原生壓縮庫、Ghidra、IDA Pro 等；僅存本機，不進版控） ===
 .extractor/

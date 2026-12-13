@@ -11,7 +11,14 @@
 ## 本機專用資料夾（不進版控）
 
 - `.archive/`：已過時或被取代的規劃與研究資料，**不是現行規格**，不得當作設計依據；歸檔紀錄見 `.archive/README.md`。
-- `.game/`：拆包與反組譯研究用的遊戲本體（`client/`）與 Windows 版專用伺服器（`server/`），只讀不寫。
+- 遊戲檔案（`Palworld`、`PalServer`、`PalworldModUploader` 三個資料夾）：路徑由根目錄 `game-paths.local.json` 設定（範本 `game-paths.example.json`），通常是網路共享的掛載點，一律只讀不寫。未設定時預設讀 `.game/client/`、`.game/server/`。
+
+## 開發平台
+
+- **macOS 為主要開發環境**，Windows 也必須能執行；TDD 與驗收在 macOS 上完成即可，最後由維護者在 Windows 上確認。
+- 程式不得寫死路徑分隔符、磁碟代號或大小寫；外部工具依平台解析。
+- 遊戲本體與專用伺服器只能在 Windows 上執行：UE4SS 匯出與遊戲內實測由維護者在 Windows 電腦上操作。
+- 從 Windows 遷移到 macOS 的步驟見 `docs/agents/macos-migration.md`。
 - `.extractor/`：非自行開發的拆包與反組譯工具（`nuget/packages/` 為 `tools/PalworldExtractor` 的 NuGet 套件、`native/` 為 Oodle 等原生函式庫，以及維護者放置的 Ghidra、IDA Pro）。自行開發的程式放 `tools/`，產出放 `.cache/`。
 
 ## Agent skills
