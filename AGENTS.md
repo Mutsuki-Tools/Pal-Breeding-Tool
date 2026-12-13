@@ -15,7 +15,7 @@
 
 ## 開發平台
 
-- **macOS 為主要開發環境**，Windows 也必須能執行；TDD 與驗收在 macOS 上完成即可，最後由維護者在 Windows 上確認。
+- **macOS 為主要開發環境**，Windows 也必須能執行；TDD 與驗收在 macOS 上完成即可。Windows 上的實機確認只針對完成的 GUI app，由維護者操作；拆包與研究工具不另做 Windows 確認。
 - 程式不得寫死路徑分隔符、磁碟代號或大小寫；外部工具依平台解析。
 - 遊戲本體與專用伺服器只能在 Windows 上執行：UE4SS 匯出與遊戲內實測由維護者在 Windows 電腦上操作。
 - 從 Windows 遷移到 macOS 的步驟見 `docs/agents/macos-migration.md`。

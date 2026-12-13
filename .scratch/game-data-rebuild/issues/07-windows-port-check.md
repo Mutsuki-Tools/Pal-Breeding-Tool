@@ -1,4 +1,4 @@
-Status: ready-for-human
+Status: wontfix
 Type: task
 
 # 07: Windows 移植確認
@@ -20,3 +20,5 @@ Type: task
 - [ ] 平台問題都已修正，或記為已知限制
 
 ## Comments
+
+- **2026-12-14（維護者決定）**：不做。Windows 上的實機確認只針對完成的 GUI app（藍圖 §12 的打包與實機驗收），資料線的拆包、解讀指令與原型測試在 macOS 上驗收即可，不另做 Windows 移植確認。程式仍遵守 `AGENTS.md`「開發平台」的跨平台寫法。

@@ -1,6 +1,6 @@
 # 從 Windows 遷移到 macOS
 
-本專案改以 macOS 為主要開發環境（`AGENTS.md`「開發平台」）。這份指南說明：在 Windows 上 push 之後，如何在 macOS 上 clone 並復原到可以繼續工作的狀態。反向（日後回 Windows 確認，工單 `.scratch/game-data-rebuild/issues/07-windows-port-check.md`）時步驟相同，只是工具改裝 Windows 版。
+本專案改以 macOS 為主要開發環境（`AGENTS.md`「開發平台」）。這份指南說明：在 Windows 上 push 之後，如何在 macOS 上 clone 並復原到可以繼續工作的狀態。反向（日後 GUI app 完成、回 Windows 做實機確認）時步驟相同，只是工具改裝 Windows 版。
 
 ## 哪些東西會跟著 git 走、哪些不會
 
@@ -44,11 +44,22 @@
 | Xcode Command Line Tools | git 與編譯工具 | `xcode-select --install` |
 | Homebrew | 安裝下列工具 | 官網 brew.sh 的安裝指令 |
 | Git LFS | 取得帕魯頭像等二進位資產 | `brew install git-lfs`，再執行 `git lfs install` |
-| .NET SDK 9 | 拆包工具（`net9.0`） | `brew install --cask dotnet-sdk`，或微軟官網的 macOS 安裝檔；以 `dotnet --list-sdks` 確認有 9.x |
-| JDK 25 | Ghidra 需要 | Eclipse Temurin 25（adoptium.net）的 macOS 安裝檔，或 `brew install --cask temurin@25` |
-| Ghidra 12.2 | 反組譯（工單 02 起） | 從 GitHub `NationalSecurityAgency/ghidra` 的 `Ghidra_12.2_build` 發布頁下載 zip，核對 SHA-256，解壓到 `<專案>/.extractor/ghidra_12.2_PUBLIC`。第一次執行若被系統擋下，對該資料夾執行 `xattr -dr com.apple.quarantine .extractor/ghidra_12.2_PUBLIC` |
+| .NET SDK 9 | 拆包工具（`net9.0`） | `brew install dotnet@9`，再設定環境變數（見表後說明）；以 `dotnet --list-sdks` 確認有 9.x。不要用 `dotnet-sdk` cask：它裝的是最新版（目前 11.x），不含 9.0 runtime，`net9.0` 的測試要另裝 runtime 才能執行 |
+| JDK 25 | Ghidra 需要 | `brew install openjdk@25`，不需要管理員密碼。`temurin@25` cask 是 .pkg 安裝檔，要輸入管理員密碼，也可以用 |
+| Ghidra 12.2 | 反組譯（工單 02 起） | 從 GitHub `NationalSecurityAgency/ghidra` 的 `Ghidra_12.2_build` 發布頁下載 zip，核對 SHA-256，解壓到 `<專案>/.extractor/ghidra_12.2_PUBLIC`。用瀏覽器下載的 zip 會帶隔離標記，第一次執行若被系統擋下，對該資料夾執行 `xattr -dr com.apple.quarantine .extractor/ghidra_12.2_PUBLIC`；用 `curl` 下載則不會 |
 | Python 3 | 工單 04 的規則原型 | macOS 內建或 `brew install python` |
 | Claude Code | 繼續開發 | 依官方文件安裝 |
+
+`dotnet@9` 與 `openjdk@25` 都是 keg-only，Homebrew 不會把它們加進 PATH：
+
+- .NET：在 `~/.zprofile` 加入下列兩行，重開終端機後生效。
+
+  ```sh
+  export DOTNET_ROOT="/opt/homebrew/opt/dotnet@9/libexec"
+  export PATH="/opt/homebrew/opt/dotnet@9/bin:$PATH"
+  ```
+
+- JDK：不必加進 PATH。執行 Ghidra 無介面模式（`support/analyzeHeadless`）前設定 `JAVA_HOME=/opt/homebrew/opt/openjdk@25`；第一次開圖形介面（`ghidraRun`）時，它會詢問 JDK 路徑，填同一個位置。
 
 app 本體（Rust、Node）要等藍圖定案後才開始，現在不用裝。
 
@@ -82,7 +93,7 @@ app 本體（Rust、Node）要等藍圖定案後才開始，現在不用裝。
    }
    ```
 
-2. 若在第 1 步帶了 `.claude/memory/`，放回同一位置。現有兩筆記憶（Ghidra、IDA 從 Claude 桌面 app 以無介面模式執行的設定）是 **Windows 專用**，在 macOS 上不適用，但日後工單 07 回 Windows 時用得到，建議保留。
+2. 若在第 1 步帶了 `.claude/memory/`，放回同一位置。現有兩筆記憶（Ghidra、IDA 從 Claude 桌面 app 以無介面模式執行的設定）是 **Windows 專用**，在 macOS 上不適用，但日後回 Windows 時用得到，建議保留。
 3. 在 Claude Code 中安裝外掛 `mattpocock-skills`（`CLAUDE.md` 提到的技能來源）。
 
 ## 6. 驗證環境

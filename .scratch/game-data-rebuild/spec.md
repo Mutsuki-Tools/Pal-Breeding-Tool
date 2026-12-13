@@ -24,7 +24,6 @@ Status: needs-triage
 | 4 | 04 機制規則原型 | 把虛擬碼中可用的規則寫成可驗證的原型程式碼，放在 `tools/` |
 | 5 | 05 研究報告重構 | 依原型與第一手證據，對既有研究解惑、糾錯、補充，系統性重構 `docs/research/` |
 | 6 | 06 藍圖審查 | 依新研究對 `new_spec_scratch.md` 解惑、糾錯與改良 |
-| — | 07 Windows 移植確認 | 維護者在 Windows 上跑一次拆包、解讀與原型測試，回報平台問題 |
 
 ## User Stories
 
@@ -42,7 +41,7 @@ Status: needs-triage
 12. As a 專案維護者, I want 最後依新研究審查 app 藍圖, so that 開發前的設計建立在已驗證的機制上。
 13. As a 專案維護者, I want 每個階段都有工單追蹤狀態與驗收條件, so that 進度與目標一目了然。
 14. As a 專案維護者, I want 分別設定 `Palworld`、`PalServer`、`PalworldModUploader` 三個資料夾的唯讀路徑, so that 我可以直接讀網路共享上的遊戲檔案，不必把 40 多 GB 複製進專案。
-15. As a 專案維護者, I want 在 macOS 上開發與驗收，最後再到 Windows 上確認一次, so that 我能用主要的開發機工作，同時保證工具在 Windows 上也能用。
+15. As a 專案維護者, I want 在 macOS 上開發與驗收這條資料線, so that 我能用主要的開發機工作；Windows 上的實機確認留到 GUI app 完成後一次做。
 
 ## Implementation Decisions
 
@@ -72,7 +71,7 @@ Status: needs-triage
 ### 開發平台
 
 - **macOS 為主要開發環境**，Windows 也必須能執行。程式不得寫死路徑分隔符、磁碟代號或大小寫；外部工具（JDK、Ghidra、原生函式庫）依平台解析。
-- **TDD 與驗收在 macOS 上完成即可**。全部工單完成後，由維護者在 Windows 上實際執行一次，確認沒有平台問題（工單 07）。
+- **TDD 與驗收在 macOS 上完成即可**。本規格的工具不另做 Windows 移植確認；Windows 上的實機確認只針對完成的 GUI app（藍圖 §12 的打包與實機驗收）。
 - **只能在 Windows 上做的事**：遊戲與專用伺服器只能在 Windows 上執行，所以 UE4SS 匯出 usmap、反射標頭檔，以及以 Lua 在遊戲內實測，都由維護者在 Windows 電腦上操作，再把產出放進 macOS 端 `.cache/` 中指定的位置。工具只讀取這些產出，不負責執行遊戲。
 
 ### 工具
@@ -103,7 +102,7 @@ Status: needs-triage
 - **好的測試**只看對外行為：給定輸入檔案，檢查產出的檔案、欄位與數值；不鎖定內部實作。
 - **工單 02、03**：以 CLI 指令為主要測試接縫。離線測試使用小型夾具（fixture），測試不依賴遊戲檔案是否存在；實機冒煙測試在 macOS 上對設定的遊戲路徑跑一次，並與舊資料逐欄比對，差異逐條解釋。延用既有測試專案的先例（`tools/PalworldExtractor/tests`）。
 - **路徑設定**：優先順序、缺路徑時的錯誤訊息、指紋與快取判斷，都以離線夾具測試。
-- **跨平台**：測試在 macOS 上全綠即算驗收；Windows 的確認留給工單 07。
+- **跨平台**：測試在 macOS 上全綠即算驗收，不另做 Windows 確認。
 - **工單 04**：每條規則一組測試。預期值的來源優先順序：遊戲內實測 > 虛擬碼推導 > 既有黃金基準（PalCalc）。測試名稱或註解標明證據來源與遊戲版本。
 - **工單 01、05、06** 是研究與審查，驗收看報告是否逐項回答工單列出的問題。
 
