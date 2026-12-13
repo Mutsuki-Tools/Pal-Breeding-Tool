@@ -599,7 +599,8 @@ public sealed class CoreDataExtractorTests
         Assert.Contains("first_defeat_reward", itemsById["BossDefeatReward_Anubis"].Categories);
         Assert.Contains("field_boss", anubis.Acquisition.Sources);
         Assert.Contains("breeding_standard", anubis.Acquisition.Sources);
-        Assert.Contains("breeding_mutation", anubis.Acquisition.Sources);
+        // 夾具只有 8 隻帕魯，沒有任何親代對的突變目標落在 1120–1150（最近者為阿努比斯的範圍），所以配不出來
+        Assert.DoesNotContain("breeding_mutation", anubis.Acquisition.Sources);
         Assert.DoesNotContain("breeding_only", anubis.Acquisition.Sources);
         Assert.Equal(47, anubis.Acquisition.WildLevelMin);
         Assert.Equal(47, anubis.Acquisition.WildLevelMax);
@@ -848,7 +849,8 @@ public sealed class CoreDataExtractorTests
         (string Locale, string RowKey, string Value)? overridePalNameValueInLocale = null,
         (string PalId, string OverrideNameTextId)? palOverrideName = null,
         (string PassiveId, string OverrideNameTextId, string OverrideSummaryTextId)? passiveOverrides = null,
-        string? extraLocale = null)
+        string? extraLocale = null,
+        Action<FixtureTables>? customize = null)
     {
         var monsters = new Dictionary<string, IReadOnlyDictionary<string, object?>>(StringComparer.Ordinal)
         {
@@ -1410,6 +1412,17 @@ public sealed class CoreDataExtractorTests
                 ["LevelMax"] = 25,
             },
         };
+
+
+        if (customize is not null)
+        {
+            var fixtureTables = new FixtureTables(monsters, combiUnique, bpClasses);
+            customize(fixtureTables);
+            foreach (var palId in fixtureTables.Monsters.Keys.Where(k => !partnerSkillParam.ContainsKey(k)))
+            {
+                partnerSkillParam[palId] = PartnerSkillParamRow();
+            }
+        }
 
         var tables = new Dictionary<string, TableReadResult>(StringComparer.OrdinalIgnoreCase)
         {
@@ -2177,6 +2190,21 @@ public sealed class CoreDataExtractorTests
         {
             ["CommonDefineData"] = WorkSpeedEntry(speeds),
         };
+
+    /// <summary>讓個別測試在共用夾具上增刪列；三張表都是可變的。</summary>
+    internal sealed record FixtureTables(
+        Dictionary<string, IReadOnlyDictionary<string, object?>> Monsters,
+        Dictionary<string, IReadOnlyDictionary<string, object?>> CombiUnique,
+        Dictionary<string, IReadOnlyDictionary<string, object?>> BpClasses);
+
+    internal static Dictionary<string, object?> FixtureMonsterRow(string tribe, int combiRank, int priority, bool ignoreCombi = false) =>
+        MonsterRow(tribe, isPal: true, zukan: 1, combiRank: combiRank, priority: priority, ignoreCombi: ignoreCombi);
+
+    internal static Dictionary<string, object?> FixtureComboRow(string parentTribeA, string parentTribeB, string child) =>
+        ComboRow($"EPalTribeID::{parentTribeA}", "EPalGenderType::None", $"EPalTribeID::{parentTribeB}", "EPalGenderType::None", child);
+
+    internal static Dictionary<string, object?> FixtureBpClassRow(string palId) =>
+        new() { ["BPClass"] = $"/Game/Pal/Blueprint/Character/Monster/PalActorBP/{palId}/BP_{palId}.BP_{palId}_C" };
 
     internal sealed class InMemoryArchiveReader(
         IReadOnlyList<string> mountedFiles,

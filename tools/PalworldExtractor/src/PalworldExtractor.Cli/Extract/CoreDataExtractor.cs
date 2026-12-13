@@ -171,7 +171,14 @@ public sealed class CoreDataExtractor(
                 var ignoreCombi = GetBool(row.Fields, "IgnoreCombi");
                 var isBreedable = combiRank > 0 && combiRank < 9999;
                 var isStandardBreedable = isBreedable && !ignoreCombi && !uniqueOnlyChildren.Contains(row.RowKey);
-                return new PalBreedingCapability(row.RowKey, combiRank, ignoreCombi, isBreedable, isStandardBreedable);
+                return new PalBreedingCapability(
+                    row.RowKey,
+                    combiRank,
+                    ignoreCombi,
+                    isBreedable,
+                    isStandardBreedable,
+                    GetInt(row.Fields, "CombiDuplicatePriority"),
+                    row.InternalIndex);
             })
             .ToList();
         var capabilityByPalId = breedingCapabilities.ToDictionary(c => c.Id, StringComparer.Ordinal);
@@ -197,6 +204,7 @@ public sealed class CoreDataExtractor(
             mountedSet,
             breedingCapabilities,
             uniqueCombos,
+            mutationRules,
             acquisitionTables,
             notes);
 

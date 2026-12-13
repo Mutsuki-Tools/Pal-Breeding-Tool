@@ -8,7 +8,9 @@ internal sealed record PalBreedingCapability(
     int CombiRank,
     bool IgnoreCombi,
     bool IsBreedable,
-    bool IsStandardBreedable);
+    bool IsStandardBreedable,
+    int CombiDuplicatePriority = 0,
+    int InternalIndex = 0);
 
 internal sealed record PalAcquisitionTables(
     IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>> MonsterRows,
@@ -91,6 +93,7 @@ internal static class PalAcquisitionExtractor
         IReadOnlySet<string> mountedSet,
         IReadOnlyList<PalBreedingCapability> playablePals,
         IReadOnlyList<UniqueBreedingCombo> uniqueCombos,
+        MutationRules mutationRules,
         PalAcquisitionTables tables,
         List<string> notes)
     {
@@ -112,7 +115,8 @@ internal static class PalAcquisitionExtractor
                 $"帕魯取得方式 (acquisition) 已整合隕石／空投事件表 (DT_SupplyIncident_Pal_*) 與場景專屬可捕獲頭目定義（補充 {levelPlacedBossCount} 隻地圖配置頭目之 field_boss 標籤），並對 DT_PaldexDistributionData 僅擷取日夜分布布林標記而不輸出 3D 座標。");
         }
 
-        return BuildFinalAcquisitions(acc, playablePals, uniqueCombos);
+        var reachability = BreedingReachability.Compute(playablePals, uniqueCombos, mutationRules);
+        return BuildFinalAcquisitions(acc, playablePals, uniqueCombos, reachability);
     }
 
     private static void CollectPaldexDistribution(
@@ -484,11 +488,13 @@ internal static class PalAcquisitionExtractor
     private static IReadOnlyDictionary<string, PalAcquisition> BuildFinalAcquisitions(
         AcquisitionAccumulator acc,
         IReadOnlyList<PalBreedingCapability> playablePals,
-        IReadOnlyList<UniqueBreedingCombo> uniqueCombos)
+        IReadOnlyList<UniqueBreedingCombo> uniqueCombos,
+        BreedingReachability.Result reachability)
     {
+        // 子代等於任一親代的列（同種列、貝菈諾娃 × 貝菈露潔 → 貝菈諾娃等）不算「可由配種取得」。
         var crossSpeciesUniqueChildren = uniqueCombos
-            .Where(c => !(c.ParentA.Equals(c.Child, StringComparison.OrdinalIgnoreCase) &&
-                          c.ParentB.Equals(c.Child, StringComparison.OrdinalIgnoreCase)))
+            .Where(c => !c.ParentA.Equals(c.Child, StringComparison.OrdinalIgnoreCase) &&
+                        !c.ParentB.Equals(c.Child, StringComparison.OrdinalIgnoreCase))
             .Select(c => c.Child)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
@@ -496,7 +502,7 @@ internal static class PalAcquisitionExtractor
         foreach (var pal in playablePals)
         {
             var tagSet = acc.SourcesByPal[pal.Id];
-            if (pal.IsStandardBreedable)
+            if (reachability.Standard.Contains(pal.Id))
             {
                 tagSet.Add("breeding_standard");
             }
@@ -506,7 +512,7 @@ internal static class PalAcquisitionExtractor
                 tagSet.Add("breeding_unique");
             }
 
-            if (pal.IsBreedable && !pal.IgnoreCombi)
+            if (reachability.Mutation.Contains(pal.Id))
             {
                 tagSet.Add("breeding_mutation");
             }
