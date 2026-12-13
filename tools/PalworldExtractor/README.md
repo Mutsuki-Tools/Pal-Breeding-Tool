@@ -109,7 +109,24 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- unpack
 
 ### 原生函式庫（Oodle）
 
-pak 使用 Oodle 壓縮。第一次讀 pak 時，若 `.extractor/native/` 沒有經驗證的 Oodle 函式庫，會從 GitHub `WorkingRobot/OodleUE` 發布版 `2026-06-04-1357` 下載對應平台的壓縮檔，並核對程式中寫死的 SHA-256（`Probe/NativeCompressionBootstrap.cs`）。不符就拒絕載入、不寫入任何檔案。解出的函式庫旁會寫 `*.verified.json`，之後檔案雜湊吻合才沿用。
+pak 使用 Oodle 壓縮，第一次讀 pak 時自動準備 Oodle，放在 `.extractor/native/`。來源一律是 GitHub `WorkingRobot/OodleUE` 的 tag `2026-06-04-1357`，並核對程式中寫死的 SHA-256，不符就拒絕、不寫入任何檔案。準備好的函式庫旁會寫 `*.verified.json`，之後函式庫雜湊與紀錄吻合才沿用，否則重做。
+
+**macOS：在本機從原始碼編譯**（`Probe/OodleSourceBuilder.cs`）。OodleUE 的發布版沒有 macOS 建置（`clang-*-release.zip` 是 Linux ELF），維護者 2026-12-14 決定改為本機編譯：
+
+1. 從該 tag 下載兩個檔案並核對 SHA-256：
+   - `Engine/Source/Runtime/OodleDataCompression/Sdks/2.9.16/src/oodle2_src_for_unreal_data_2.9.16.zip`（Oodle Data 原始碼，約 0.9 MB）
+   - `build/data.patch`（上游建置用的修補檔）
+
+   不下載整個倉庫：倉庫壓縮檔超過 1 GB，而且內含官方預先編好的二進位檔。
+2. 解壓到 `.extractor/native/oodle-src/2026-06-04-1357/`，以 `git apply` 套用修補檔。
+3. 用 Xcode 命令列工具的 `clang`／`clang++` 編譯 `oodle2/base/`、`oodle2/core/` 頂層的 `.c`、`.cpp`（C++20，`-DOODLE_BUILDING_DLL -DOODLE_BUILDING_DATA`，與上游 `build/data/Build.cmake` 相同）。
+   - Apple Silicon：`-arch arm64 -march=armv8.3-a+dotprod`
+   - Intel Mac：`-arch x86_64 -mavx2`（建置路徑已依平台解析，未實測）
+4. 連結成 `.extractor/native/liboodle-data-shared.dylib`。
+
+只需要 Xcode 命令列工具（`xcode-select --install`），不需要 cmake 或 Homebrew 套件。不使用上游的 CMake 建置檔，因為它會另外 clone `WorkingRobot/smake`。Apple Silicon 上第一次建置約 1 分鐘。
+
+**Windows、Linux：使用發布版二進位**（`Probe/NativeCompressionBootstrap.cs` 的 `OodleLibraryInstaller`）：`clang-cl-x64`、`msvc-arm64`、`gcc-x64`、`gcc-arm64` 四個 `*-release.zip`，各自核對固定的 SHA-256。
 
 zlib 不再自動下載（Palworld 的 pak 只用 None 與 Oodle）；若自行放了 zlib 原生庫就會載入。
 
@@ -336,7 +353,7 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify
 非自行開發的拆包與反組譯工具集中放在這裡，與快取（`.cache/`）和自行開發的程式（`tools/`）分開：
 
 - `.extractor/nuget/packages/`：本解決方案的 NuGet 套件（CUE4Parse、BCnEncoder.Net、SkiaSharp 與測試套件），由 `nuget.config` 的 `globalPackagesFolder` 指定。
-- `.extractor/native/`：Oodle 原生解壓縮函式庫（自動從 `WorkingRobot/OodleUE` 固定發布版下載並核對 SHA-256，見上文「原生函式庫」）；可用 `--tools-dir` 改指其他目錄。
+- `.extractor/native/`：Oodle 原生解壓縮函式庫（macOS 從核准原始碼本機編譯，其他平台用固定雜湊的發布版，見上文「原生函式庫」）；可用 `--tools-dir` 改指其他目錄。
 - 維護者自行放置的反組譯工具（例如 Ghidra、IDA Pro）也放在這裡。
 
 ### 正式發布輸出目錄（`data/palworld/`，納入版控）

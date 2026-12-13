@@ -35,19 +35,24 @@ public static class NativeCompressionBootstrap
 
         if (OodleHelper.Instance is null)
         {
-            var installer = new OodleLibraryInstaller(url =>
+            byte[] Download(string url)
             {
                 using var response = SharedHttpClient.GetAsync(url).GetAwaiter().GetResult();
                 response.EnsureSuccessStatusCode();
                 return response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
-            });
-            OodleHelper.Initialize(installer.Ensure(nativeLibCacheDir, currentPlatform));
+            }
+
+            // macOS 沒有發布版二進位，改在本機從核准的原始碼建置；其他平台用固定雜湊的發布版。
+            var libraryPath = OodleSourceBuilder.PlanFor(currentPlatform) is not null
+                ? new OodleSourceBuilder(Download, new ProcessCommandRunner()).Ensure(nativeLibCacheDir, currentPlatform)
+                : new OodleLibraryInstaller(Download).Ensure(nativeLibCacheDir, currentPlatform);
+            OodleHelper.Initialize(libraryPath);
         }
     }
 }
 
 /// <summary>
-/// 取得 Oodle 原生解壓縮函式庫：只從 GitHub <c>WorkingRobot/OodleUE</c> 的固定發布版下載，
+/// 取得 Oodle 原生解壓縮函式庫（Windows、Linux）：只從 GitHub <c>WorkingRobot/OodleUE</c> 的固定發布版下載，
 /// 並核對寫死的壓縮檔 SHA-256（取自發布頁，維護者已同意）；不符即拒絕，不寫入任何檔案。
 /// 解出的函式庫旁會寫一個驗證紀錄，之後只有紀錄與檔案雜湊都吻合才沿用，否則重新下載驗證。
 /// </summary>
@@ -57,8 +62,6 @@ public sealed class OodleLibraryInstaller(Func<string, byte[]> download, IReadOn
 
     public static IReadOnlyDictionary<string, string> PinnedZipSha256 { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        ["clang-arm64-release.zip"] = "04767c300934fe5466cb0bf221f05351890e63f3634b24ec9b2ecb243c2ce9c8",
-        ["clang-x64-release.zip"] = "6f1faacc3064c4db4e3cd772cd9ae6ef29d65df3f36744d59555e2b8b44bb3a4",
         ["clang-cl-x64-release.zip"] = "37f816a3e8f5a65a11f6defc8c28c0508287602767741ba4803c6a21a62a877b",
         ["msvc-arm64-release.zip"] = "dc6c93af3b8dc4d7a176d838487aa5d0f540aad94197e296d5adabad0b0a8e8e",
         ["gcc-x64-release.zip"] = "458c66945ea6124d4f6fcf64cec5601ab230f61f6677a6ecab6cca621a9d0e11",
@@ -156,9 +159,9 @@ public sealed class OodleLibraryInstaller(Func<string, byte[]> download, IReadOn
 
         if (platform.IsMacOs)
         {
-            return isArm64
-                ? ("clang-arm64-release.zip", ".dylib", "liboodle-data-shared.dylib")
-                : ("clang-x64-release.zip", ".dylib", "liboodle-data-shared.dylib");
+            // 發布版的 clang-* 壓縮檔是 Linux 建置，沒有 macOS 版本（2026-12-14 實測）。
+            throw new NativeLibraryVerificationException(
+                "OodleUE 發布版沒有 macOS 建置；macOS 改由 OodleSourceBuilder 從原始碼在本機編譯。");
         }
 
         if (platform.IsLinux)
