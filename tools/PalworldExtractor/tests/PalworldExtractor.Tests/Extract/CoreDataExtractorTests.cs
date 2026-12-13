@@ -114,7 +114,6 @@ public sealed class CoreDataExtractorTests
         var breeding = dataset.Breeding;
 
         // Rules from BP_PalGameSetting
-        Assert.True(breeding.Rules.SameSpeciesProducesSelf);
         Assert.Equal([3.0, 2.0, 1.0], breeding.Rules.TalentInheritWeights);
         Assert.Equal([4.0, 3.0, 2.0, 1.0], breeding.Rules.PassiveInheritWeights);
         Assert.Equal([4.0, 3.0, 2.0, 1.0], breeding.Rules.PassiveRandomAddWeights);
@@ -1414,9 +1413,10 @@ public sealed class CoreDataExtractorTests
         };
 
 
+        var localeTextOverrides = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         if (customize is not null)
         {
-            var fixtureTables = new FixtureTables(monsters, combiUnique, bpClasses);
+            var fixtureTables = new FixtureTables(monsters, combiUnique, bpClasses, partnerSkillParam, passiveSkills, localeTextOverrides);
             customize(fixtureTables);
             foreach (var palId in fixtureTables.Monsters.Keys.Where(k => !partnerSkillParam.ContainsKey(k)))
             {
@@ -1645,7 +1645,7 @@ public sealed class CoreDataExtractorTests
             ]),
         };
 
-        AddFixtureLocalizationTables(tables, items.Keys, omitLocale, omitPalNameKeyInLocale, overridePalNameValueInLocale, extraLocale);
+        AddFixtureLocalizationTables(tables, items.Keys, omitLocale, omitPalNameKeyInLocale, overridePalNameValueInLocale, extraLocale, localeTextOverrides);
 
         var textFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -1876,7 +1876,8 @@ public sealed class CoreDataExtractorTests
         string? omitLocale,
         (string Locale, string RowKey)? omitPalNameKeyInLocale = null,
         (string Locale, string RowKey, string Value)? overridePalNameValueInLocale = null,
-        string? extraLocale = null)
+        string? extraLocale = null,
+        IReadOnlyDictionary<string, Dictionary<string, string>>? localeTextOverrides = null)
     {
         var itemIdList = allItemIds.ToList();
         var descriptors = CoreSchemaConstants.DefaultLocaleDescriptors.ToList();
@@ -1893,7 +1894,21 @@ public sealed class CoreDataExtractorTests
                 continue;
             }
 
-            var rawTables = BuildFixtureLocaleRawTables(descriptor.Locale, itemIdList);
+            var rawTables = BuildFixtureLocaleRawTables(descriptor.Locale, itemIdList)
+                .ToDictionary(kv => kv.Key, kv => (IReadOnlyDictionary<string, string>)new Dictionary<string, string>(kv.Value, StringComparer.OrdinalIgnoreCase), StringComparer.OrdinalIgnoreCase);
+            foreach (var (overrideTable, overrideRows) in localeTextOverrides ?? new Dictionary<string, Dictionary<string, string>>())
+            {
+                var merged = rawTables.TryGetValue(overrideTable, out var existing)
+                    ? new Dictionary<string, string>(existing, StringComparer.OrdinalIgnoreCase)
+                    : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var (rowKey, text) in overrideRows)
+                {
+                    merged[rowKey] = text;
+                }
+
+                rawTables[overrideTable] = merged;
+            }
+
             foreach (var (tableName, entries) in rawTables)
             {
                 var rows = entries
@@ -2191,11 +2206,71 @@ public sealed class CoreDataExtractorTests
             ["CommonDefineData"] = WorkSpeedEntry(speeds),
         };
 
-    /// <summary>讓個別測試在共用夾具上增刪列；三張表都是可變的。</summary>
+    /// <summary>
+    /// 讓個別測試在共用夾具上增刪列；資料表都是可變的。
+    /// LocaleText 以文字表名稱為鍵，覆寫的列套用到每個語系。
+    /// </summary>
     internal sealed record FixtureTables(
         Dictionary<string, IReadOnlyDictionary<string, object?>> Monsters,
         Dictionary<string, IReadOnlyDictionary<string, object?>> CombiUnique,
-        Dictionary<string, IReadOnlyDictionary<string, object?>> BpClasses);
+        Dictionary<string, IReadOnlyDictionary<string, object?>> BpClasses,
+        Dictionary<string, IReadOnlyDictionary<string, object?>> PartnerSkillParams,
+        Dictionary<string, IReadOnlyDictionary<string, object?>> PassiveSkills,
+        Dictionary<string, Dictionary<string, string>> LocaleText)
+    {
+        public void SetText(string tableName, string rowKey, string text)
+        {
+            if (!LocaleText.TryGetValue(tableName, out var rows))
+            {
+                rows = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                LocaleText[tableName] = rows;
+            }
+
+            rows[rowKey] = text;
+        }
+    }
+
+    internal static Dictionary<string, object?> FixturePassiveRow(params float[] effectValues) =>
+        PassiveRow(
+            rank: 1,
+            category: "EPalPassiveCategory::SortNotDisplayable",
+            effectType1: "EPalPassiveSkillEffectType::ShotAttack",
+            effectValue1: effectValues.ElementAtOrDefault(0),
+            effectType2: effectValues.Length > 1 ? "EPalPassiveSkillEffectType::Defense" : "EPalPassiveSkillEffectType::no",
+            effectValue2: effectValues.ElementAtOrDefault(1),
+            effectType3: effectValues.Length > 2 ? "EPalPassiveSkillEffectType::MoveSpeed" : "EPalPassiveSkillEffectType::no",
+            effectValue3: effectValues.ElementAtOrDefault(2));
+
+    /// <summary>依星等（0★～4★）逐級給值的夥伴技能參數列；每個陣列的第 i 個元素對應第 i 級。</summary>
+    internal static Dictionary<string, object?> FixtureRankedPartnerSkillParamRow(
+        string[][]? passivesByRank = null,
+        string[][]? referencePassivesByRank = null,
+        float[]? mainValueByRank = null,
+        float[]? overWriteCoolTimeByRank = null,
+        float[]? overWriteEffectTimeByRank = null) =>
+        new(StringComparer.Ordinal)
+        {
+            ["RestrictionItems"] = new List<object?>(),
+            ["ActiveSkill"] = new Dictionary<string, object?>
+            {
+                ["SkillName"] = "Unknown",
+                ["WazaID"] = "EPalWazaID::None",
+                ["ActiveSkill_MainValueByRank"] = (mainValueByRank ?? []).Select(v => (object?)v).ToList(),
+                ["ActiveSkill_OverWriteCoolTimeByRank"] = (overWriteCoolTimeByRank ?? []).Select(v => (object?)v).ToList(),
+                ["ActiveSkill_OverWriteEffectTimeByRank"] = (overWriteEffectTimeByRank ?? []).Select(v => (object?)v).ToList(),
+            },
+            ["PassiveSkills"] = (passivesByRank ?? []).Select(rank => (object?)new Dictionary<string, object?>
+            {
+                ["SkillAndParametersArray"] = rank.Select(pid => (object?)new Dictionary<string, object?>
+                {
+                    ["SkillName"] = new Dictionary<string, object?> { ["Key"] = pid },
+                }).ToList(),
+            }).ToList(),
+            ["TextReferencePassiveSkills"] = (referencePassivesByRank ?? []).Select(rank => (object?)new Dictionary<string, object?>
+            {
+                ["PassiveSkillIds"] = rank.Select(pid => (object?)new Dictionary<string, object?> { ["Key"] = pid }).ToList(),
+            }).ToList(),
+        };
 
     internal static Dictionary<string, object?> FixtureMonsterRow(string tribe, int combiRank, int priority, bool ignoreCombi = false) =>
         MonsterRow(tribe, isPal: true, zukan: 1, combiRank: combiRank, priority: priority, ignoreCombi: ignoreCombi);

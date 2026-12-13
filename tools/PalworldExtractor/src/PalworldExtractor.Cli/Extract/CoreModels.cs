@@ -4,7 +4,7 @@ namespace PalworldExtractor.Cli.Extract;
 
 public static class CoreSchemaConstants
 {
-    public const string SchemaVersion = "1.0.0";
+    public const string SchemaVersion = "2.0.0";
     public const string OfficialServerSource = "Palworld Dedicated Server (Steam App 2394010)";
 
     public static readonly IReadOnlyList<string> ImplementedWorkSuitabilities =
@@ -240,7 +240,6 @@ public sealed record EggRankThreshold(
     double HatchingSpeedDivisionRate);
 
 public sealed record BreedingRules(
-    bool SameSpeciesProducesSelf,
     IReadOnlyList<double> TalentInheritWeights,
     IReadOnlyList<double> PassiveInheritWeights,
     IReadOnlyList<double> PassiveRandomAddWeights,

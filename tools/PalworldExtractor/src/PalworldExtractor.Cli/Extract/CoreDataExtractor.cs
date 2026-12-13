@@ -588,7 +588,6 @@ public sealed class CoreDataExtractor(
         var eggElementMap = ExtractEggElementMap(props);
 
         var rules = new BreedingRules(
-            SameSpeciesProducesSelf: true,
             TalentInheritWeights: talentWeights,
             PassiveInheritWeights: passiveWeights,
             PassiveRandomAddWeights: randomAddWeights,
