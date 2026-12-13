@@ -105,53 +105,6 @@ public sealed class PalIconPipelineTests : IDisposable
     }
 
     [Fact]
-    public async Task PalCalcIconSourceProvider_DeduplicatesSharedEnglishNamesAndUsesDiskCache()
-    {
-        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
-        // Add a second pal sharing the English name "Lamball" (simulating Gumoss / PlantSlime_Flower)
-        var sheep = dataset.Pals.Single(p => p.Id == "SheepBall");
-        var variantSheep = sheep with { Id = "SheepBall_Flower" };
-        var palsWithDupEn = new List<PalRecord>(dataset.Pals) { variantSheep };
-        var enDoc = dataset.Localizations["en"];
-        var enPals = new Dictionary<string, LocalizedNameDesc>(enDoc.Pals, StringComparer.Ordinal)
-        {
-            ["SheepBall_Flower"] = enDoc.Pals["SheepBall"],
-        };
-        var locs = new Dictionary<string, LocalizationLocaleDocument>(dataset.Localizations, StringComparer.Ordinal)
-        {
-            ["en"] = enDoc with { Pals = enPals },
-        };
-
-        var png = CreateTestPng(100, 100, SKColors.MediumSeaGreen);
-        var fetchUrls = new List<string>();
-        var fetcher = new CountingFakeFetcher(url =>
-        {
-            lock (fetchUrls)
-            {
-                fetchUrls.Add(url);
-            }
-
-            return png;
-        });
-
-        var cacheDir = Path.Combine(_tempRoot, "icon-cache");
-        var provider = new PalCalcIconSourceProvider(fetcher, cacheDir);
-        var context = new PalIconLookupContext(palsWithDupEn, locs, new Dictionary<string, string>(StringComparer.Ordinal));
-
-        var firstIcons = await provider.FetchIconsAsync(context);
-        Assert.Equal(palsWithDupEn.Count, firstIcons.Count);
-        Assert.True(firstIcons.ContainsKey("SheepBall"));
-        Assert.True(firstIcons.ContainsKey("SheepBall_Flower"));
-        // Deduplicated: 9 pals but 8 unique English names => only 8 HTTP fetches
-        Assert.Equal(dataset.Pals.Count, fetchUrls.Count);
-
-        // Second fetch without refresh uses disk cache => 0 additional HTTP fetches
-        var secondIcons = await provider.FetchIconsAsync(context);
-        Assert.Equal(palsWithDupEn.Count, secondIcons.Count);
-        Assert.Equal(dataset.Pals.Count, fetchUrls.Count);
-    }
-
-    [Fact]
     public async Task LocalClientPalIconSourceProvider_DecodesUeTextureUsingOfficialIconTable()
     {
         var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
@@ -324,9 +277,9 @@ public sealed class PalIconPipelineTests : IDisposable
     {
         var png = CreateTestPng(100, 100, color);
         var provider = new StubIconProvider(
-            providerId: "palcalc",
-            sourceName: "tylercamp/palcalc (PalCalc.UI/Resources/Pals)",
-            licenseId: "MIT",
+            providerId: "dir",
+            sourceName: "Local Icon Directory",
+            licenseId: "Official-Local-Client",
             onFetch: ctx => ctx.Pals.ToDictionary(
                 p => p.Id,
                 p => new RawPalIconData(p.Id, png),

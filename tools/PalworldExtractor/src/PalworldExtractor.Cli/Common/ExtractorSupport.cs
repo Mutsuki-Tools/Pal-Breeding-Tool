@@ -37,7 +37,6 @@ public sealed record CacheLayout(string RootDirectory)
     public string ServerPaksDirectory => Path.Combine(ServerDirectory, "Pal", "Content", "Paks");
     public string DefaultProbeReportPath => Path.Combine(RootDirectory, "probe-report.json");
     public string DefaultGoldenBreedingPath => Path.Combine(RootDirectory, "golden", "palcalc", "breeding.json");
-    public string DefaultPalCalcIconsCacheDirectory => Path.Combine(RootDirectory, "assets", "palcalc");
 }
 
 /// <summary>

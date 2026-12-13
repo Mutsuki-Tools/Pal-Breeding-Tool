@@ -147,6 +147,32 @@ public sealed class Cue4ParseAssetArchiveReader : IAssetArchiveReader
         }
     }
 
+    public byte[]? ReadRawFile(string virtualPath)
+    {
+        try
+        {
+            return _provider.TrySaveAsset(virtualPath, out var bytes) ? bytes : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public PackageJsonResult ExportPackageJson(string virtualPath)
+    {
+        try
+        {
+            var package = _provider.LoadPackage(virtualPath);
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(package.GetExports(), Newtonsoft.Json.Formatting.Indented);
+            return new PackageJsonResult(true, json.Replace("\r\n", "\n"), null);
+        }
+        catch (Exception ex)
+        {
+            return new PackageJsonResult(false, null, $"{ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
     public TextureProbeInfo InspectTexture(string virtualPath)
     {
         try

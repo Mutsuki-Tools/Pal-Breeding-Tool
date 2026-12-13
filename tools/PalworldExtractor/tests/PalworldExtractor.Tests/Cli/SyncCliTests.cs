@@ -43,6 +43,7 @@ public sealed class SyncCliTests : IDisposable
         var archiveOpenCount = 0;
         var iconFetchCount = 0;
         var png = PalIconPipelineTests.CreateTestPng(100, 100, SKColors.SteelBlue);
+        var iconDir = WriteIconDir("icons-steel", png);
 
         CliApp BuildApp(string remoteBuildId, StringWriter stdOut, StringWriter stdErr)
         {
@@ -73,12 +74,14 @@ public sealed class SyncCliTests : IDisposable
             "--cache-dir", cacheDir,
             "--output-dir", outputDir,
             "--golden", goldenPath,
+            "--icon-source", "dir",
+            "--icon-dir", iconDir,
         ]);
 
         Assert.Equal(0, code1);
         Assert.Equal("", err1.ToString());
         Assert.Equal(1, archiveOpenCount);
-        Assert.True(iconFetchCount > 0);
+        Assert.Equal(0, iconFetchCount);
         Assert.Contains(processCalls, a => a.Contains("+app_update"));
         Assert.True(File.Exists(Path.Combine(outputDir, "manifest.json")));
         Assert.True(File.Exists(Path.Combine(outputDir, "assets", "pals", "Anubis.webp")));
@@ -90,7 +93,7 @@ public sealed class SyncCliTests : IDisposable
             var palIcons = doc.RootElement.GetProperty("assets").GetProperty("palIcons");
             Assert.Equal(8, palIcons.GetProperty("count").GetInt32());
             Assert.Equal(100.0, palIcons.GetProperty("coveragePercent").GetDouble());
-            Assert.Equal("MIT", palIcons.GetProperty("license").GetString());
+            Assert.Equal("Official-Local-Client", palIcons.GetProperty("license").GetString());
         }
 
         // 2. Second sync with same remote Build ID and NO --force -> fast-skip!
@@ -104,6 +107,8 @@ public sealed class SyncCliTests : IDisposable
             "--cache-dir", cacheDir,
             "--output-dir", outputDir,
             "--golden", goldenPath,
+            "--icon-source", "dir",
+            "--icon-dir", iconDir,
             "--json",
         ]);
 
@@ -129,6 +134,8 @@ public sealed class SyncCliTests : IDisposable
             "--cache-dir", cacheDir,
             "--output-dir", outputDir,
             "--golden", goldenPath,
+            "--icon-source", "dir",
+            "--icon-dir", iconDir,
             "--force",
         ]);
 
@@ -148,6 +155,9 @@ public sealed class SyncCliTests : IDisposable
         Directory.CreateDirectory(pakDir);
         var goldenPath = await WriteMatchingGoldenAsync();
         var png = PalIconPipelineTests.CreateTestPng(100, 100, SKColors.SeaGreen);
+        var iconDir = WriteIconDir("icons-green", png);
+        var iconDirWithoutAnubis = WriteIconDir("icons-no-anubis", png, except: "Anubis");
+        var crimsonDir = WriteIconDir("icons-crimson", PalIconPipelineTests.CreateTestPng(100, 100, SKColors.Crimson));
 
         // Initial healthy sync at Build 100
         var initApp = CreateSyncApp(
@@ -164,6 +174,8 @@ public sealed class SyncCliTests : IDisposable
             "--build-id", "100",
             "--output-dir", outputDir,
             "--golden", goldenPath,
+            "--icon-source", "dir",
+            "--icon-dir", iconDir,
         ]);
         Assert.Equal(0, initCode);
 
@@ -171,7 +183,7 @@ public sealed class SyncCliTests : IDisposable
         var originalPals = await File.ReadAllTextAsync(Path.Combine(outputDir, "pals.json"));
         var originalAnubisIcon = await File.ReadAllBytesAsync(Path.Combine(outputDir, "assets", "pals", "Anubis.webp"));
 
-        // Case A: Layer 1 icon coverage fails (Anubis icon returns 404 with --refresh-icons)
+        // Case A: Layer 1 icon coverage fails (Anubis icon missing from the icon directory)
         var errIcon = new StringWriter();
         var iconFailApp = CreateSyncApp(
             new NoOpProcessRunner(),
@@ -187,7 +199,8 @@ public sealed class SyncCliTests : IDisposable
             "--build-id", "101",
             "--output-dir", outputDir,
             "--golden", goldenPath,
-            "--refresh-icons",
+            "--icon-source", "dir",
+            "--icon-dir", iconDirWithoutAnubis,
         ]);
 
         Assert.Equal(1, iconFailCode);
@@ -216,7 +229,8 @@ public sealed class SyncCliTests : IDisposable
             "--build-id", "102",
             "--output-dir", outputDir,
             "--golden", badGoldenPath,
-            "--refresh-icons",
+            "--icon-source", "dir",
+            "--icon-dir", crimsonDir,
         ]);
 
         Assert.Equal(1, goldenFailCode);
@@ -342,6 +356,8 @@ public sealed class SyncCliTests : IDisposable
             "--cache-dir", cacheDir,
             "--output-dir", outputDir,
             "--golden", goldenPath,
+            "--icon-source", "dir",
+            "--icon-dir", WriteIconDir("icons-purple", png),
         ]);
 
         Assert.Equal(0, exitCode);
@@ -359,6 +375,7 @@ public sealed class SyncCliTests : IDisposable
         Directory.CreateDirectory(externalPakDir);
         var goldenPath = await WriteMatchingGoldenAsync();
         var png = PalIconPipelineTests.CreateTestPng(100, 100, SKColors.CadetBlue);
+        var iconDir = WriteIconDir("icons-cadet", png);
 
         // Seed cached server manifest with Build 100
         var serverSteamApps = Path.Combine(cacheDir, "palworld-server", "steamapps");
@@ -380,6 +397,7 @@ public sealed class SyncCliTests : IDisposable
             new StringWriter());
         Assert.Equal(0, await initApp.RunAsync([
             "sync", "--cache-dir", cacheDir, "--pak-dir", externalPakDir, "--build-id", "100", "--output-dir", outputDir, "--golden", goldenPath,
+            "--icon-source", "dir", "--icon-dir", iconDir,
         ]));
 
         // Passing explicit --pak-dir WITHOUT --build-id must NOT falsely skip using .cache/palworld-server's Build 100
@@ -399,6 +417,7 @@ public sealed class SyncCliTests : IDisposable
 
         var extCode = await extApp.RunAsync([
             "sync", "--cache-dir", cacheDir, "--pak-dir", externalPakDir, "--output-dir", outputDir, "--golden", goldenPath,
+            "--icon-source", "dir", "--icon-dir", iconDir,
         ]);
         Assert.Equal(0, extCode);
         Assert.True(openedExternal);
@@ -417,6 +436,39 @@ public sealed class SyncCliTests : IDisposable
         ]);
         Assert.Equal(1, noneCode);
         Assert.Contains("palIcons", errNone.ToString());
+    }
+
+    [Fact]
+    public async Task Sync_PalCalcIconSource_IsNoLongerAccepted()
+    {
+        var stdErr = new StringWriter();
+        var app = CreateSyncApp(
+            new NoOpProcessRunner(),
+            _ => CoreDataExtractorTests.CreateFixtureReader(),
+            new FakeHttpAssetFetcher(_ => throw new InvalidOperationException("不應下載任何頭像")),
+            new StringWriter(),
+            stdErr);
+
+        var exitCode = await app.RunAsync([
+            "sync", "--cache-dir", Path.Combine(_tempRoot, "cache"), "--pak-dir", _tempRoot, "--build-id", "1",
+            "--output-dir", Path.Combine(_tempRoot, "out"), "--icon-source", "palcalc",
+        ]);
+
+        Assert.NotEqual(0, exitCode);
+        Assert.Contains("palcalc", stdErr.ToString());
+    }
+
+    private string WriteIconDir(string name, byte[] png, string? except = null)
+    {
+        var dir = Path.Combine(_tempRoot, name);
+        Directory.CreateDirectory(dir);
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        foreach (var pal in dataset.Pals.Where(p => p.Id != except))
+        {
+            File.WriteAllBytes(Path.Combine(dir, $"{pal.Id}.png"), png);
+        }
+
+        return dir;
     }
 
     private async Task<string> WriteMatchingGoldenAsync()

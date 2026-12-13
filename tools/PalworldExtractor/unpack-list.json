@@ -1,0 +1,126 @@
+{
+  // 工單 02 的匯出清單：`unpack` 指令只匯出這裡列出的路徑、只反組譯這裡列出的函式。
+  // 路徑樣式不分大小寫：** 比對任意層資料夾、* 比對同一層的任意字元、? 比對單一字元。
+  // 套件（packages、textures）寫不含副檔名的 pak 內路徑；rawFiles 寫含副檔名的完整路徑。
+  // 樣式沒有對應到任何檔案時，指令會在清單檔與輸出中記錄警告（例如遊戲改版後資料表改名）。
+
+  "server": {
+    // Windows 版專用伺服器 pak：tagged properties，不需 usmap（可行性報告 §3）。輸出為 CUE4Parse JSON。
+    "packages": [
+      // 現行 data/palworld/ 用到的資料表（報告 §3.2）
+      "Pal/Content/Pal/DataTable/**/DT_BossSpawnerLoactionData",
+      "Pal/Content/Pal/DataTable/**/DT_CapturedCagePal",
+      "Pal/Content/Pal/DataTable/**/DT_CharacterUpgradeMasterDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_DungeonEnemySpawnDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_FriendshipRankTable",
+      "Pal/Content/Pal/DataTable/**/DT_GainWorkSuitabilityRankItem",
+      "Pal/Content/Pal/DataTable/**/DT_ItemDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_ItemLotteryDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_LabResearchDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_OperatingTablePassiveSkillDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalAwakeningItemElement",
+      "Pal/Content/Pal/DataTable/**/DT_PalBPClass",
+      "Pal/Content/Pal/DataTable/**/DT_PalCombiUnique",
+      "Pal/Content/Pal/DataTable/**/DT_PalDropItem",
+      "Pal/Content/Pal/DataTable/**/DT_PalExpTable_V1",
+      "Pal/Content/Pal/DataTable/**/DT_PalFishPondLotteryDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalFishShadowDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalFishingSpotLotteryDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalFishingSpotPalSpawnerDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalHumanParameter",
+      "Pal/Content/Pal/DataTable/**/DT_PalMonsterParameter",
+      "Pal/Content/Pal/DataTable/**/DT_PalRaidBoss",
+      "Pal/Content/Pal/DataTable/**/DT_PalRecruitDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_PalShopCreateData",
+      "Pal/Content/Pal/DataTable/**/DT_PalWildSpawner",
+      "Pal/Content/Pal/DataTable/**/DT_PaldexDistributionData",
+      "Pal/Content/Pal/DataTable/**/DT_PartnerSkill",
+      "Pal/Content/Pal/DataTable/**/DT_PartnerSkillParameter",
+      "Pal/Content/Pal/DataTable/**/DT_PassiveSkill_Main",
+      "Pal/Content/Pal/DataTable/**/DT_SupplyIncident_Pal_*",
+      "Pal/Content/Pal/DataTable/**/DT_TalentUpItem",
+      "Pal/Content/Pal/DataTable/**/DT_TechnologyRecipeUnlock",
+      "Pal/Content/Pal/DataTable/**/DT_WazaDataTable",
+      "Pal/Content/Pal/DataTable/**/DT_WazaMasterLevel",
+      "Pal/Content/Pal/DataTable/**/DT_WazaMasterTamago",
+
+      // 圖示路徑對照表（CompositeDataTable 與父表 *_Common），工單 03 用來把貼圖對到帕魯與道具
+      "Pal/Content/Pal/DataTable/**/DT_ItemIconDataTable*",
+      "Pal/Content/Pal/DataTable/**/DT_PalCharacterIconDataTable*",
+
+      // 文字表：日文基底與 zh-Hant、en、ja 三語（報告 §3.4）
+      "Pal/Content/Pal/DataTable/Text/*",
+      "Pal/Content/L10N/zh-Hant/Pal/DataTable/Text/*",
+      "Pal/Content/L10N/en/Pal/DataTable/Text/*",
+      "Pal/Content/L10N/ja/Pal/DataTable/Text/*",
+
+      // 遊戲設定與配種相關資產
+      "Pal/Content/Pal/**/BP_PalGameSetting",
+      "Pal/Content/Pal/**/DA_BreedingItemEffectData",
+      "Pal/Content/Pal/**/BP_GliderComponent",
+      "Pal/Content/Pal/**/BP_MonsterBase",
+      // 各帕魯的角色藍圖（DT_PalBPClass 指向它們；夥伴技能、坐騎等設定沿著父類別鏈讀取）
+      "Pal/Content/Pal/Blueprint/Character/Monster/PalActorBP/**"
+    ],
+    "rawFiles": [
+      "Pal/Config/DefaultGame.ini"
+    ]
+  },
+
+  "client": {
+    // Steam 版遊戲本體 pak：貼圖以固定結構解析，不需 usmap（報告 §4.1）。輸出為 PNG。
+    "textures": [
+      // 帕魯頭像（報告 §4.2）
+      "Pal/Content/Pal/Texture/PalIcon/Normal/*",
+      // 道具圖示（含屬性蛋、突變帕魯蛋、未知蛋）
+      "Pal/Content/Others/InventoryItemIcon/Texture/*",
+      // 屬性
+      "Pal/Content/Pal/Texture/UI/Main_Menu/T_Icon_element_*",
+      "Pal/Content/Pal/Texture/UI/InGame/T_Icon_element_s_*",
+      // 工作適應性
+      "Pal/Content/Pal/Texture/UI/InGame/T_icon_palwork_*",
+      // 介面用圖示候選（報告 §4.2 的 ui 鍵表；實際採用哪張由工單 03 查證）
+      "Pal/Content/Pal/Texture/BuildObject/PNG/T_icon_buildObject_BreedFarm",
+      "Pal/Content/Pal/Texture/UI/Main_Menu/T_Icon_PanGender_*",
+      "Pal/Content/Pal/Texture/UI/IngameMenu/OperatingTable/T_icon_Operating_Gender_*",
+      "Pal/Content/Pal/Texture/UI/InGame/T_icon_enemy_Mutant",
+      "Pal/Content/Pal/Texture/UI/InGame/T_icon_enemy_strong",
+      "Pal/Content/Pal/Texture/UI/InGame/T_icon_pal_rare",
+      "Pal/Content/Pal/Texture/UI/Main_Menu/T_icon_timezone_night",
+      // 花冠葉泥泥沒有專屬頭像，先匯出造型頭像供工單 03 判斷（報告 §4.3）
+      "Pal/Content/Pal/Texture/PalIcon/SKin/T_PlantSlime_Skin001_icon_normal"
+    ],
+    // 用戶端套件是 unversioned properties，需要 UE4SS 匯出的 usmap 才能正規讀取。
+    // 用途：與伺服器 pak 的同名資料表交叉比對（報告 §3.3 尚未直接比對用戶端資料表）。缺少 usmap 時這一步略過。
+    "packagesWithUsmap": [
+      "Pal/Content/Pal/DataTable/**/DT_PalMonsterParameter",
+      "Pal/Content/Pal/DataTable/**/DT_PalCombiUnique",
+      "Pal/Content/Pal/DataTable/**/DT_PalCharacterIconDataTable*",
+      "Pal/Content/Pal/DataTable/**/DT_ItemIconDataTable*"
+    ]
+  },
+
+  "decompile": {
+    // 位址屬於這個遊戲版本；版本不同時這一步會略過並提示重新定位（報告 §5.2）。
+    "gameVersion": "1.0.5.102999",
+    // 位址為 Windows 版專用伺服器 PalServer-Win64-Shipping.exe（映像基底 0x140000000），出處見報告 §5.3。
+    "functions": [
+      { "executable": "server", "address": "0x142DAEEB0", "name": "UPalGameSetting 建構子（推定；寫入配種相關預設值）" },
+      { "executable": "server", "address": "0x142D1ACF0", "name": "UPalCombiMonsterParameter::FindChildCharacterID" },
+      { "executable": "server", "address": "0x142D1BB40", "name": "UPalDatabaseCharacterParameter::FindNearestCombiRank" },
+      { "executable": "server", "address": "0x142C94270", "name": "UPalBreedingUtility::GenerateChildSaveParameter" },
+      { "executable": "server", "address": "0x142C946E0", "name": "讀 Combi_MutationMinTalent（緊接 GenerateChildSaveParameter）" },
+      { "executable": "server", "address": "0x142D39FF0", "name": "被動遺傳與隨機新增（讀 Combi_PassiveInheritNum／Combi_PassiveRandomAddNum）" },
+      { "executable": "server", "address": "0x142D3B100", "name": "潛力值遺傳之一（讀 Combi_TalentInheritNum）" },
+      { "executable": "server", "address": "0x142D3B5A0", "name": "潛力值遺傳之二（讀 Combi_TalentInheritNum）" },
+      { "executable": "server", "address": "0x142CA77A0", "name": "突變判定（讀 Combi_MutationRate）" },
+      { "executable": "server", "address": "0x142D1D620", "name": "突變物種與保底（讀 Combi_Mutation* 係數）" },
+      { "executable": "server", "address": "0x142D1E0F0", "name": "子代為頭目帕魯（讀 Combi_BossPalRate）" },
+      { "executable": "server", "address": "0x14272DB40", "name": "exec CalcBreedBuffRate" },
+      { "executable": "server", "address": "0x14272DC40", "name": "exec CanProceedBreeding" },
+      { "executable": "server", "address": "0x14272F2A0", "name": "exec FindConsumableBreedItem" },
+      { "executable": "server", "address": "0x1428515D0", "name": "exec CanConsumeBreedItem" },
+      { "executable": "server", "address": "0x142A52CA0", "name": "exec IsAssignableFixedOnly（配種牧場放入條件）" }
+    ]
+  }
+}

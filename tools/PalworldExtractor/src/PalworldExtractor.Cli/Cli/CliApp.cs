@@ -6,6 +6,7 @@ using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Extract;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Unpack;
 using PalworldExtractor.Cli.Validation;
 
 namespace PalworldExtractor.Cli.Cli;
@@ -16,7 +17,8 @@ public sealed class CliApp(
     Func<ArchiveOpenOptions, IAssetArchiveReader> archiveReaderFactory,
     TextWriter stdOut,
     TextWriter stdErr,
-    IHttpAssetFetcher? assetFetcher = null)
+    IHttpAssetFetcher? assetFetcher = null,
+    UnpackServices? unpackServices = null)
 {
     private readonly IHttpAssetFetcher _assetFetcher = assetFetcher ?? new HttpAssetFetcher();
 
@@ -52,6 +54,7 @@ public sealed class CliApp(
                 "extract" => await RunExtractAsync(options, flags, cancellationToken),
                 "verify-breeding" => await RunVerifyBreedingAsync(options, flags, cancellationToken),
                 "sync" => await RunSyncAsync(options, flags, cancellationToken),
+                "unpack" => RunUnpack(options, flags),
                 _ => UnknownCommand(command),
             };
         }
@@ -60,6 +63,29 @@ public sealed class CliApp(
             stdErr.WriteLine($"錯誤：{ex.Message}");
             return 1;
         }
+    }
+
+    private int RunUnpack(Dictionary<string, string> options, HashSet<string> flags)
+    {
+        var repoRoot = options.TryGetValue("--repo-root", out var explicitRoot)
+            ? Path.GetFullPath(explicitRoot)
+            : FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
+        var cacheDir = options.TryGetValue("--cache-dir", out var cache) ? Path.GetFullPath(cache) : Path.Combine(repoRoot, ".cache");
+        var unpackOptions = new UnpackOptions(
+            RepoRoot: repoRoot,
+            CacheDirectory: cacheDir,
+            ToolsDirectory: options.TryGetValue("--tools-dir", out var tools) ? Path.GetFullPath(tools) : Path.Combine(repoRoot, ".extractor"),
+            ListPath: options.TryGetValue("--list", out var list) ? Path.GetFullPath(list) : Path.Combine(repoRoot, "tools", "PalworldExtractor", "unpack-list.json"),
+            GamePathsConfigPath: options.TryGetValue("--game-paths", out var gamePaths) ? Path.GetFullPath(gamePaths) : Path.Combine(repoRoot, "game-paths.local.json"),
+            CliOptions: options,
+            Ue4ssDirectory: options.TryGetValue("--ue4ss-dir", out var ue4ss) ? Path.GetFullPath(ue4ss) : Path.Combine(cacheDir, "ue4ss"),
+            GhidraDirectory: options.GetValueOrDefault(GhidraLocator.CliOption),
+            JavaHome: options.GetValueOrDefault(JdkLocator.CliOption),
+            GhidraMaxMemory: options.GetValueOrDefault("--ghidra-max-mem", "8G"),
+            Force: flags.Contains("--force"));
+
+        var runner = new UnpackRunner(archiveReaderFactory, unpackServices ?? UnpackServices.CreateDefault(), stdOut, stdErr);
+        return runner.Run(unpackOptions);
     }
 
     private async Task<int> RunBuildIdAsync(
@@ -593,7 +619,6 @@ public sealed class CliApp(
     private enum PalIconSourceMode
     {
         Auto,
-        PalCalc,
         Client,
         Dir,
         None,
@@ -602,7 +627,6 @@ public sealed class CliApp(
     private sealed record IconSyncOptions(
         PalIconSourceMode Mode,
         int MaxSize,
-        bool RefreshCache,
         string? IconDirectory,
         string SourceName,
         string LicenseId);
@@ -620,11 +644,10 @@ public sealed class CliApp(
             mode = rawMode.ToLowerInvariant() switch
             {
                 "auto" => PalIconSourceMode.Auto,
-                "palcalc" => PalIconSourceMode.PalCalc,
                 "client" => PalIconSourceMode.Client,
                 "dir" => PalIconSourceMode.Dir,
                 "none" => PalIconSourceMode.None,
-                _ => throw new ArgumentException($"不支援的 --icon-source 來源：{rawMode}（支援值：auto、palcalc、client、dir、none）。"),
+                _ => throw new ArgumentException($"不支援的 --icon-source 來源：{rawMode}（支援值：auto、client、dir、none；palcalc 已依 D21 移除）。"),
             };
         }
 
@@ -647,7 +670,6 @@ public sealed class CliApp(
         return new IconSyncOptions(
             Mode: mode,
             MaxSize: maxSize,
-            RefreshCache: flags.Contains("--refresh-icons"),
             IconDirectory: iconDir,
             SourceName: options.GetValueOrDefault("--icon-source-name", "Local Icon Directory"),
             LicenseId: options.GetValueOrDefault("--icon-license", "Official-Local-Client"));
@@ -659,16 +681,12 @@ public sealed class CliApp(
         IAssetArchiveReader? clientReader)
     {
         var effectiveMode = iconOptions.Mode == PalIconSourceMode.Auto
-            ? (clientReader is not null ? PalIconSourceMode.Client : PalIconSourceMode.PalCalc)
+            ? (clientReader is not null ? PalIconSourceMode.Client : PalIconSourceMode.None)
             : iconOptions.Mode;
 
         return effectiveMode switch
         {
             PalIconSourceMode.None => null,
-            PalIconSourceMode.PalCalc => new PalCalcIconSourceProvider(
-                _assetFetcher,
-                cache.DefaultPalCalcIconsCacheDirectory,
-                refreshCache: iconOptions.RefreshCache),
             PalIconSourceMode.Client => new LocalClientPalIconSourceProvider(clientReader!),
             PalIconSourceMode.Dir => new DirectoryPalIconSourceProvider(
                 iconOptions.IconDirectory!,
@@ -805,10 +823,9 @@ public sealed class CliApp(
               --pak-dir <dir>         sync / probe / extract：直接指定既有的 Pal/Content/Paks 目錄（略過 SteamCMD）
               --client-pak-dir <dir>  sync / extract：選填本機官方 Steam 客戶端 Paks 目錄（作為本地化缺漏與頭像來源）
               --usmap <file>          sync / probe / extract：選填外部 .usmap 映射檔路徑（未指定時無 .usmap 裸讀）
-              --icon-source <mode>    sync / extract：帕魯頭像來源（auto | palcalc | client | dir | none；sync 預設 auto，extract 預設 none）
+              --icon-source <mode>    sync / extract：帕魯頭像來源（auto | client | dir | none；sync 預設 auto＝有 --client-pak-dir 用 client，否則不同步頭像）
               --icon-dir <dir>        sync / extract：搭配 --icon-source dir 指定本地頭像目錄
               --icon-max-size <px>    sync / extract：頭像 WebP 最大邊長（預設 128，不放大原圖）
-              --refresh-icons         sync / extract：忽略 .cache/assets/palcalc 快取並重新下載頭像
               --output <file>         probe / verify-breeding：JSON 報告輸出路徑
               --output-dir <dir>      sync / extract：正式資料庫輸出目錄（預設 <repo-root>/data/palworld）
               --data-dir <dir>        verify-breeding：已發布資料庫目錄（預設 <repo-root>/data/palworld）
@@ -883,7 +900,6 @@ public sealed class CliApp(
             "--skip-download",
             "--allow-regression",
             "--refresh-golden",
-            "--refresh-icons",
             "--skip-golden-verify",
             "--help",
             "-h",

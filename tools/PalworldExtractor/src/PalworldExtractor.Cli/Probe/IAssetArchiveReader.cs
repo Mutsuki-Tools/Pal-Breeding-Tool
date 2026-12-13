@@ -54,6 +54,8 @@ public sealed record AssetExportsReadResult(
         new(false, [], error);
 }
 
+public sealed record PackageJsonResult(bool Succeeded, string? Json, string? Error);
+
 public interface IAssetArchiveReader : IDisposable
 {
     bool UsedUsmap { get; }
@@ -67,4 +69,10 @@ public interface IAssetArchiveReader : IDisposable
     TextureProbeInfo InspectTexture(string virtualPath);
     TextureDataReadResult ReadTexture(string virtualPath) => new(false, 0, 0, null, null, "此封裝檔讀取器不支援貼圖像素讀取。");
     LocresProbeInfo InspectLocres(string virtualPath);
+
+    /// <summary>讀取 pak 中一個檔案的原始位元組（不解析）；找不到時回傳 null。</summary>
+    byte[]? ReadRawFile(string virtualPath) => null;
+
+    /// <summary>把一個套件的全部 export 以 CUE4Parse 的 JSON 格式（與 FModel 相同）序列化，作為第一手原始匯出。</summary>
+    PackageJsonResult ExportPackageJson(string virtualPath) => new(false, null, "此封裝檔讀取器不支援 JSON 匯出。");
 }

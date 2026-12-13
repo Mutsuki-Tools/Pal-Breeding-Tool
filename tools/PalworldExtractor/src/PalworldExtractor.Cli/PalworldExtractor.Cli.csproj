@@ -10,6 +10,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Ghidra 腳本：執行時寫到 .cache/ghidra/scripts/ 再交給 analyzeHeadless -->
+    <None Remove="Unpack/Ghidra/DecompileSelected.java" />
+    <EmbeddedResource Include="Unpack/Ghidra/DecompileSelected.java" LogicalName="DecompileSelected.java" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
     <PackageReference Include="CUE4Parse" Version="1.2.2" />
     <PackageReference Include="SkiaSharp" Version="4.157.0" />

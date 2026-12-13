@@ -1,35 +1,31 @@
 using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text.Json;
 using CUE4Parse.Compression;
 using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Steam;
 
 namespace PalworldExtractor.Cli.Probe;
 
+public sealed class NativeLibraryVerificationException(string message) : Exception(message);
+
 public static class NativeCompressionBootstrap
 {
-    private const string OodleUeReleaseBaseUrl = "https://github.com/WorkingRobot/OodleUE/releases/download/2026-06-04-1357";
     private static readonly HttpClient SharedHttpClient = new() { Timeout = TimeSpan.FromMinutes(3) };
 
     public static void EnsureInitialized(string nativeLibCacheDir, PlatformInfo? platform = null)
     {
-        Directory.CreateDirectory(nativeLibCacheDir);
         var currentPlatform = platform ?? PlatformInfo.DetectCurrent();
 
+        // zlib 不自動下載（來源未經維護者同意）。Palworld 的 pak 只用 None 與 Oodle；
+        // 若維護者自行放了 zlib 原生庫就載入，否則由 CUE4Parse 的受控實作處理標準 Zlib。
         try
         {
-            if (ZlibHelper.Instance is null)
+            var zlibPath = Path.Combine(nativeLibCacheDir, ZlibHelper.DLL_NAME);
+            if (ZlibHelper.Instance is null && File.Exists(zlibPath))
             {
-                var zlibPath = Path.Combine(nativeLibCacheDir, ZlibHelper.DLL_NAME);
-                if (!File.Exists(zlibPath))
-                {
-                    ZlibHelper.DownloadDll(zlibPath);
-                }
-
-                if (File.Exists(zlibPath))
-                {
-                    ZlibHelper.Initialize(zlibPath);
-                }
+                ZlibHelper.Initialize(zlibPath);
             }
         }
         catch
@@ -39,41 +35,72 @@ public static class NativeCompressionBootstrap
 
         if (OodleHelper.Instance is null)
         {
-            var oodlePath = EnsureOodleLibrary(nativeLibCacheDir, currentPlatform);
-            OodleHelper.Initialize(oodlePath);
+            var installer = new OodleLibraryInstaller(url =>
+            {
+                using var response = SharedHttpClient.GetAsync(url).GetAwaiter().GetResult();
+                response.EnsureSuccessStatusCode();
+                return response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+            });
+            OodleHelper.Initialize(installer.Ensure(nativeLibCacheDir, currentPlatform));
         }
     }
+}
 
-    private static string EnsureOodleLibrary(string nativeLibCacheDir, PlatformInfo platform)
+/// <summary>
+/// 取得 Oodle 原生解壓縮函式庫：只從 GitHub <c>WorkingRobot/OodleUE</c> 的固定發布版下載，
+/// 並核對寫死的壓縮檔 SHA-256（取自發布頁，維護者已同意）；不符即拒絕，不寫入任何檔案。
+/// 解出的函式庫旁會寫一個驗證紀錄，之後只有紀錄與檔案雜湊都吻合才沿用，否則重新下載驗證。
+/// </summary>
+public sealed class OodleLibraryInstaller(Func<string, byte[]> download, IReadOnlyDictionary<string, string>? pinnedZipSha256 = null)
+{
+    public const string ReleaseBaseUrl = "https://github.com/WorkingRobot/OodleUE/releases/download/2026-06-04-1357";
+
+    public static IReadOnlyDictionary<string, string> PinnedZipSha256 { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        var (zipName, libraryExtension, localFileName) = ResolveOodleUeAsset(platform);
-        var destinationPath = Path.Combine(nativeLibCacheDir, localFileName);
-        if (File.Exists(destinationPath))
+        ["clang-arm64-release.zip"] = "04767c300934fe5466cb0bf221f05351890e63f3634b24ec9b2ecb243c2ce9c8",
+        ["clang-x64-release.zip"] = "6f1faacc3064c4db4e3cd772cd9ae6ef29d65df3f36744d59555e2b8b44bb3a4",
+        ["clang-cl-x64-release.zip"] = "37f816a3e8f5a65a11f6defc8c28c0508287602767741ba4803c6a21a62a877b",
+        ["msvc-arm64-release.zip"] = "dc6c93af3b8dc4d7a176d838487aa5d0f540aad94197e296d5adabad0b0a8e8e",
+        ["gcc-x64-release.zip"] = "458c66945ea6124d4f6fcf64cec5601ab230f61f6677a6ecab6cca621a9d0e11",
+        ["gcc-arm64-release.zip"] = "fb698deb4f725ade94e2dfe16d9628e13a6a699cc21fc4c3d742bd061a065f40",
+    };
+
+    private readonly IReadOnlyDictionary<string, string> _pinned = pinnedZipSha256 ?? PinnedZipSha256;
+
+    private sealed record VerificationRecord(string Zip, string ZipSha256, string LibrarySha256);
+
+    public string Ensure(string nativeLibDir, PlatformInfo platform)
+    {
+        var (zipName, libraryExtension, localFileName) = ResolveAsset(platform);
+        if (!_pinned.TryGetValue(zipName, out var expectedZipSha))
+        {
+            throw new NativeLibraryVerificationException($"沒有 {zipName} 的固定 SHA-256，拒絕下載 Oodle。");
+        }
+
+        var destinationPath = Path.Combine(nativeLibDir, localFileName);
+        var recordPath = destinationPath + ".verified.json";
+        if (IsVerified(destinationPath, recordPath, zipName, expectedZipSha))
         {
             return destinationPath;
         }
 
-        var url = $"{OodleUeReleaseBaseUrl}/{zipName}";
-        using var response = SharedHttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
-        response.EnsureSuccessStatusCode();
-
-        using var memoryStream = new MemoryStream();
-        using (var responseStream = response.Content.ReadAsStream())
+        var url = $"{ReleaseBaseUrl}/{zipName}";
+        var zipBytes = download(url);
+        var actualZipSha = Convert.ToHexStringLower(SHA256.HashData(zipBytes));
+        if (!string.Equals(actualZipSha, expectedZipSha, StringComparison.OrdinalIgnoreCase))
         {
-            responseStream.CopyTo(memoryStream);
+            throw new NativeLibraryVerificationException(
+                $"Oodle 壓縮檔 SHA-256 不符，拒絕載入：{url}\n  預期：{expectedZipSha}\n  實際：{actualZipSha}\n" +
+                "  可能是下載損毀或發布檔被替換。請先確認來源，再決定是否更新程式中的固定雜湊。");
         }
 
-        memoryStream.Position = 0;
-        using var zip = new ZipArchive(memoryStream, ZipArchiveMode.Read);
+        using var zip = new ZipArchive(new MemoryStream(zipBytes), ZipArchiveMode.Read);
         var entry = zip.Entries.FirstOrDefault(e =>
             e.FullName.EndsWith(libraryExtension, StringComparison.OrdinalIgnoreCase) &&
-            e.Name.Contains("oodle", StringComparison.OrdinalIgnoreCase));
+            e.Name.Contains("oodle", StringComparison.OrdinalIgnoreCase))
+            ?? throw new FileNotFoundException($"在 OodleUE 壓縮檔 ({zipName}) 中找不到 {libraryExtension} 動態函式庫。");
 
-        if (entry is null)
-        {
-            throw new FileNotFoundException($"在 OodleUE 壓縮檔 ({zipName}) 中找不到 {libraryExtension} 動態函式庫。");
-        }
-
+        Directory.CreateDirectory(nativeLibDir);
         using (var entryStream = entry.Open())
         using (var fileStream = File.Create(destinationPath))
         {
@@ -81,10 +108,39 @@ public static class NativeCompressionBootstrap
         }
 
         FilePermissions.EnsureUnixExecutable(destinationPath);
+        var record = new VerificationRecord(zipName, actualZipSha, HashFile(destinationPath));
+        File.WriteAllText(recordPath, JsonSerializer.Serialize(record, JsonDefaults.PrettyUtf8));
         return destinationPath;
     }
 
-    private static (string ZipName, string LibraryExtension, string LocalFileName) ResolveOodleUeAsset(PlatformInfo platform)
+    private static bool IsVerified(string libraryPath, string recordPath, string zipName, string expectedZipSha)
+    {
+        if (!File.Exists(libraryPath) || !File.Exists(recordPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var record = JsonSerializer.Deserialize<VerificationRecord>(File.ReadAllText(recordPath), JsonDefaults.PrettyUtf8);
+            return record is not null &&
+                   record.Zip == zipName &&
+                   string.Equals(record.ZipSha256, expectedZipSha, StringComparison.OrdinalIgnoreCase) &&
+                   string.Equals(record.LibrarySha256, HashFile(libraryPath), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static string HashFile(string path)
+    {
+        using var stream = File.OpenRead(path);
+        return Convert.ToHexStringLower(SHA256.HashData(stream));
+    }
+
+    private static (string ZipName, string LibraryExtension, string LocalFileName) ResolveAsset(PlatformInfo platform)
     {
         var isArm64 = platform.ProcessArchitecture == Architecture.Arm64;
 
