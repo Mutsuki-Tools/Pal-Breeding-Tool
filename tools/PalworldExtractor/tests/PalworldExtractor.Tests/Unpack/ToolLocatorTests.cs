@@ -194,3 +194,40 @@ public sealed class GhidraHeadlessCommandTests
         Assert.Contains($"-Dapplication.settingsdir={Path.Combine("/cache/ghidra", "settings")}", env["GHIDRA_HEADLESS_JAVA_OPTIONS"]);
     }
 }
+
+public sealed class GhidraProjectPathTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), $"pal-gpp-{Guid.NewGuid():N}");
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_root))
+        {
+            Directory.Delete(_root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void PathWithoutDotElements_IsUsedAsIs()
+    {
+        var dir = Path.Combine(_root, "cache", "ghidra", "projects", "server");
+        Directory.CreateDirectory(dir);
+
+        Assert.Equal(dir, GhidraProjectPath.ForGhidra(dir, Path.Combine(_root, "tmp")));
+    }
+
+    [Fact]
+    public void PathUnderDotCache_GetsADotFreeLinkToTheSameDirectory()
+    {
+        var dir = Path.Combine(_root, ".cache", "ghidra", "projects", "server");
+        Directory.CreateDirectory(dir);
+
+        var alias = GhidraProjectPath.ForGhidra(dir, Path.Combine(_root, "tmp"));
+        var again = GhidraProjectPath.ForGhidra(dir, Path.Combine(_root, "tmp"));
+
+        Assert.Equal(alias, again);
+        Assert.DoesNotContain(alias.Split(Path.DirectorySeparatorChar), e => e.StartsWith('.'));
+        File.WriteAllText(Path.Combine(alias, "probe.txt"), "x");
+        Assert.True(File.Exists(Path.Combine(dir, "probe.txt")));
+    }
+}

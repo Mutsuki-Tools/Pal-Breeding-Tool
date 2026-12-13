@@ -94,4 +94,16 @@ public sealed class OodleLibraryInstallerTests : IDisposable
 
         Assert.Equal("dylib-bytes", File.ReadAllText(path));
     }
+
+    [Fact]
+    public void Ensure_ZipHasNoLibraryForThisPlatform_ExplainsWithZipContents()
+    {
+        var zip = MakeZip("lib/liboodle-data-shared.so", "linux-elf");
+        var installer = new OodleLibraryInstaller(_ => zip, new Dictionary<string, string> { ["clang-arm64-release.zip"] = Sha(zip) });
+
+        var ex = Assert.Throws<NativeLibraryVerificationException>(() => installer.Ensure(_dir, MacArm64));
+
+        Assert.Contains("lib/liboodle-data-shared.so", ex.Message);
+        Assert.Contains(".dylib", ex.Message);
+    }
 }

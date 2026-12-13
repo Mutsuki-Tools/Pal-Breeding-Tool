@@ -41,6 +41,48 @@ public interface IGhidraRunner
     GhidraRunResult Run(GhidraRunRequest request);
 }
 
+/// <summary>
+/// Ghidra 的專案位置不接受以「.」開頭的路徑元素（macOS 實測：<c>Path element starting with '.' is not permitted</c>），
+/// 而專案要放在 <c>.cache/</c>。遇到這種路徑時，在系統暫存區建一個不含「.」元素的符號連結指向它，專案實體仍在 <c>.cache/</c>。
+/// </summary>
+public static class GhidraProjectPath
+{
+    public static string ForGhidra(string projectDirectory, string tempRoot)
+    {
+        var full = Path.GetFullPath(projectDirectory);
+        if (!HasDotElement(full))
+        {
+            return full;
+        }
+
+        var aliasRoot = Path.Combine(Path.GetFullPath(tempRoot), "palworld-extractor-ghidra");
+        if (HasDotElement(aliasRoot))
+        {
+            throw new IOException($"Ghidra 專案路徑 {full} 含有以「.」開頭的資料夾，暫存區 {aliasRoot} 也是，無法建立替代路徑。");
+        }
+
+        Directory.CreateDirectory(aliasRoot);
+        var alias = Path.Combine(aliasRoot, Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(full)))[..16]);
+        var info = new DirectoryInfo(alias);
+        if (info.LinkTarget is { } target && Path.GetFullPath(target) == full)
+        {
+            return alias;
+        }
+
+        if (info.Exists || info.LinkTarget is not null)
+        {
+            info.Delete();
+        }
+
+        Directory.CreateSymbolicLink(alias, full);
+        return alias;
+    }
+
+    private static bool HasDotElement(string path) =>
+        path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            .Any(e => e.StartsWith('.') && e is not ("." or ".."));
+}
+
 /// <summary>以 Ghidra 無介面模式（analyzeHeadless）只反組譯指定函式，不跑自動分析（可行性報告 §6.2）。</summary>
 public sealed class GhidraHeadlessRunner : IGhidraRunner
 {
@@ -85,7 +127,8 @@ public sealed class GhidraHeadlessRunner : IGhidraRunner
         Directory.CreateDirectory(request.OutputDirectory);
         Directory.CreateDirectory(Path.GetDirectoryName(request.LogPath)!);
 
-        var (args, env) = BuildCommand(request, Environment.GetEnvironmentVariable("PATH"));
+        var projectAlias = GhidraProjectPath.ForGhidra(request.ProjectDirectory, Path.GetTempPath());
+        var (args, env) = BuildCommand(request with { ProjectDirectory = projectAlias }, Environment.GetEnvironmentVariable("PATH"));
         var psi = new ProcessStartInfo(request.Ghidra.HeadlessLauncher)
         {
             RedirectStandardOutput = true,

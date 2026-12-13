@@ -98,7 +98,10 @@ public sealed class OodleLibraryInstaller(Func<string, byte[]> download, IReadOn
         var entry = zip.Entries.FirstOrDefault(e =>
             e.FullName.EndsWith(libraryExtension, StringComparison.OrdinalIgnoreCase) &&
             e.Name.Contains("oodle", StringComparison.OrdinalIgnoreCase))
-            ?? throw new FileNotFoundException($"在 OodleUE 壓縮檔 ({zipName}) 中找不到 {libraryExtension} 動態函式庫。");
+            ?? throw new NativeLibraryVerificationException(
+                $"OodleUE 壓縮檔 {zipName}（SHA-256 已核對）中沒有本平台的 {libraryExtension} 動態函式庫，內容為：" +
+                string.Join("、", zip.Entries.Select(e => e.FullName)) +
+                "。這個發布版沒有本平台的建置（例如 clang-* 是 Linux 建置），無法讀取 Oodle 壓縮的 pak。");
 
         Directory.CreateDirectory(nativeLibDir);
         using (var entryStream = entry.Open())
