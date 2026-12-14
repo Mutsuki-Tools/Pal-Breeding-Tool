@@ -63,7 +63,8 @@ public sealed class AtomicDatasetPublisher
         string outputDirectory,
         bool allowRegression = false,
         DateTimeOffset? extractedAtUtc = null,
-        PalIconAssetBundle? iconAssets = null)
+        PalIconAssetBundle? iconAssets = null,
+        GameIconSet? gameIcons = null)
     {
         ArgumentNullException.ThrowIfNull(dataset);
         if (string.IsNullOrWhiteSpace(outputDirectory))
@@ -82,7 +83,7 @@ public sealed class AtomicDatasetPublisher
         }
 
         // Layer 1 validation gate (including icon coverage, license, WebP format & regression) must pass BEFORE touching any published output.
-        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression, iconAssets);
+        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression, iconAssets, gameIcons);
         if (!validation.IsValid)
         {
             return new PublishResult(
@@ -100,7 +101,7 @@ public sealed class AtomicDatasetPublisher
         var itemsJson = JsonSerializer.Serialize(dataset.Items, JsonDefaults.PrettyUtf8) + "\n";
         var progressionJson = JsonSerializer.Serialize(dataset.Progression, JsonDefaults.PrettyUtf8) + "\n";
 
-        var counts = DatasetValidator.ComputeCounts(dataset, iconAssets);
+        var counts = DatasetValidator.ComputeCounts(dataset, iconAssets, gameIcons);
         var modules = new SortedDictionary<string, ModuleManifestEntry>(StringComparer.Ordinal)
         {
             ["activeSkills"] = new ModuleManifestEntry(ActiveSkillsFileName, dataset.ActiveSkills.Skills.Count, ComputeSha256(activeSkillsJson)),
@@ -161,6 +162,40 @@ public sealed class AtomicDatasetPublisher
             {
                 stagedBinaryFiles.Add((GetPalIconOsRelativePath(palId), icon.WebpBytes, icon.Sha256));
             }
+        }
+
+        if (gameIcons is not null)
+        {
+            var iconEntries = new SortedDictionary<string, GameIconManifestEntry>(StringComparer.Ordinal);
+            var iconSources = new SortedDictionary<string, SortedDictionary<string, IconSourceRecord>>(StringComparer.Ordinal);
+            foreach (var category in GameIconCategories.All)
+            {
+                var icons = gameIcons.Icons.GetValueOrDefault(category) ?? new Dictionary<string, GameIcon>();
+                var expectedCount = gameIcons.ExpectedKeys.GetValueOrDefault(category)?.Count ?? icons.Count;
+                iconEntries[category] = new GameIconManifestEntry(
+                    Directory: $"assets/{category}",
+                    Format: "webp",
+                    Count: icons.Count,
+                    ExpectedCount: expectedCount,
+                    CoveragePercent: expectedCount == 0 ? 100.0 : Math.Round(icons.Count * 100.0 / expectedCount, 2),
+                    TotalBytes: icons.Values.Sum(i => (long)i.WebpBytes.Length),
+                    MaxSize: GameIconPipeline.MaxSize,
+                    Sha256: gameIcons.ComputeAggregateSha256(category));
+
+                var categorySources = new SortedDictionary<string, IconSourceRecord>(StringComparer.Ordinal);
+                foreach (var (key, icon) in icons.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+                {
+                    stagedBinaryFiles.Add((Path.Combine("assets", category, $"{key}.webp"), icon.WebpBytes, icon.Sha256));
+                    categorySources[key] = new IconSourceRecord(icon.SourceTexture, icon.SubstituteOf);
+                }
+
+                iconSources[category] = categorySources;
+            }
+
+            manifestAssets = (manifestAssets ?? new ManifestAssetsDocument()) with { Icons = iconEntries };
+            stagedTextFiles.Add((
+                Path.Combine("assets", "sources.json"),
+                JsonSerializer.Serialize(iconSources, JsonDefaults.PrettyUtf8) + "\n"));
         }
 
         var manifest = new ManifestDocument(
@@ -236,7 +271,30 @@ public sealed class AtomicDatasetPublisher
             else
             {
                 var staleIconRelPaths = new List<string>();
-                if (iconAssets is not null)
+                if (gameIcons is not null)
+                {
+                    var expectedIconSet = new HashSet<string>(
+                        stagedBinaryFiles.Select(f => f.RelativePath),
+                        StringComparer.OrdinalIgnoreCase);
+                    foreach (var category in GameIconCategories.All)
+                    {
+                        var existingDir = Path.Combine(fullOutputDir, "assets", category);
+                        if (!Directory.Exists(existingDir))
+                        {
+                            continue;
+                        }
+
+                        foreach (var existingFile in Directory.EnumerateFiles(existingDir, "*", SearchOption.TopDirectoryOnly))
+                        {
+                            var rel = Path.GetRelativePath(fullOutputDir, existingFile);
+                            if (!expectedIconSet.Contains(rel))
+                            {
+                                staleIconRelPaths.Add(rel);
+                            }
+                        }
+                    }
+                }
+                else if (iconAssets is not null)
                 {
                     var expectedIconSet = new HashSet<string>(
                         stagedBinaryFiles.Select(f => f.RelativePath),
@@ -339,6 +397,9 @@ public sealed class AtomicDatasetPublisher
             Errors: [],
             Warnings: validation.Warnings);
     }
+
+    /// <summary>assets/sources.json 的一筆：圖示取自哪張遊戲貼圖；借用別隻帕魯頭像時記錄借用對象。</summary>
+    public sealed record IconSourceRecord(string Texture, string? SubstituteOf);
 
     private static void EnsureParentDirectory(string filePath)
     {

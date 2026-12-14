@@ -64,7 +64,8 @@ public sealed record PalIconsManifestEntry(
     string Sha256);
 
 public sealed record ManifestAssetsDocument(
-    PalIconsManifestEntry? PalIcons = null);
+    PalIconsManifestEntry? PalIcons = null,
+    IReadOnlyDictionary<string, GameIconManifestEntry>? Icons = null);
 
 public static class AssetLicensePolicy
 {

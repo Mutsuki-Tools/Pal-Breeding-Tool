@@ -16,7 +16,8 @@ public static class DatasetValidator
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
         bool allowRegression,
-        PalIconAssetBundle? iconAssets = null)
+        PalIconAssetBundle? iconAssets = null,
+        GameIconSet? gameIcons = null)
     {
         ArgumentNullException.ThrowIfNull(dataset);
 
@@ -33,14 +34,16 @@ public static class DatasetValidator
         ValidateCrossTableReferences(dataset, errors);
         ValidateLocalizations(dataset, errors);
         ValidateIconAssets(dataset, iconAssets, errors);
-        ValidateRegression(dataset, previousManifest, allowRegression, iconAssets, errors, warnings);
+        ValidateGameIcons(dataset, gameIcons, errors);
+        ValidateRegression(dataset, previousManifest, allowRegression, iconAssets, gameIcons, errors, warnings);
 
         return new ValidationReport(errors.Count == 0, errors, warnings);
     }
 
     public static IReadOnlyDictionary<string, int> ComputeCounts(
         ExtractedCoreDataset dataset,
-        PalIconAssetBundle? iconAssets = null)
+        PalIconAssetBundle? iconAssets = null,
+        GameIconSet? gameIcons = null)
     {
         var counts = new SortedDictionary<string, int>(StringComparer.Ordinal)
         {
@@ -80,6 +83,14 @@ public static class DatasetValidator
         if (iconAssets is not null)
         {
             counts["palIcons"] = iconAssets.Icons.Count;
+        }
+
+        if (gameIcons is not null)
+        {
+            foreach (var (category, icons) in gameIcons.Icons)
+            {
+                counts[GetIconCountKey(category)] = icons.Count;
+            }
         }
 
         return counts;
@@ -1280,11 +1291,95 @@ public static class DatasetValidator
         }
     }
 
+    public const string IconCountKeyPrefix = "icons.";
+
+    public static string GetIconCountKey(string category) => IconCountKeyPrefix + category;
+
+    /// <summary>
+    /// 圖示閘門（工單 03）：五類圖示覆蓋率 100%、每個檔案是有效的 WebP、沒有孤兒檔；
+    /// 借用別隻帕魯的頭像只允許出現在 <see cref="GameIconCatalog.PalPortraitSubstitutes"/> 例外清單裡。
+    /// 應有的鍵由資料集自行推出，不採信圖示集自己宣告的清單。
+    /// </summary>
+    private static void ValidateGameIcons(ExtractedCoreDataset dataset, GameIconSet? gameIcons, List<string> errors)
+    {
+        if (gameIcons is null)
+        {
+            return;
+        }
+
+        var expectedByCategory = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal)
+        {
+            [GameIconCategories.Pals] = dataset.Pals.Select(p => p.Id).ToList(),
+            [GameIconCategories.Items] = dataset.Items
+                .Select(i => i.IconName)
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Select(n => n!)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList(),
+            [GameIconCategories.Elements] = CoreSchemaConstants.ValidElements.ToList(),
+            [GameIconCategories.Work] = CoreSchemaConstants.ImplementedWorkSuitabilities.ToList(),
+            [GameIconCategories.Ui] = GameIconCatalog.UiTextures.Keys.ToList(),
+        };
+
+        foreach (var (category, expectedKeys) in expectedByCategory)
+        {
+            var icons = gameIcons.Icons.GetValueOrDefault(category) ?? new Dictionary<string, GameIcon>();
+            // 道具的 iconName 在資料表與 items.json 間可能只差大小寫
+            var keyComparer = category == GameIconCategories.Items ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+            var iconKeys = icons.Keys.ToHashSet(keyComparer);
+            var expectedSet = expectedKeys.ToHashSet(keyComparer);
+
+            var missing = expectedKeys.Where(k => !iconKeys.Contains(k)).Order(StringComparer.Ordinal).ToList();
+            if (missing.Count > 0)
+            {
+                var sample = string.Join(", ", missing.Take(10));
+                var suffix = missing.Count > 10 ? $" ...等共 {missing.Count} 個" : "";
+                errors.Add($"圖示覆蓋率未達 100%：{category} 實際 {expectedKeys.Count - missing.Count}/{expectedKeys.Count}，缺少：{sample}{suffix}");
+            }
+
+            foreach (var (key, icon) in icons.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                if (!expectedSet.Contains(key))
+                {
+                    errors.Add($"圖示 {category}/{key} 不對應任何資料，是孤兒檔。");
+                }
+
+                if (!PalIconProcessor.IsValidWebp(icon.WebpBytes))
+                {
+                    errors.Add($"圖示 {category}/{key} 不是有效的 WebP。");
+                }
+                else if (icon.WebpBytes.Length > PalIconProcessor.MaxAllowedSingleIconBytes)
+                {
+                    errors.Add($"圖示 {category}/{key} 體積過大（{icon.WebpBytes.Length:N0} bytes）。");
+                }
+
+                if (icon.Width <= 0 || icon.Height <= 0 || icon.Width > GameIconPipeline.MaxSize || icon.Height > GameIconPipeline.MaxSize)
+                {
+                    errors.Add($"圖示 {category}/{key} 尺寸不合規定（{icon.Width}x{icon.Height}，上限 {GameIconPipeline.MaxSize}）。");
+                }
+
+                if (string.IsNullOrWhiteSpace(icon.SourceTexture))
+                {
+                    errors.Add($"圖示 {category}/{key} 沒有記錄來源貼圖。");
+                }
+
+                if (icon.SubstituteOf is not null &&
+                    !(category == GameIconCategories.Pals &&
+                      GameIconCatalog.PalPortraitSubstitutes.TryGetValue(key, out var allowed) &&
+                      allowed == icon.SubstituteOf))
+                {
+                    errors.Add($"圖示 {category}/{key} 借用了 {icon.SubstituteOf} 的貼圖，但不在例外清單中。");
+                }
+            }
+        }
+    }
+
     private static void ValidateRegression(
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
         bool allowRegression,
         PalIconAssetBundle? iconAssets,
+        GameIconSet? gameIcons,
         List<string> errors,
         List<string> warnings)
     {
@@ -1293,7 +1388,7 @@ public static class DatasetValidator
             return;
         }
 
-        var currentCounts = ComputeCounts(dataset, iconAssets);
+        var currentCounts = ComputeCounts(dataset, iconAssets, gameIcons);
         var guardedKeys = new List<string>
         {
             "pals",
@@ -1320,7 +1415,8 @@ public static class DatasetValidator
 
         foreach (var prevKey in previousManifest.Counts.Keys.OrderBy(k => k, StringComparer.Ordinal))
         {
-            if (prevKey.StartsWith(CoreSchemaConstants.LocalizationModuleKeyPrefix, StringComparison.Ordinal) &&
+            if ((prevKey.StartsWith(CoreSchemaConstants.LocalizationModuleKeyPrefix, StringComparison.Ordinal) ||
+                 prevKey.StartsWith(IconCountKeyPrefix, StringComparison.Ordinal)) &&
                 !guardedKeys.Contains(prevKey))
             {
                 guardedKeys.Add(prevKey);
