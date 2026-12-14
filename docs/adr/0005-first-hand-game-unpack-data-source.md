@@ -21,25 +21,23 @@ supersedes: 0001-server-first-data-pipeline
 - 重建資料需要維護者持有的 Steam 版遊戲本體與 Windows 版專用伺服器（路徑由 `game-paths.local.json` 設定），不再能在沒有遊戲的機器上一鍵重建。
 - `manifest.json` 以 `firstHand` 記錄第一手版本（遊戲版本、兩個 pak 與兩個主執行檔的大小與 SHA-256、讀過的 `.cache/` 檔案總指紋），不再記錄 SteamCMD Build ID；`assets/sources.json` 記錄每張圖示取自哪張遊戲貼圖。
 - 圖示覆蓋率是驗證閘門的一部分：帕魯、道具、屬性、工作適應性與介面五類任何一張缺圖，整次產出就不發布。遊戲本身缺圖時只能以明列的例外清單處理（目前只有花冠葉泥泥暫用葉泥泥頭像）。
-- 應用程式必須顯示版權聲明；聲明文字草稿見下節，**待維護者審核**後才算定稿。
+- 應用程式必須顯示下節的版權聲明。
 
-## 版權聲明草稿（待維護者審核）
+## 版權聲明（2026-12-14 維護者定稿）
 
-> 以下文字尚未定稿，維護者審核後才可用於應用程式的「關於」頁面與狀態列授權聲明。
+應用程式依目前語系顯示對應的一段。
 
 **繁體中文**
 
 > 本工具為玩家自製的非官方輔助工具，與 Pocketpair, Inc. 無任何關聯，亦未獲其認可或贊助。
-> 《幻獸帕魯》（Palworld）之遊戲圖示、帕魯與道具名稱、遊戲文字及機制公式等，著作權均屬 Pocketpair, Inc. 所有。本工具使用的遊戲資料與圖示，由維護者自其合法持有的 Steam 版遊戲本體與專用伺服器拆包取得，僅供玩家查詢配種與養成資訊使用。
+> 《幻獸帕魯》（Palworld）之遊戲圖示、帕魯與道具名稱、遊戲文字及機制公式等，著作權均屬 Pocketpair, Inc. 所有。
 
 **English**
 
 > This is an unofficial fan-made tool. It is not affiliated with, endorsed or sponsored by Pocketpair, Inc.
-> Palworld game icons, Pal and item names, in-game text and game mechanics are copyright © Pocketpair, Inc. The game data and icons used here were extracted by the maintainer from legally owned Steam copies of the game and its dedicated server, solely to help players look up breeding and training information.
+> Palworld game icons, Pal and item names, in-game text and game mechanics are copyright © Pocketpair, Inc.
 
 **日本語**
 
 > 本ツールはファンが制作した非公式の補助ツールであり、株式会社ポケットペアとは一切関係がなく、同社の承認・後援を受けたものではありません。
-> 『パルワールド』のゲームアイコン、パルおよびアイテムの名称、ゲーム内テキスト、ゲームの仕組みに関する著作権は、株式会社ポケットペアに帰属します。本ツールで使用しているゲームデータとアイコンは、管理者が正規に所有する Steam 版ゲーム本体および専用サーバーから抽出したもので、プレイヤーが配合・育成情報を調べる目的にのみ使用しています。
-
-審核時請確認：公司名稱的寫法（`Pocketpair, Inc.`／株式会社ポケットペア）、是否需要加註遊戲商標、聲明顯示的位置與語系切換方式。
+> 『パルワールド』のゲームアイコン、パルおよびアイテムの名称、ゲーム内テキスト、ゲームの仕組みに関する著作権は、株式会社ポケットペアに帰属します。

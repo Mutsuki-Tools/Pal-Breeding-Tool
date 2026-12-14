@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: resolved
 Type: task
 
 # 03: 資料解讀指令
@@ -94,3 +94,4 @@ Type: task
   - `Breeding/BreedingSolver.cs` 仍寫死「同種配種得同種」這一步（第 95 行附近）。`sameSpeciesProducesSelf` 已從資料移除，所以 `verify-breeding` 目前仍與 PalCalc 一致；但依研究 R3，奧滄鯨與花冠葉泥泥是例外，工單 04 要以遊戲規則重寫。
   - `verify-breeding` 的 PalCalc 黃金基準需要下載（`--golden` 未給時），這是工具中唯一連網的地方。突變測試向量與黃金基準匯出（§4.3-1、§4.4）由工單 04 處理。
   - `Probe/IAssetArchiveReader` 還留著 `UsedUsmap`、`UsmapPath`、`InspectTexture`、`InspectLocres` 等探測用成員，目前只有 `unpack` 與測試替身會實作。可以等工單 04 調整讀取介面時一併整理。
+- **2026-12-14（Claude，結案）**：專案負責人審查通過，分支已快轉合併到 `main`。審查時以新舊 `pals.json` 比對，可由突變取得 143 種、無法配種取得 33 隻，與研究 R3 一致。版權聲明由維護者定稿：繁中、英、日三語各保留兩句，內容是「非官方、與 Pocketpair 無關」與「著作權屬於 Pocketpair」，刪除描述拆包來源的那一句。定稿文字見 ADR-0005。
