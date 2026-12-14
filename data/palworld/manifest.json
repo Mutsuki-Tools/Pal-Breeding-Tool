@@ -1,10 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
-  "buildId": "25247047",
+  "schemaVersion": "2.0.0",
   "gameVersion": "1.0.5.102999",
-  "extractedAtUtc": "2026-11-22T19:29:02.459282+00:00",
-  "usedUsmap": false,
-  "source": "Palworld Dedicated Server (Steam App 2394010)",
+  "extractedAtUtc": "2026-12-14T03:19:59.332274+00:00",
+  "source": "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack",
   "counts": {
     "activeSkills": 320,
     "activeSkillsEggOnly": 11,
@@ -14,13 +12,17 @@
     "cakes": 5,
     "expLevels": 100,
     "friendshipRanks": 14,
+    "icons.elements": 9,
+    "icons.items": 181,
+    "icons.pals": 299,
+    "icons.ui": 7,
+    "icons.work": 12,
     "items": 449,
     "l10n:en": 1704,
     "l10n:ja": 1704,
     "l10n:zh-Hant": 1704,
     "labResearch": 168,
     "palGearWithTechUnlock": 124,
-    "palIcons": 299,
     "palSoulUpgrades": 20,
     "pals": 299,
     "palsBreedable": 299,
@@ -43,7 +45,7 @@
     "breeding": {
       "file": "breeding.json",
       "count": 250,
-      "sha256": "bf8775793caa28c9c646eea57208660a74bc7b8bc2b8ec8d0ea85810a5b805cc"
+      "sha256": "72dc4b09b54e4d7de8ce1fd818c06dffeb1ea89ad1cf1d9dbcfcc6351493fccf"
     },
     "items": {
       "file": "items.json",
@@ -53,22 +55,22 @@
     "l10n:en": {
       "file": "l10n/en.json",
       "count": 1704,
-      "sha256": "80575ed54e353e7f7fd74683f917c0d8184f57148cb3ebf7018d1db705c63a48"
+      "sha256": "10127a2da25b9764c48eb05bc15364fedf72a8272841e82ea8bf36b0a13d7c49"
     },
     "l10n:ja": {
       "file": "l10n/ja.json",
       "count": 1704,
-      "sha256": "816814690f94e9ebb1bf09eef34507209330543761b29c9ace6e01f2cc9357d8"
+      "sha256": "ab98d59375a8776a56e6d26cdf95b004abfdad3dc9ed3e80b6ce687c9357ac72"
     },
     "l10n:zh-Hant": {
       "file": "l10n/zh-Hant.json",
       "count": 1704,
-      "sha256": "79d6f654f71f01064b2c11c21bc5b367490f71301c7701ad34a41b38b4535ab8"
+      "sha256": "e418015490289f927c361faef3d36e6079b3cc1eaab4e4af9e7ad2a9650fae3f"
     },
     "pals": {
       "file": "pals.json",
       "count": 299,
-      "sha256": "983918336a4d5edf6c54e18c9da53b7672fb852f52ff4f58ae802515ee8ea838"
+      "sha256": "64037cd1d168e653c75ec040b134432a73b9f5743d13528fd77757641354384a"
     },
     "partnerSkills": {
       "file": "partner-skills.json",
@@ -95,23 +97,89 @@
     "DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。"
   ],
   "localizationSources": {
-    "en": "Palworld Dedicated Server (Steam App 2394010)",
-    "ja": "Palworld Dedicated Server (Steam App 2394010)",
-    "zh-Hant": "Palworld Dedicated Server (Steam App 2394010)"
+    "en": "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack",
+    "ja": "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack",
+    "zh-Hant": "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack"
   },
   "assets": {
-    "palIcons": {
-      "directory": "assets/pals",
-      "format": "webp",
-      "count": 299,
-      "expectedCount": 299,
-      "coveragePercent": 100,
-      "totalBytes": 1201270,
-      "maxWidth": 128,
-      "maxHeight": 128,
-      "source": "tylercamp/palcalc (PalCalc.UI/Resources/Pals)",
-      "license": "MIT",
-      "sha256": "90142d5c23586ea062c617996e71b3c6bcd3d441295e278c3b4ddc2b49b0163f"
+    "icons": {
+      "elements": {
+        "directory": "assets/elements",
+        "format": "webp",
+        "count": 9,
+        "expectedCount": 9,
+        "coveragePercent": 100,
+        "totalBytes": 17934,
+        "maxSize": 128,
+        "sha256": "fbb9f0edba5af42c884105a63c2b6a25cb11e2d349a189ea4223b76b8aaa39d1"
+      },
+      "items": {
+        "directory": "assets/items",
+        "format": "webp",
+        "count": 181,
+        "expectedCount": 181,
+        "coveragePercent": 100,
+        "totalBytes": 795730,
+        "maxSize": 128,
+        "sha256": "11ba481fc73202e04b4216d9aaceec165f7e420ad11bf17e719b57e6b492212c"
+      },
+      "pals": {
+        "directory": "assets/pals",
+        "format": "webp",
+        "count": 299,
+        "expectedCount": 299,
+        "coveragePercent": 100,
+        "totalBytes": 1410794,
+        "maxSize": 128,
+        "sha256": "941dcb14cc1f242c699d41b09bf81f427d568300ffc0699a7aa4477568cc1a73"
+      },
+      "ui": {
+        "directory": "assets/ui",
+        "format": "webp",
+        "count": 7,
+        "expectedCount": 7,
+        "coveragePercent": 100,
+        "totalBytes": 16936,
+        "maxSize": 128,
+        "sha256": "88d8cef6354cdf62ba3214969939557fd5671353621bfbbe1bebc4aa2735a55d"
+      },
+      "work": {
+        "directory": "assets/work",
+        "format": "webp",
+        "count": 12,
+        "expectedCount": 12,
+        "coveragePercent": 100,
+        "totalBytes": 25582,
+        "maxSize": 128,
+        "sha256": "cfde90720ae5b49b064016e73f44fd182ffd9cca1ff8213f3e2916396d132f4e"
+      }
     }
+  },
+  "firstHand": {
+    "gameVersion": "1.0.5.102999",
+    "inputs": {
+      "palworldPak": {
+        "version": "1.0.5.102999",
+        "size": 39254065482,
+        "sha256": "bf0e5a4e11e925e0a222ad8f6ff19afc344c2a1570f79c7f9a0f54152061973b"
+      },
+      "palworldExecutable": {
+        "version": "1.0.5.102999",
+        "size": 161802312,
+        "sha256": "e590b5e7bfaa3fea40fab1a02cc72c8fc5fd6f8631ef2308e95ac56c25195837"
+      },
+      "palServerPak": {
+        "version": "1.0.5.102999",
+        "size": 5137179101,
+        "sha256": "6ebb8cbf70709d89a7b09d617165b8899351f6be732042d4e9c039c5b9c5bbbe"
+      },
+      "palServerExecutable": {
+        "version": "1.0.5.102999",
+        "size": 152583168,
+        "sha256": "21a98a4c2cad9453bcc19abb167d55ddb09e36d207bee59623ac2c144394e284"
+      }
+    },
+    "cacheFilesRead": 920,
+    "cacheFilesSha256": "8a2daf3f844a8c2366fad340d49354790fe80eb8a03dcce76e93075193bec3e2"
   }
 }

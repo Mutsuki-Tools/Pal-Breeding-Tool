@@ -1,6 +1,5 @@
 {
   "rules": {
-    "sameSpeciesProducesSelf": true,
     "talentInheritWeights": [
       3,
       2,

@@ -1,0 +1,2044 @@
+{
+  "elements": {
+    "Dark": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_05",
+      "substituteOf": null
+    },
+    "Dragon": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_06",
+      "substituteOf": null
+    },
+    "Earth": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_07",
+      "substituteOf": null
+    },
+    "Electricity": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_03",
+      "substituteOf": null
+    },
+    "Fire": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_01",
+      "substituteOf": null
+    },
+    "Ice": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_08",
+      "substituteOf": null
+    },
+    "Leaf": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_04",
+      "substituteOf": null
+    },
+    "Normal": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_00",
+      "substituteOf": null
+    },
+    "Water": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_element_02",
+      "substituteOf": null
+    }
+  },
+  "items": {
+    "AncientParts2": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_AncientParts2",
+      "substituteOf": null
+    },
+    "Arrow": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Ammo_Arrow",
+      "substituteOf": null
+    },
+    "Berries": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Berries",
+      "substituteOf": null
+    },
+    "BerrySeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_BerrySeeds",
+      "substituteOf": null
+    },
+    "Bone": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Bone",
+      "substituteOf": null
+    },
+    "Cake": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Cake",
+      "substituteOf": null
+    },
+    "Cake02": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Cake02",
+      "substituteOf": null
+    },
+    "Cake03": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Cake03",
+      "substituteOf": null
+    },
+    "Cake04": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Cake04",
+      "substituteOf": null
+    },
+    "Cake05": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Cake05",
+      "substituteOf": null
+    },
+    "CapturePrism": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalSphere",
+      "substituteOf": null
+    },
+    "CarbonFiber": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_CarbonFiber",
+      "substituteOf": null
+    },
+    "Carrot": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Carrot",
+      "substituteOf": null
+    },
+    "CarrotSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_CarrotSeeds",
+      "substituteOf": null
+    },
+    "Chromium": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Chromium",
+      "substituteOf": null
+    },
+    "Cloth": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Cloth",
+      "substituteOf": null
+    },
+    "Coal": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Coal",
+      "substituteOf": null
+    },
+    "CopperIngot": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_CopperIngot",
+      "substituteOf": null
+    },
+    "CopperOre": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_CopperOre",
+      "substituteOf": null
+    },
+    "CrudeOil": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_CrudeOil",
+      "substituteOf": null
+    },
+    "Diamond": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Diamond",
+      "substituteOf": null
+    },
+    "DogCoin": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_DogCoin",
+      "substituteOf": null
+    },
+    "Eemerald": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Eemerald",
+      "substituteOf": null
+    },
+    "Egg": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Egg",
+      "substituteOf": null
+    },
+    "ElectricOrgan": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_ElectricOrgan",
+      "substituteOf": null
+    },
+    "ExpBoost_04": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_ExpBoost_04",
+      "substituteOf": null
+    },
+    "Fiber": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Fiber",
+      "substituteOf": null
+    },
+    "FireOrgan": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_FireOrgan",
+      "substituteOf": null
+    },
+    "Fruit__defense_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Fruit__defense_01",
+      "substituteOf": null
+    },
+    "Fruit_attack_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Fruit_attack_01",
+      "substituteOf": null
+    },
+    "Fruit_hp_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Fruit_hp_01",
+      "substituteOf": null
+    },
+    "GunPowder2": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Gunpowder2",
+      "substituteOf": null
+    },
+    "HealingMushroom": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_HealingMushroom",
+      "substituteOf": null
+    },
+    "Herbs": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Herbs",
+      "substituteOf": null
+    },
+    "Honey": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Honey",
+      "substituteOf": null
+    },
+    "Horn": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Horn",
+      "substituteOf": null
+    },
+    "IceOrgan": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_IceOrgan",
+      "substituteOf": null
+    },
+    "Leather": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Leather",
+      "substituteOf": null
+    },
+    "LettuceSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_LettuceSeeds",
+      "substituteOf": null
+    },
+    "ManganeseOre": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_ManganeseOre",
+      "substituteOf": null
+    },
+    "Meat_BerryGoat": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_BerryGoat",
+      "substituteOf": null
+    },
+    "Meat_Boar": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_Boar",
+      "substituteOf": null
+    },
+    "Meat_ChickenPal": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_ChickenPal",
+      "substituteOf": null
+    },
+    "Meat_CowPal": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_CowPal",
+      "substituteOf": null
+    },
+    "Meat_Deer": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_Deer",
+      "substituteOf": null
+    },
+    "Meat_Eagle": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_Eagle",
+      "substituteOf": null
+    },
+    "Meat_GrassMammoth": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_GrassMammoth",
+      "substituteOf": null
+    },
+    "Meat_IceCrocodile": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Meat_IceCrocodile",
+      "substituteOf": null
+    },
+    "Meat_IceDeer": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_IceDeer",
+      "substituteOf": null
+    },
+    "Meat_JellyfishFairy": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Meat_JellyfishFairy",
+      "substituteOf": null
+    },
+    "Meat_JellyfishGhost": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Meat_JellyfishGhost",
+      "substituteOf": null
+    },
+    "Meat_Kelpie": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_Kelpie",
+      "substituteOf": null
+    },
+    "Meat_LazyCatfish": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_LazyCatfish",
+      "substituteOf": null
+    },
+    "Meat_OctopusGirl": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_food_Meat_OctopusGirl",
+      "substituteOf": null
+    },
+    "Meat_SakuraSaurus": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_SakuraSaurus",
+      "substituteOf": null
+    },
+    "Meat_SheepBall": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_SheepBall",
+      "substituteOf": null
+    },
+    "Meat_SwordCutlassFish": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Meat_SwordCutlassFish",
+      "substituteOf": null
+    },
+    "MeteorDrop": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_MeteorDrop",
+      "substituteOf": null
+    },
+    "Milk": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Milk",
+      "substituteOf": null
+    },
+    "Money": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Money",
+      "substituteOf": null
+    },
+    "Mushroom": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Mushroom",
+      "substituteOf": null
+    },
+    "Narcotic": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Narcotic",
+      "substituteOf": null
+    },
+    "NightStone": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_NightStone",
+      "substituteOf": null
+    },
+    "OnionSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_OnionSeeds",
+      "substituteOf": null
+    },
+    "Opium": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Opium",
+      "substituteOf": null
+    },
+    "PalAwakening_Dark": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Dark",
+      "substituteOf": null
+    },
+    "PalAwakening_Dragon": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Dragon",
+      "substituteOf": null
+    },
+    "PalAwakening_Electric": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Electric",
+      "substituteOf": null
+    },
+    "PalAwakening_Fire": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Fire",
+      "substituteOf": null
+    },
+    "PalAwakening_Grass": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Grass",
+      "substituteOf": null
+    },
+    "PalAwakening_Ground": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Ground",
+      "substituteOf": null
+    },
+    "PalAwakening_Ice": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Ice",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Dark": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Dark",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Dragon": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Dragon",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Electric": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Electric",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Fire": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Fire",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Grass": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Grass",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Ground": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Ground",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Ice": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Ice",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Neutral": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalAwakening_Material_Neutral",
+      "substituteOf": null
+    },
+    "PalAwakening_Material_Water": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalAwakening_Material_Water",
+      "substituteOf": null
+    },
+    "PalAwakening_Neutral": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Neutral",
+      "substituteOf": null
+    },
+    "PalAwakening_Water": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalAwakening_Water",
+      "substituteOf": null
+    },
+    "PalDarkParts": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalDarkParts",
+      "substituteOf": null
+    },
+    "PalEgg_Dark_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Dark_01",
+      "substituteOf": null
+    },
+    "PalEgg_Dragon_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Dragon_01",
+      "substituteOf": null
+    },
+    "PalEgg_Earth_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Earth_01",
+      "substituteOf": null
+    },
+    "PalEgg_Electricity_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Electricity_01",
+      "substituteOf": null
+    },
+    "PalEgg_Fire_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Fire_01",
+      "substituteOf": null
+    },
+    "PalEgg_Ice_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Ice_01",
+      "substituteOf": null
+    },
+    "PalEgg_Leaf_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Leaf_01",
+      "substituteOf": null
+    },
+    "PalEgg_MutationPal": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_MutationPal",
+      "substituteOf": null
+    },
+    "PalEgg_Normal_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg",
+      "substituteOf": null
+    },
+    "PalEgg_Water_01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_Water_01",
+      "substituteOf": null
+    },
+    "PalFluid": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalFluid",
+      "substituteOf": null
+    },
+    "PalGenderReverse": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalGenderReverse",
+      "substituteOf": null
+    },
+    "PalItem_CaptainPenguin": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_CaptainPenguin",
+      "substituteOf": null
+    },
+    "PalItem_CatMage": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_CatMage",
+      "substituteOf": null
+    },
+    "PalItem_ColorfulBird": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_ColorfulBird",
+      "substituteOf": null
+    },
+    "PalItem_LizardMan": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_LizardMan",
+      "substituteOf": null
+    },
+    "PalItem_MopBaby": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_MopBaby",
+      "substituteOf": null
+    },
+    "PalItem_NegativeOctopus": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_NegativeOctopus",
+      "substituteOf": null
+    },
+    "PalItem_PinkRabbit": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_PinkRabbit",
+      "substituteOf": null
+    },
+    "PalItem_PlantSlime": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_PlantSlime",
+      "substituteOf": null
+    },
+    "PalItem_RaijinDaughter": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalItem_RaijinDaughter",
+      "substituteOf": null
+    },
+    "PalOil": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalOil",
+      "substituteOf": null
+    },
+    "PalPassiveSkillChange": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalPassiveSkillChange",
+      "substituteOf": null
+    },
+    "PalPassiveSkillChange_Consumable": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalPassiveSkillChange_Consumable",
+      "substituteOf": null
+    },
+    "PalSphere_Giga": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalSphere_Giga",
+      "substituteOf": null
+    },
+    "PalSphere_Mega": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalSphere_Mega",
+      "substituteOf": null
+    },
+    "PalSphere_Tera": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalSphere_Tera",
+      "substituteOf": null
+    },
+    "PalUpgradeStone1": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalUpgradeStone",
+      "substituteOf": null
+    },
+    "PalUpgradeStone2": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalUpgradeStone2",
+      "substituteOf": null
+    },
+    "PalUpgradeStone3": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalUpgradeStone3",
+      "substituteOf": null
+    },
+    "PalUpgradeStone4": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_PalUpgradeStone4",
+      "substituteOf": null
+    },
+    "Pal_crystal_S": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Pal_crystal_S",
+      "substituteOf": null
+    },
+    "Plastic": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Plastic",
+      "substituteOf": null
+    },
+    "PoisonMushroom": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_PoisonMushroom",
+      "substituteOf": null
+    },
+    "Poppy": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Poppy",
+      "substituteOf": null
+    },
+    "PotatoSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PotatoSeeds",
+      "substituteOf": null
+    },
+    "Potion_High": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Potion_High",
+      "substituteOf": null
+    },
+    "Quartz": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Quartz",
+      "substituteOf": null
+    },
+    "RainbowCrystal": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_RainbowCrystal",
+      "substituteOf": null
+    },
+    "Ruby": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Ruby",
+      "substituteOf": null
+    },
+    "Sapphire": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Sapphire",
+      "substituteOf": null
+    },
+    "SkillCard_Dark": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Dark",
+      "substituteOf": null
+    },
+    "SkillCard_Dragon": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Dragon",
+      "substituteOf": null
+    },
+    "SkillCard_Earth": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Earth",
+      "substituteOf": null
+    },
+    "SkillCard_Electric": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Electric",
+      "substituteOf": null
+    },
+    "SkillCard_Flame": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Flame",
+      "substituteOf": null
+    },
+    "SkillCard_Frost": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Frost",
+      "substituteOf": null
+    },
+    "SkillCard_Grass": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Grass",
+      "substituteOf": null
+    },
+    "SkillCard_Neutral": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Neutral",
+      "substituteOf": null
+    },
+    "SkillCard_Water": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_SkillCard_Water",
+      "substituteOf": null
+    },
+    "SkillUnlock_AssaultRifle": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_AssaultRifle",
+      "substituteOf": null
+    },
+    "SkillUnlock_Gloves": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Gloves",
+      "substituteOf": null
+    },
+    "SkillUnlock_Grenadelauncher": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Grenadelauncher",
+      "substituteOf": null
+    },
+    "SkillUnlock_Hammer": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Hammer",
+      "substituteOf": null
+    },
+    "SkillUnlock_Harness": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Harness",
+      "substituteOf": null
+    },
+    "SkillUnlock_Launcher": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Launcher",
+      "substituteOf": null
+    },
+    "SkillUnlock_Minigun": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Minigun",
+      "substituteOf": null
+    },
+    "SkillUnlock_MultiMissile": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_MultiMissile",
+      "substituteOf": null
+    },
+    "SkillUnlock_SMG": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_SMG",
+      "substituteOf": null
+    },
+    "SkillUnlock_Saddle": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Saddle",
+      "substituteOf": null
+    },
+    "SkillUnlock_Shotgun": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Essential_SkillUnlock_Shotgun",
+      "substituteOf": null
+    },
+    "SkyIslandOre": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_SkyIslandOre",
+      "substituteOf": null
+    },
+    "Spear_QueenBee": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Weapon_Spear_QueenBee",
+      "substituteOf": null
+    },
+    "StainlessSteel": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_StainlessSteel",
+      "substituteOf": null
+    },
+    "StatusPointResetSan": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_StatusPointResetSan",
+      "substituteOf": null
+    },
+    "Sulfur": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Sulfur",
+      "substituteOf": null
+    },
+    "Sweet": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Sweet",
+      "substituteOf": null
+    },
+    "Sweet_Caramel": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Food_Sweet_Caramel",
+      "substituteOf": null
+    },
+    "TechnologyBook_G1": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_TechnologyBook_G1",
+      "substituteOf": null
+    },
+    "TechnologyBook_G2": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_TechnologyBook_G2",
+      "substituteOf": null
+    },
+    "Thermal_Core": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Thermal_Core",
+      "substituteOf": null
+    },
+    "TomatoSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_TomatoSeeds",
+      "substituteOf": null
+    },
+    "TreasureBoxKey01": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_TreasureBoxKey01",
+      "substituteOf": null
+    },
+    "TreasureBoxKey02": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_TreasureBoxKey02",
+      "substituteOf": null
+    },
+    "Venom": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Venom",
+      "substituteOf": null
+    },
+    "WheatSeeds": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WheatSeeds",
+      "substituteOf": null
+    },
+    "Wood_Fine": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Wood_Fine",
+      "substituteOf": null
+    },
+    "Wool": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Wool",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Collection": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_05",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Cool": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_10",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Deforest": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_06",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_EmitFlame": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_00",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_GenerateElectricity": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_03",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Handcraft": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_04",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Mining": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_07",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_MonsterFarm": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_12",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_ProductMedicine": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_08",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Seeding": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_02",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Transport": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_11",
+      "substituteOf": null
+    },
+    "WorkSuitability_AddTicket_Watering": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Consume_PalWorkLvUp_01",
+      "substituteOf": null
+    },
+    "WorldTreeHolyWater": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeHolyWater",
+      "substituteOf": null
+    },
+    "WorldTreeRelic_1": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeRelic_1",
+      "substituteOf": null
+    },
+    "WorldTreeRelic_2": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeRelic_2",
+      "substituteOf": null
+    },
+    "WorldTreeRelic_3": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeRelic_3",
+      "substituteOf": null
+    },
+    "WorldTreeRelic_4": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeRelic_4",
+      "substituteOf": null
+    },
+    "WorldTreeRelic_5": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_WorldTreeRelic_5",
+      "substituteOf": null
+    },
+    "YakushimaIngot001": {
+      "texture": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_YakushimaIngot001",
+      "substituteOf": null
+    }
+  },
+  "pals": {
+    "Alpaca": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Alpaca_icon_normal",
+      "substituteOf": null
+    },
+    "AmaterasuWolf": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_AmaterasuWolf_icon_normal",
+      "substituteOf": null
+    },
+    "AmaterasuWolf_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_AmaterasuWolf_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "Anubis": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Anubis_icon_normal",
+      "substituteOf": null
+    },
+    "BadCatgirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BadCatgirl_icon_normal",
+      "substituteOf": null
+    },
+    "Baphomet": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Baphomet_icon_normal",
+      "substituteOf": null
+    },
+    "Baphomet_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Baphomet_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "Bastet": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Bastet_icon_normal",
+      "substituteOf": null
+    },
+    "Bastet_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Bastet_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "BerryGoat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BerryGoat_icon_normal",
+      "substituteOf": null
+    },
+    "BerryGoat_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BerryGoat_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "BirdDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BirdDragon_icon_normal",
+      "substituteOf": null
+    },
+    "BirdDragon_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BirdDragon_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "BlackCentaur": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlackCentaur_icon_normal",
+      "substituteOf": null
+    },
+    "BlackGriffon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlackGriffon_icon_normal",
+      "substituteOf": null
+    },
+    "BlackMetalDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlackMetalDragon_icon_normal",
+      "substituteOf": null
+    },
+    "BlackPuppy": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlackPuppy_icon_normal",
+      "substituteOf": null
+    },
+    "BlackPuppy_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlackPuppy_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "BlueDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlueDragon_icon_normal",
+      "substituteOf": null
+    },
+    "BlueDragon_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlueDragon_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "BluePlatypus": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BluePlatypus_icon_normal",
+      "substituteOf": null
+    },
+    "BluePlatypus_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BluePlatypus_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "BlueSkyDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlueSkyDragon_icon_normal",
+      "substituteOf": null
+    },
+    "BlueThunderHorse": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlueThunderHorse_icon_normal",
+      "substituteOf": null
+    },
+    "BlueberryFairy": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BlueberryFairy_icon_normal",
+      "substituteOf": null
+    },
+    "Boar": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Boar_icon_normal",
+      "substituteOf": null
+    },
+    "BrownRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_BrownRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "CactusDoll": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CactusDoll_icon_normal",
+      "substituteOf": null
+    },
+    "CactusDoll_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CactusDoll_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "CandleGhost": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CandleGhost_icon_normal",
+      "substituteOf": null
+    },
+    "CaptainPenguin": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CaptainPenguin_icon_normal",
+      "substituteOf": null
+    },
+    "CaptainPenguin_Black": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CaptainPenguin_Black_icon_normal",
+      "substituteOf": null
+    },
+    "Carbunclo": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Carbunclo_icon_normal",
+      "substituteOf": null
+    },
+    "CatBat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CatBat_icon_normal",
+      "substituteOf": null
+    },
+    "CatMage": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CatMage_icon_normal",
+      "substituteOf": null
+    },
+    "CatMage_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CatMage_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "CatVampire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CatVampire_icon_normal",
+      "substituteOf": null
+    },
+    "ChickenPal": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ChickenPal_icon_normal",
+      "substituteOf": null
+    },
+    "ClioneTwins": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ClioneTwins_icon_normal",
+      "substituteOf": null
+    },
+    "CloverFairy": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CloverFairy_icon_normal",
+      "substituteOf": null
+    },
+    "ClownRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ClownRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "ColorfulBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ColorfulBird_icon_normal",
+      "substituteOf": null
+    },
+    "CowPal": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CowPal_icon_normal",
+      "substituteOf": null
+    },
+    "CubeTurtle": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CubeTurtle_icon_normal",
+      "substituteOf": null
+    },
+    "CubeTurtle_Neutral": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CubeTurtle_Neutral_icon_normal",
+      "substituteOf": null
+    },
+    "CuteButterfly": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CuteButterfly_icon_normal",
+      "substituteOf": null
+    },
+    "CuteFox": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CuteFox_icon_normal",
+      "substituteOf": null
+    },
+    "CuteMole": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_CuteMole_icon_normal",
+      "substituteOf": null
+    },
+    "DandelionGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DandelionGirl_icon_normal",
+      "substituteOf": null
+    },
+    "DarkAlien": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkAlien_icon_normal",
+      "substituteOf": null
+    },
+    "DarkCrow": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkCrow_icon_normal",
+      "substituteOf": null
+    },
+    "DarkFlameFox": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkFlameFox_icon_normal",
+      "substituteOf": null
+    },
+    "DarkMechaDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkMechaDragon_icon_normal",
+      "substituteOf": null
+    },
+    "DarkScorpion": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkScorpion_icon_normal",
+      "substituteOf": null
+    },
+    "DarkScorpion_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DarkScorpion_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "Deer": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Deer_icon_normal",
+      "substituteOf": null
+    },
+    "Deer_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Deer_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "DomeArmorDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DomeArmorDragon_icon_normal",
+      "substituteOf": null
+    },
+    "DreamDemon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DreamDemon_icon_normal",
+      "substituteOf": null
+    },
+    "DrillGame": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_DrillGame_icon_normal",
+      "substituteOf": null
+    },
+    "Eagle": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Eagle_icon_normal",
+      "substituteOf": null
+    },
+    "ElecCat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecCat_icon_normal",
+      "substituteOf": null
+    },
+    "ElecLizard": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecLizard_icon_normal",
+      "substituteOf": null
+    },
+    "ElecPanda": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecPanda_icon_normal",
+      "substituteOf": null
+    },
+    "ElecPomeranian": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecPomeranian_icon_normal",
+      "substituteOf": null
+    },
+    "ElecSnail": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecSnail_icon_normal",
+      "substituteOf": null
+    },
+    "ElecSnail_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ElecSnail_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "FairyDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FairyDragon_icon_normal",
+      "substituteOf": null
+    },
+    "FairyDragon_Water": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FairyDragon_Water_icon_normal",
+      "substituteOf": null
+    },
+    "FeatherOstrich": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FeatherOstrich_icon_normal",
+      "substituteOf": null
+    },
+    "FengyunDeeper": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FengyunDeeper_icon_normal",
+      "substituteOf": null
+    },
+    "FengyunDeeper_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FengyunDeeper_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "FireKirin": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FireKirin_icon_normal",
+      "substituteOf": null
+    },
+    "FireKirin_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FireKirin_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "FlameBambi": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlameBambi_icon_normal",
+      "substituteOf": null
+    },
+    "FlameBuffalo": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlameBuffalo_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerDinosaur": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerDinosaur_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerDinosaur_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerDinosaur_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerDoll": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerDoll_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerDoll_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerDoll_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerPrince": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerPrince_icon_normal",
+      "substituteOf": null
+    },
+    "FlowerRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlowerRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "FluffyBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FluffyBird_icon_normal",
+      "substituteOf": null
+    },
+    "FlyingManta": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlyingManta_icon_normal",
+      "substituteOf": null
+    },
+    "FlyingManta_Thunder": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FlyingManta_Thunder_icon_normal",
+      "substituteOf": null
+    },
+    "FoxExorcist": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FoxExorcist_icon_normal",
+      "substituteOf": null
+    },
+    "FoxMage": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FoxMage_icon_normal",
+      "substituteOf": null
+    },
+    "FoxMage_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_FoxMage_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "Ganesha": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Ganesha_icon_normal",
+      "substituteOf": null
+    },
+    "Garm": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Garm_icon_normal",
+      "substituteOf": null
+    },
+    "GhostAnglerfish": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostAnglerfish_icon_normal",
+      "substituteOf": null
+    },
+    "GhostAnglerfish_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostAnglerfish_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "GhostBeast": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostBeast_icon_normal",
+      "substituteOf": null
+    },
+    "GhostBlackCat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostBlackCat_icon_normal",
+      "substituteOf": null
+    },
+    "GhostDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostDragon_icon_normal",
+      "substituteOf": null
+    },
+    "GhostDragon_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostDragon_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "GhostRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "GhostRabbit_Grass": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GhostRabbit_Grass_icon_normal",
+      "substituteOf": null
+    },
+    "GoldenHorse": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GoldenHorse_icon_normal",
+      "substituteOf": null
+    },
+    "Gorilla": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Gorilla_icon_normal",
+      "substituteOf": null
+    },
+    "Gorilla_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Gorilla_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "GrassGolem": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassGolem_icon_normal",
+      "substituteOf": null
+    },
+    "GrassGolem_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassGolem_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "GrassMammoth": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassMammoth_icon_normal",
+      "substituteOf": null
+    },
+    "GrassMammoth_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassMammoth_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "GrassMinotaur": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassMinotaur_icon_normal",
+      "substituteOf": null
+    },
+    "GrassMinotaur_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassMinotaur_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "GrassPanda": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassPanda_icon_normal",
+      "substituteOf": null
+    },
+    "GrassPanda_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassPanda_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "GrassRabbitMan": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrassRabbitMan_icon_normal",
+      "substituteOf": null
+    },
+    "GrimGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GrimGirl_icon_normal",
+      "substituteOf": null
+    },
+    "GuardianDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_GuardianDog_icon_normal",
+      "substituteOf": null
+    },
+    "HadesBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HadesBird_icon_normal",
+      "substituteOf": null
+    },
+    "HadesBird_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HadesBird_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "HawkBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HawkBird_icon_normal",
+      "substituteOf": null
+    },
+    "Hedgehog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Hedgehog_icon_normal",
+      "substituteOf": null
+    },
+    "Hedgehog_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Hedgehog_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "HerculesBeetle": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HerculesBeetle_icon_normal",
+      "substituteOf": null
+    },
+    "HerculesBeetle_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HerculesBeetle_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "HoodGhost": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_HoodGhost_icon_normal",
+      "substituteOf": null
+    },
+    "Horus": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Horus_icon_normal",
+      "substituteOf": null
+    },
+    "Horus_Water": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Horus_Water_icon_normal",
+      "substituteOf": null
+    },
+    "IceCrocodile": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceCrocodile_icon_normal",
+      "substituteOf": null
+    },
+    "IceDeer": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceDeer_icon_normal",
+      "substituteOf": null
+    },
+    "IceFox": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceFox_icon_normal",
+      "substituteOf": null
+    },
+    "IceHorse": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceHorse_icon_normal",
+      "substituteOf": null
+    },
+    "IceHorse_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceHorse_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "IceNarwhal": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceNarwhal_icon_normal",
+      "substituteOf": null
+    },
+    "IceNarwhal_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceNarwhal_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "IceSeal": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceSeal_icon_normal",
+      "substituteOf": null
+    },
+    "IceSeal_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceSeal_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "IceWitch": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_IceWitch_icon_normal",
+      "substituteOf": null
+    },
+    "JellyfishFairy": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_JellyfishFairy_icon_normal",
+      "substituteOf": null
+    },
+    "JellyfishGhost": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_JellyfishGhost_icon_normal",
+      "substituteOf": null
+    },
+    "JetDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_JetDragon_icon_normal",
+      "substituteOf": null
+    },
+    "KabukiMan": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KabukiMan_icon_normal",
+      "substituteOf": null
+    },
+    "Kelpie": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kelpie_icon_normal",
+      "substituteOf": null
+    },
+    "Kelpie_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kelpie_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "KendoFrog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KendoFrog_icon_normal",
+      "substituteOf": null
+    },
+    "KendoFrog_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KendoFrog_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "KingAlpaca": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingAlpaca_icon_normal",
+      "substituteOf": null
+    },
+    "KingAlpaca_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingAlpaca_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "KingBahamut": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingBahamut_icon_normal",
+      "substituteOf": null
+    },
+    "KingBahamut_Dragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingBahamut_Dragon_icon_normal",
+      "substituteOf": null
+    },
+    "KingSunfish": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingSunfish_icon_normal",
+      "substituteOf": null
+    },
+    "KingSunfish_Thunder": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingSunfish_Thunder_icon_normal",
+      "substituteOf": null
+    },
+    "KingWhale": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_KingWhale_icon_normal",
+      "substituteOf": null
+    },
+    "Kirin": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kirin_icon_normal",
+      "substituteOf": null
+    },
+    "Kirin_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kirin_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "Kitsunebi": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kitsunebi_icon_normal",
+      "substituteOf": null
+    },
+    "Kitsunebi_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Kitsunebi_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "LanternButler": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LanternButler_icon_normal",
+      "substituteOf": null
+    },
+    "LavaGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LavaGirl_icon_normal",
+      "substituteOf": null
+    },
+    "LazyCatfish": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LazyCatfish_icon_normal",
+      "substituteOf": null
+    },
+    "LazyCatfish_Gold": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LazyCatfish_Gold_icon_normal",
+      "substituteOf": null
+    },
+    "LazyDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LazyDragon_icon_normal",
+      "substituteOf": null
+    },
+    "LazyDragon_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LazyDragon_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "LeafMomonga": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LeafMomonga_icon_normal",
+      "substituteOf": null
+    },
+    "LeafPrincess": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LeafPrincess_icon_normal",
+      "substituteOf": null
+    },
+    "LegendDeer": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LegendDeer_icon_normal",
+      "substituteOf": null
+    },
+    "LilyQueen": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LilyQueen_icon_normal",
+      "substituteOf": null
+    },
+    "LilyQueen_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LilyQueen_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "LittleBriarRose": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LittleBriarRose_icon_normal",
+      "substituteOf": null
+    },
+    "LizardMan": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LizardMan_icon_normal",
+      "substituteOf": null
+    },
+    "LizardMan_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LizardMan_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "LongCat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LongCat_icon_normal",
+      "substituteOf": null
+    },
+    "LotusDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_LotusDragon_icon_normal",
+      "substituteOf": null
+    },
+    "Manticore": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Manticore_icon_normal",
+      "substituteOf": null
+    },
+    "Manticore_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Manticore_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "MimicDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MimicDog_icon_normal",
+      "substituteOf": null
+    },
+    "Monkey": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Monkey_icon_normal",
+      "substituteOf": null
+    },
+    "Monkey_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Monkey_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "MonochromeQueen": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MonochromeQueen_icon_normal",
+      "substituteOf": null
+    },
+    "MoonChild": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MoonChild_icon_normal",
+      "substituteOf": null
+    },
+    "MoonQueen": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MoonQueen_icon_normal",
+      "substituteOf": null
+    },
+    "MopBaby": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MopBaby_icon_normal",
+      "substituteOf": null
+    },
+    "MopKing": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MopKing_icon_normal",
+      "substituteOf": null
+    },
+    "Mothman": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Mothman_icon_normal",
+      "substituteOf": null
+    },
+    "MummyPal": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MummyPal_icon_normal",
+      "substituteOf": null
+    },
+    "MushroomDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MushroomDragon_icon_normal",
+      "substituteOf": null
+    },
+    "MushroomDragon_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MushroomDragon_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "MushroomLady": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MushroomLady_icon_normal",
+      "substituteOf": null
+    },
+    "Mutant": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Mutant_icon_normal",
+      "substituteOf": null
+    },
+    "MysteryMask": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_MysteryMask_icon_normal",
+      "substituteOf": null
+    },
+    "NaughtyCat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NaughtyCat_icon_normal",
+      "substituteOf": null
+    },
+    "NegativeKoala": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NegativeKoala_icon_normal",
+      "substituteOf": null
+    },
+    "NegativeOctopus": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NegativeOctopus_icon_normal",
+      "substituteOf": null
+    },
+    "NegativeOctopus_Neutral": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NegativeOctopus_Neutral_icon_normal",
+      "substituteOf": null
+    },
+    "NightBlueHorse": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NightBlueHorse_icon_normal",
+      "substituteOf": null
+    },
+    "NightBlueHorse_Neutral": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NightBlueHorse_Neutral_icon_normal",
+      "substituteOf": null
+    },
+    "NightFox": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NightFox_icon_normal",
+      "substituteOf": null
+    },
+    "NightLady": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NightLady_icon_normal",
+      "substituteOf": null
+    },
+    "NightLady_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_NightLady_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "OctopusGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_OctopusGirl_icon_normal",
+      "substituteOf": null
+    },
+    "OctopusGirl_Neutral": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_OctopusGirl_Neutral_icon_normal",
+      "substituteOf": null
+    },
+    "OniGhostGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_OniGhostGirl_icon_normal",
+      "substituteOf": null
+    },
+    "PandaGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PandaGirl_icon_normal",
+      "substituteOf": null
+    },
+    "Penguin": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Penguin_icon_normal",
+      "substituteOf": null
+    },
+    "Penguin_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Penguin_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "PinkCat": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PinkCat_icon_normal",
+      "substituteOf": null
+    },
+    "PinkLizard": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PinkLizard_icon_normal",
+      "substituteOf": null
+    },
+    "PinkRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PinkRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "PinkRabbit_Grass": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PinkRabbit_Grass_icon_normal",
+      "substituteOf": null
+    },
+    "PlantSlime": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PlantSlime_icon_normal",
+      "substituteOf": null
+    },
+    "PlantSlime_Flower": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PlantSlime_icon_normal",
+      "substituteOf": "PlantSlime"
+    },
+    "Plesiosaur": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Plesiosaur_icon_normal",
+      "substituteOf": null
+    },
+    "PoseidonOrca": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PoseidonOrca_icon_normal",
+      "substituteOf": null
+    },
+    "PurpleSpider": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_PurpleSpider_icon_normal",
+      "substituteOf": null
+    },
+    "QueenBee": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_QueenBee_icon_normal",
+      "substituteOf": null
+    },
+    "RaijinDaughter": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RaijinDaughter_icon_normal",
+      "substituteOf": null
+    },
+    "RaijinDaughter_Water": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RaijinDaughter_Water_icon_normal",
+      "substituteOf": null
+    },
+    "RedArmorBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RedArmorBird_icon_normal",
+      "substituteOf": null
+    },
+    "RedFlowerBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RedFlowerBird_icon_normal",
+      "substituteOf": null
+    },
+    "RobinHood": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RobinHood_icon_normal",
+      "substituteOf": null
+    },
+    "RobinHood_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RobinHood_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "RockBeast": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RockBeast_icon_normal",
+      "substituteOf": null
+    },
+    "RockBeast_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_RockBeast_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "Ronin": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Ronin_icon_normal",
+      "substituteOf": null
+    },
+    "Ronin_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Ronin_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "SaintCentaur": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SaintCentaur_icon_normal",
+      "substituteOf": null
+    },
+    "SakuraSaurus": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SakuraSaurus_icon_normal",
+      "substituteOf": null
+    },
+    "SakuraSaurus_Water": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SakuraSaurus_Water_icon_normal",
+      "substituteOf": null
+    },
+    "SamuraiDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SamuraiDog_icon_normal",
+      "substituteOf": null
+    },
+    "ScorpionMan": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ScorpionMan_icon_normal",
+      "substituteOf": null
+    },
+    "ScorpionMan_Electric": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ScorpionMan_Electric_icon_normal",
+      "substituteOf": null
+    },
+    "Sekhmet": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Sekhmet_icon_normal",
+      "substituteOf": null
+    },
+    "Serpent": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Serpent_icon_normal",
+      "substituteOf": null
+    },
+    "Serpent_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Serpent_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "SharkKid": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SharkKid_icon_normal",
+      "substituteOf": null
+    },
+    "SharkKid_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SharkKid_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "SheepBall": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SheepBall_icon_normal",
+      "substituteOf": null
+    },
+    "SifuDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SifuDog_icon_normal",
+      "substituteOf": null
+    },
+    "SkyDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SkyDragon_icon_normal",
+      "substituteOf": null
+    },
+    "SkyDragon_Grass": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SkyDragon_Grass_icon_normal",
+      "substituteOf": null
+    },
+    "SleeveRabbit": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SleeveRabbit_icon_normal",
+      "substituteOf": null
+    },
+    "SmallArmadillo": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SmallArmadillo_icon_normal",
+      "substituteOf": null
+    },
+    "SmallYeti": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SmallYeti_icon_normal",
+      "substituteOf": null
+    },
+    "SnakeGirl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SnakeGirl_icon_normal",
+      "substituteOf": null
+    },
+    "SnowPeafowl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SnowPeafowl_icon_normal",
+      "substituteOf": null
+    },
+    "SnowTigerBeastman": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SnowTigerBeastman_icon_normal",
+      "substituteOf": null
+    },
+    "SoldierBee": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SoldierBee_icon_normal",
+      "substituteOf": null
+    },
+    "StuffedShark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_StuffedShark_icon_normal",
+      "substituteOf": null
+    },
+    "StuffedShark_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_StuffedShark_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "SumoDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SumoDog_icon_normal",
+      "substituteOf": null
+    },
+    "Suzaku": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Suzaku_icon_normal",
+      "substituteOf": null
+    },
+    "Suzaku_Water": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Suzaku_Water_icon_normal",
+      "substituteOf": null
+    },
+    "SweetsSheep": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SweetsSheep_icon_normal",
+      "substituteOf": null
+    },
+    "SweetsSheep_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SweetsSheep_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "SwordCutlassfish": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SwordCutlassfish_icon_normal",
+      "substituteOf": null
+    },
+    "SwordCutlassfish_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_SwordCutlassfish_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "TentacleTurtle": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_TentacleTurtle_icon_normal",
+      "substituteOf": null
+    },
+    "TentacleTurtle_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_TentacleTurtle_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "ThiefBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThiefBird_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderBird_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderBird_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderBird_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderDog": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderDog_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderDog_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderDog_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderDragonMan": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderDragonMan_icon_normal",
+      "substituteOf": null
+    },
+    "ThunderFluffyBird": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_ThunderFluffyBird_icon_normal",
+      "substituteOf": null
+    },
+    "TropicalOstrich": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_TropicalOstrich_icon_normal",
+      "substituteOf": null
+    },
+    "Umihebi": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Umihebi_icon_normal",
+      "substituteOf": null
+    },
+    "Umihebi_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Umihebi_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "VenusFlytrap": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VenusFlytrap_icon_normal",
+      "substituteOf": null
+    },
+    "VioletFairy": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VioletFairy_icon_normal",
+      "substituteOf": null
+    },
+    "VolcanicMonster": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VolcanicMonster_icon_normal",
+      "substituteOf": null
+    },
+    "VolcanicMonster_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VolcanicMonster_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "VolcanoDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VolcanoDragon_icon_normal",
+      "substituteOf": null
+    },
+    "VolcanoDragon_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_VolcanoDragon_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "WeaselDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WeaselDragon_icon_normal",
+      "substituteOf": null
+    },
+    "WeaselDragon_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WeaselDragon_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "Werewolf": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Werewolf_icon_normal",
+      "substituteOf": null
+    },
+    "Werewolf_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Werewolf_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteAlienDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteAlienDragon_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteDeer": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteDeer_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteDeer_Dark": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteDeer_Dark_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteMoth": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteMoth_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteMoth_Neutral": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteMoth_Neutral_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteShieldDragon": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteShieldDragon_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteTiger": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteTiger_icon_normal",
+      "substituteOf": null
+    },
+    "WhiteTiger_Ground": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WhiteTiger_Ground_icon_normal",
+      "substituteOf": null
+    },
+    "WindChimes": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WindChimes_icon_normal",
+      "substituteOf": null
+    },
+    "WindChimes_Ice": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WindChimes_Ice_icon_normal",
+      "substituteOf": null
+    },
+    "WingGolem": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WingGolem_icon_normal",
+      "substituteOf": null
+    },
+    "WingGolem_Fire": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WingGolem_Fire_icon_normal",
+      "substituteOf": null
+    },
+    "WizardOwl": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WizardOwl_icon_normal",
+      "substituteOf": null
+    },
+    "WoolFox": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_WoolFox_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaBoss001": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaBoss001_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaBoss001_Small": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaBoss001_Small_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001_Blue": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Blue_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001_Pink": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Pink_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001_Purple": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Purple_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001_Rainbow": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Rainbow_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster001_Red": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Red_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster002": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster002_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster003": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster003_icon_normal",
+      "substituteOf": null
+    },
+    "YakushimaMonster003_Purple": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster003_Purple_icon_normal",
+      "substituteOf": null
+    },
+    "Yeti": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Yeti_icon_normal",
+      "substituteOf": null
+    },
+    "Yeti_Grass": {
+      "texture": "/Game/Pal/Texture/PalIcon/Normal/T_Yeti_Grass_icon_normal",
+      "substituteOf": null
+    }
+  },
+  "ui": {
+    "alpha": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_enemy_strong",
+      "substituteOf": null
+    },
+    "breeding_farm": {
+      "texture": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_BreedFarm",
+      "substituteOf": null
+    },
+    "gender_female": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_PanGender_Female",
+      "substituteOf": null
+    },
+    "gender_male": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_Icon_PanGender_Male",
+      "substituteOf": null
+    },
+    "lucky": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_pal_rare",
+      "substituteOf": null
+    },
+    "mutation": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_enemy_Mutant",
+      "substituteOf": null
+    },
+    "nocturnal": {
+      "texture": "/Game/Pal/Texture/UI/Main_Menu/T_icon_timezone_night",
+      "substituteOf": null
+    }
+  },
+  "work": {
+    "Collection": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_05",
+      "substituteOf": null
+    },
+    "Cool": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_10",
+      "substituteOf": null
+    },
+    "Deforest": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_06",
+      "substituteOf": null
+    },
+    "EmitFlame": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_00",
+      "substituteOf": null
+    },
+    "GenerateElectricity": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_03",
+      "substituteOf": null
+    },
+    "Handcraft": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_04",
+      "substituteOf": null
+    },
+    "Mining": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_07",
+      "substituteOf": null
+    },
+    "MonsterFarm": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_12",
+      "substituteOf": null
+    },
+    "ProductMedicine": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_08",
+      "substituteOf": null
+    },
+    "Seeding": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_02",
+      "substituteOf": null
+    },
+    "Transport": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_11",
+      "substituteOf": null
+    },
+    "Watering": {
+      "texture": "/Game/Pal/Texture/UI/InGame/T_icon_palwork_01",
+      "substituteOf": null
+    }
+  }
+}

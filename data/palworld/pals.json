@@ -95,7 +95,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -906,7 +905,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -1012,7 +1010,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -1127,7 +1124,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -1249,7 +1245,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -2581,7 +2576,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -2696,7 +2690,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "fishing",
@@ -3251,7 +3244,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -3448,7 +3440,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "field_boss",
         "merchant",
@@ -3772,7 +3763,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "field_boss",
         "fishing",
@@ -3984,7 +3974,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -4091,7 +4080,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -4204,7 +4192,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -4532,7 +4519,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -4632,7 +4618,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "recruit",
         "wild_day",
@@ -4730,7 +4715,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -5001,7 +4985,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -5110,7 +5093,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -5551,7 +5533,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -5664,7 +5645,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -5764,7 +5744,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -5864,7 +5843,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -6074,7 +6052,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -6723,7 +6700,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -6899,7 +6875,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "wild_day",
         "wild_night"
@@ -7226,7 +7201,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -7436,7 +7410,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -7537,7 +7510,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "wild_day",
@@ -7960,7 +7932,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -8388,7 +8359,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -8635,7 +8605,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -8797,7 +8766,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -9133,7 +9101,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -9297,7 +9264,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "dungeon",
         "wild_day",
@@ -9403,7 +9369,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -9509,7 +9474,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -9618,7 +9582,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -9726,7 +9689,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -10280,7 +10242,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -10379,7 +10340,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -10477,7 +10437,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -10578,7 +10537,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "fishing",
@@ -10853,7 +10811,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -11060,7 +11017,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -11173,7 +11129,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -11668,7 +11623,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "merchant",
         "recruit",
@@ -12467,7 +12421,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -12628,7 +12581,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -13539,7 +13491,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "merchant",
         "recruit",
@@ -13894,7 +13845,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -14492,7 +14442,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -14914,7 +14863,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -15014,7 +14962,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -15112,7 +15059,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "merchant",
@@ -15981,7 +15927,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -16172,7 +16117,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -16279,7 +16223,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "field_boss",
         "merchant",
@@ -17345,7 +17288,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -17453,7 +17395,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -17901,7 +17842,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -18010,7 +17950,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -18118,7 +18057,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -18381,7 +18319,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "field_boss",
         "merchant",
@@ -19351,7 +19288,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -19638,7 +19574,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -19745,7 +19680,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -20036,7 +19970,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -20146,7 +20079,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -20713,7 +20645,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -20819,7 +20750,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -21517,7 +21447,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -21631,7 +21560,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -21744,7 +21672,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -21844,7 +21771,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -22677,7 +22603,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -22783,7 +22708,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "recruit",
         "wild_day",
@@ -23443,7 +23367,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -23544,7 +23467,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -24360,7 +24282,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -24560,7 +24481,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -24661,7 +24581,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -24774,7 +24693,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "fishing",
@@ -24882,7 +24800,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -25318,7 +25235,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -25417,7 +25333,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "raid_egg"
       ],
       "wildLevelMin": null,
@@ -25619,7 +25534,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -26043,7 +25957,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -26153,7 +26066,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "fishing",
@@ -26251,7 +26163,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -26379,7 +26290,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -26498,7 +26408,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -26619,7 +26528,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -26727,7 +26635,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -26841,8 +26748,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
-        "breeding_standard",
         "wild_day",
         "wild_night"
       ],
@@ -27460,7 +27365,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -27575,7 +27479,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -27936,7 +27839,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -28043,7 +27945,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -29017,7 +28918,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "recruit",
         "wild_day",
@@ -29473,7 +29373,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "fishing",
@@ -29680,7 +29579,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -29778,7 +29676,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -29887,7 +29784,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -30523,7 +30419,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -30629,7 +30524,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "recruit",
         "wild_day",
@@ -31213,7 +31107,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "field_boss",
@@ -31327,7 +31220,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "fishing",
@@ -31440,7 +31332,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "fishing",
         "wild_day",
@@ -31943,7 +31834,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -32051,7 +31941,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "wild_day",
         "wild_night"
@@ -32427,7 +32316,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -33103,7 +32991,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -34836,7 +34723,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -35001,7 +34887,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "dungeon",
@@ -35100,7 +34985,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -36384,7 +36268,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "cage",
         "dungeon",
@@ -36491,7 +36374,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_unique",
         "cage",
         "recruit",
@@ -36965,7 +36847,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "recruit",
@@ -37064,7 +36945,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_mutation",
         "breeding_standard",
         "dungeon",
         "merchant",
@@ -37163,7 +37043,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 45,
@@ -37257,7 +37136,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 33,
@@ -37444,7 +37322,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 33,
@@ -37538,7 +37415,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 42,
@@ -37820,7 +37696,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 36,
@@ -37914,7 +37789,6 @@
     "firstDefeatRewardItemId": null,
     "acquisition": {
       "sources": [
-        "breeding_unique",
         "dungeon"
       ],
       "wildLevelMin": 42,
