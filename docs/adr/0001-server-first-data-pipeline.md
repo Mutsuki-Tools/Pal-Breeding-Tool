@@ -1,8 +1,11 @@
 ---
-status: accepted
+status: superseded
+superseded_by: 0005-first-hand-game-unpack-data-source
 ---
 
 # 以官方 Dedicated Server 拆包作為唯一權威資料源（Server-First Data Pipeline）
+
+> **已被 [ADR-0005](0005-first-hand-game-unpack-data-source.md) 取代（2026-12-14，工單 03）**：資料來源改為維護者持有的 Steam 版遊戲本體與 Windows 版專用伺服器第一手拆包；第三方圖示授權白名單已廢止（D21）。本文保留作為歷史紀錄。
 
 本專案放棄依賴第三方社群 API 或手動維護靜態配種總表，改以 SteamCMD 匿名下載免費的 Palworld Linux Dedicated Server（App ID `2394010`），透過 `.NET` 與 `CUE4Parse` 直接拆包遊戲原始 DataTable，輸出分領域模組化的靜態 JSON 資料庫。
 
