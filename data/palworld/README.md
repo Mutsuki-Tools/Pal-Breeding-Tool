@@ -44,7 +44,7 @@
 | `items` | 181 | `items.json` 不重複的 `iconName`（含 9 種屬性帕魯蛋與突變帕魯蛋） | `DT_ItemIconDataTable`（列鍵不分大小寫） |
 | `elements` | 9 | `Normal`、`Fire`、`Water`、`Electricity`、`Leaf`、`Dark`、`Dragon`、`Earth`、`Ice` | `UI/Main_Menu/T_Icon_element_NN`；編號是遊戲介面的排列順序，不是 `EPalElementType` 的順序，逐張目視核對 |
 | `work` | 12 | `pals.json` 的 `workSuitability` 鍵 | `UI/InGame/T_icon_palwork_NN`；`08` 是製藥、`09` 是採油（不在本專案範圍），其餘照 `EPalWorkSuitability` 順序，逐張目視核對 |
-| `ui` | 7 | `breeding_farm`、`alpha`、`lucky`、`nocturnal`、`gender_male`、`gender_female`、`mutation` | 配種牧場建築圖示、頭目（強敵）標記、稀有（閃光）標記、夜間時段、性別、突變標記；路徑見 `assets/sources.json` |
+| `ui` | 7 | `breeding_farm`、`alpha`、`lucky`、`nocturnal`、`gender_male`、`gender_female`、`mutation` | 配種牧場的建築圖示、頭目帕魯標記、幸運帕魯標記、夜間時段、性別、突然變異標記；路徑見 `assets/sources.json` |
 
 驗證閘門要求每一類的覆蓋率都是 100%（每個鍵恰好一張圖、沒有多餘的圖），任何缺漏都不發布。
 
