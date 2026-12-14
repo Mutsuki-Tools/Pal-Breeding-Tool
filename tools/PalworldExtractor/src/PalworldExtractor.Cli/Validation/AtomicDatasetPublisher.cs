@@ -24,10 +24,8 @@ public sealed class AtomicDatasetPublisher
     public const string ItemsFileName = "items.json";
     public const string ProgressionFileName = "progression.json";
     public const string L10nDirectoryName = "l10n";
-    public const string PalIconsRelativeDirectory = "assets/pals";
 
     public static string GetLocaleManifestPath(string locale) => $"{L10nDirectoryName}/{locale}.json";
-    public static string GetPalIconOsRelativePath(string palId) => Path.Combine("assets", "pals", $"{palId}.webp");
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
@@ -63,7 +61,6 @@ public sealed class AtomicDatasetPublisher
         string outputDirectory,
         bool allowRegression = false,
         DateTimeOffset? extractedAtUtc = null,
-        PalIconAssetBundle? iconAssets = null,
         GameIconSet? gameIcons = null,
         FirstHandManifest? firstHand = null)
     {
@@ -84,7 +81,7 @@ public sealed class AtomicDatasetPublisher
         }
 
         // Layer 1 validation gate (including icon coverage, license, WebP format & regression) must pass BEFORE touching any published output.
-        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression, iconAssets, gameIcons);
+        var validation = DatasetValidator.Validate(dataset, previousManifest, allowRegression, gameIcons);
         if (!validation.IsValid)
         {
             return new PublishResult(
@@ -102,7 +99,7 @@ public sealed class AtomicDatasetPublisher
         var itemsJson = JsonSerializer.Serialize(dataset.Items, JsonDefaults.PrettyUtf8) + "\n";
         var progressionJson = JsonSerializer.Serialize(dataset.Progression, JsonDefaults.PrettyUtf8) + "\n";
 
-        var counts = DatasetValidator.ComputeCounts(dataset, iconAssets, gameIcons);
+        var counts = DatasetValidator.ComputeCounts(dataset, gameIcons);
         var modules = new SortedDictionary<string, ModuleManifestEntry>(StringComparer.Ordinal)
         {
             ["activeSkills"] = new ModuleManifestEntry(ActiveSkillsFileName, dataset.ActiveSkills.Skills.Count, ComputeSha256(activeSkillsJson)),
@@ -138,33 +135,6 @@ public sealed class AtomicDatasetPublisher
 
         ManifestAssetsDocument? manifestAssets = null;
         var stagedBinaryFiles = new List<(string RelativePath, byte[] Bytes, string ExpectedSha256)>();
-        if (iconAssets is not null)
-        {
-            var expectedCount = dataset.Pals.Count;
-            var coveragePct = expectedCount == 0
-                ? 100.0
-                : Math.Round(iconAssets.Icons.Count * 100.0 / expectedCount, 2);
-
-            manifestAssets = new ManifestAssetsDocument(
-                PalIcons: new PalIconsManifestEntry(
-                    Directory: PalIconsRelativeDirectory,
-                    Format: iconAssets.Format,
-                    Count: iconAssets.Icons.Count,
-                    ExpectedCount: expectedCount,
-                    CoveragePercent: coveragePct,
-                    TotalBytes: iconAssets.TotalBytes,
-                    MaxWidth: iconAssets.MaxWidth,
-                    MaxHeight: iconAssets.MaxHeight,
-                    Source: iconAssets.SourceName,
-                    License: iconAssets.LicenseId,
-                    Sha256: iconAssets.ComputeAggregateSha256()));
-
-            foreach (var (palId, icon) in iconAssets.Icons.OrderBy(kv => kv.Key, StringComparer.Ordinal))
-            {
-                stagedBinaryFiles.Add((GetPalIconOsRelativePath(palId), icon.WebpBytes, icon.Sha256));
-            }
-        }
-
         if (gameIcons is not null)
         {
             var iconEntries = new SortedDictionary<string, GameIconManifestEntry>(StringComparer.Ordinal);
@@ -201,11 +171,9 @@ public sealed class AtomicDatasetPublisher
 
         var manifest = new ManifestDocument(
             SchemaVersion: CoreSchemaConstants.SchemaVersion,
-            BuildId: dataset.BuildId,
             GameVersion: dataset.GameVersion,
             ExtractedAtUtc: extractedAtUtc ?? DateTimeOffset.UtcNow,
-            UsedUsmap: dataset.UsedUsmap,
-            Source: firstHand is not null ? CoreSchemaConstants.FirstHandSource : CoreSchemaConstants.OfficialServerSource,
+            Source: CoreSchemaConstants.FirstHandSource,
             Counts: counts,
             Modules: modules,
             Notes: dataset.Notes,
@@ -287,24 +255,6 @@ public sealed class AtomicDatasetPublisher
                         }
 
                         foreach (var existingFile in Directory.EnumerateFiles(existingDir, "*", SearchOption.TopDirectoryOnly))
-                        {
-                            var rel = Path.GetRelativePath(fullOutputDir, existingFile);
-                            if (!expectedIconSet.Contains(rel))
-                            {
-                                staleIconRelPaths.Add(rel);
-                            }
-                        }
-                    }
-                }
-                else if (iconAssets is not null)
-                {
-                    var expectedIconSet = new HashSet<string>(
-                        stagedBinaryFiles.Select(f => f.RelativePath),
-                        StringComparer.OrdinalIgnoreCase);
-                    var existingIconsDir = Path.Combine(fullOutputDir, "assets", "pals");
-                    if (Directory.Exists(existingIconsDir))
-                    {
-                        foreach (var existingFile in Directory.EnumerateFiles(existingIconsDir, "*.webp", SearchOption.TopDirectoryOnly))
                         {
                             var rel = Path.GetRelativePath(fullOutputDir, existingFile);
                             if (!expectedIconSet.Contains(rel))

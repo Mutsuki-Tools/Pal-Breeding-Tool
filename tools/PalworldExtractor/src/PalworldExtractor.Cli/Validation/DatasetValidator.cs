@@ -16,7 +16,6 @@ public static class DatasetValidator
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
         bool allowRegression,
-        PalIconAssetBundle? iconAssets = null,
         GameIconSet? gameIcons = null)
     {
         ArgumentNullException.ThrowIfNull(dataset);
@@ -33,16 +32,14 @@ public static class DatasetValidator
         ValidateProgression(dataset.Progression, dataset.Breeding.Rules.WorkSuitabilityMaxRank, errors);
         ValidateCrossTableReferences(dataset, errors);
         ValidateLocalizations(dataset, errors);
-        ValidateIconAssets(dataset, iconAssets, errors);
         ValidateGameIcons(dataset, gameIcons, errors);
-        ValidateRegression(dataset, previousManifest, allowRegression, iconAssets, gameIcons, errors, warnings);
+        ValidateRegression(dataset, previousManifest, allowRegression, gameIcons, errors, warnings);
 
         return new ValidationReport(errors.Count == 0, errors, warnings);
     }
 
     public static IReadOnlyDictionary<string, int> ComputeCounts(
         ExtractedCoreDataset dataset,
-        PalIconAssetBundle? iconAssets = null,
         GameIconSet? gameIcons = null)
     {
         var counts = new SortedDictionary<string, int>(StringComparer.Ordinal)
@@ -78,11 +75,6 @@ public static class DatasetValidator
             {
                 counts[CoreSchemaConstants.GetLocaleModuleKey(locale)] = doc.ComputeEntryCount();
             }
-        }
-
-        if (iconAssets is not null)
-        {
-            counts["palIcons"] = iconAssets.Icons.Count;
         }
 
         if (gameIcons is not null)
@@ -1216,81 +1208,6 @@ public static class DatasetValidator
         }
     }
 
-    private static void ValidateIconAssets(
-        ExtractedCoreDataset dataset,
-        PalIconAssetBundle? iconAssets,
-        List<string> errors)
-    {
-        if (iconAssets is null)
-        {
-            return;
-        }
-
-        if (string.IsNullOrWhiteSpace(iconAssets.SourceName))
-        {
-            errors.Add("帕魯頭像資產缺少來源名稱 (SourceName)。");
-        }
-
-        if (!AssetLicensePolicy.IsAllowed(iconAssets.LicenseId))
-        {
-            errors.Add($"帕魯頭像來源「{iconAssets.SourceName}」授權「{iconAssets.LicenseId}」不符合 ADR-0001 規範。");
-        }
-
-        if (!string.Equals(iconAssets.Format, "webp", StringComparison.OrdinalIgnoreCase))
-        {
-            errors.Add($"帕魯頭像格式必須為輕量 WebP（實際：{iconAssets.Format}）。");
-        }
-
-        var palIds = dataset.Pals.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
-        var missingPalIds = new List<string>();
-
-        foreach (var pal in dataset.Pals)
-        {
-            if (iconAssets.Icons is null || !iconAssets.Icons.TryGetValue(pal.Id, out var icon))
-            {
-                missingPalIds.Add(pal.Id);
-                continue;
-            }
-
-            if (icon.WebpBytes is null || icon.WebpBytes.Length == 0 || !PalIconProcessor.IsValidWebp(icon.WebpBytes))
-            {
-                errors.Add($"帕魯 {pal.Id} 的頭像檔案不是有效的 WebP 格式。");
-            }
-            else if (icon.WebpBytes.Length > PalIconProcessor.MaxAllowedSingleIconBytes)
-            {
-                errors.Add($"帕魯 {pal.Id} 的頭像體積過大（{icon.WebpBytes.Length:N0} bytes，上限 {PalIconProcessor.MaxAllowedSingleIconBytes:N0} bytes）。");
-            }
-
-            if (icon.Width <= 0 || icon.Height <= 0)
-            {
-                errors.Add($"帕魯 {pal.Id} 的頭像尺寸無效（{icon.Width}x{icon.Height}）。");
-            }
-
-            if (string.IsNullOrWhiteSpace(icon.Sha256))
-            {
-                errors.Add($"帕魯 {pal.Id} 的頭像缺少 SHA-256 校驗值。");
-            }
-        }
-
-        if (missingPalIds.Count > 0)
-        {
-            var sample = string.Join(", ", missingPalIds.Take(10));
-            var suffix = missingPalIds.Count > 10 ? $" ...等共 {missingPalIds.Count} 隻" : "";
-            errors.Add($"帕魯頭像覆蓋率未達 100%（實際 {dataset.Pals.Count - missingPalIds.Count}/{dataset.Pals.Count}），缺少頭像：{sample}{suffix}");
-        }
-
-        if (iconAssets.Icons is not null)
-        {
-            foreach (var iconPalId in iconAssets.Icons.Keys.OrderBy(k => k, StringComparer.Ordinal))
-            {
-                if (!palIds.Contains(iconPalId))
-                {
-                    errors.Add($"帕魯頭像包含不存在於 pals.json 的孤兒檔案：{iconPalId}");
-                }
-            }
-        }
-    }
-
     public const string IconCountKeyPrefix = "icons.";
 
     public static string GetIconCountKey(string category) => IconCountKeyPrefix + category;
@@ -1378,7 +1295,6 @@ public static class DatasetValidator
         ExtractedCoreDataset dataset,
         ManifestDocument? previousManifest,
         bool allowRegression,
-        PalIconAssetBundle? iconAssets,
         GameIconSet? gameIcons,
         List<string> errors,
         List<string> warnings)
@@ -1388,7 +1304,7 @@ public static class DatasetValidator
             return;
         }
 
-        var currentCounts = ComputeCounts(dataset, iconAssets, gameIcons);
+        var currentCounts = ComputeCounts(dataset, gameIcons);
         var guardedKeys = new List<string>
         {
             "pals",
@@ -1407,11 +1323,6 @@ public static class DatasetValidator
             "labResearch",
             "palGearWithTechUnlock",
         };
-
-        if (iconAssets is not null || previousManifest.Counts.ContainsKey("palIcons"))
-        {
-            guardedKeys.Add("palIcons");
-        }
 
         foreach (var prevKey in previousManifest.Counts.Keys.OrderBy(k => k, StringComparer.Ordinal))
         {

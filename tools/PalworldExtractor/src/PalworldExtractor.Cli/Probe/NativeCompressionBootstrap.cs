@@ -4,7 +4,6 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using CUE4Parse.Compression;
 using PalworldExtractor.Cli.Common;
-using PalworldExtractor.Cli.Steam;
 
 namespace PalworldExtractor.Cli.Probe;
 

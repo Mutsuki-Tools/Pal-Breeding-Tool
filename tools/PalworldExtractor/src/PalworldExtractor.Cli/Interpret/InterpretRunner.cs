@@ -45,7 +45,7 @@ public sealed class InterpretRunner(
 
         using var reader = serverReaderFactory(serverPak);
         stdOut.WriteLine($"[1/3] 解讀 {serverPak} 的資料表...");
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: null);
+        var dataset = new CoreDataExtractor(reader).Extract();
         if (!string.Equals(dataset.GameVersion, unpackManifest.GameVersion, StringComparison.Ordinal))
         {
             stdErr.WriteLine($"錯誤：資料表的遊戲版本 {dataset.GameVersion ?? "(未知)"} 與 unpack 記錄的 {unpackManifest.GameVersion} 不一致，請重新執行 unpack。");

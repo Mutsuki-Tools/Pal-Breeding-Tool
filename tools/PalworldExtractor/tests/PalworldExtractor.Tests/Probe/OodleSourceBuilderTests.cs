@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using PalworldExtractor.Cli.Probe;
-using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Tests.Probe;
 

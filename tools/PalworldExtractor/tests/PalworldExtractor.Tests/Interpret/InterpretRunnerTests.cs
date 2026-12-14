@@ -46,7 +46,7 @@ public sealed class InterpretRunnerTests : IDisposable
         var output = Path.Combine(_root, "data", "palworld");
         var manifest = JsonSerializer.Deserialize<ManifestDocument>(File.ReadAllText(Path.Combine(output, "manifest.json")), JsonDefaults.PrettyUtf8)!;
         Assert.Equal("2.0.0", manifest.SchemaVersion);
-        Assert.Null(manifest.BuildId);
+        Assert.DoesNotContain("buildId", File.ReadAllText(Path.Combine(output, "manifest.json")));
         Assert.Equal("1.0.5.102999", manifest.GameVersion);
         Assert.Equal(CoreSchemaConstants.FirstHandSource, manifest.Source);
         Assert.Equal("1.0.5.102999", manifest.FirstHand!.GameVersion);

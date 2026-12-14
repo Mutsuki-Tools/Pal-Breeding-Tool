@@ -3,7 +3,6 @@ using System.Text.Json;
 using PalworldExtractor.Cli.Cli;
 using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Probe;
-using PalworldExtractor.Cli.Steam;
 using PalworldExtractor.Cli.Unpack;
 
 namespace PalworldExtractor.Tests.Unpack;
@@ -122,8 +121,6 @@ public sealed class UnpackCliTests : IDisposable
             PlatformInfo.DetectCurrent(),
             () => new DateTimeOffset(2026, 12, 14, 0, 0, 0, TimeSpan.Zero));
         var app = new CliApp(
-            null!,
-            null!,
             options =>
             {
                 if (options.PakDirectory.StartsWith(_serverDir, StringComparison.Ordinal))

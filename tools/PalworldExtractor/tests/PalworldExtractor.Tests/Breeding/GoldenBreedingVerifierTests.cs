@@ -9,7 +9,7 @@ public sealed class GoldenBreedingVerifierTests
     [Fact]
     public void Verify_ExactMatchWithPalCalcGoldenJson_Returns100PercentMatch()
     {
-        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var solver = new BreedingSolver(dataset.Pals, dataset.Breeding.UniqueCombos);
         var pairs = solver.GenerateAllPairs();
 
@@ -40,7 +40,7 @@ public sealed class GoldenBreedingVerifierTests
     [Fact]
     public void Verify_WhenGoldenDiffers_ReportsMismatchedChildMissingAndExtraPairs()
     {
-        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var solver = new BreedingSolver(dataset.Pals, dataset.Breeding.UniqueCombos);
         var pairs = solver.GenerateAllPairs().ToList();
 

@@ -5,7 +5,6 @@ namespace PalworldExtractor.Cli.Extract;
 
 public sealed class CoreDataExtractor(
     IAssetArchiveReader reader,
-    ILocalizationFallbackProvider? localizationFallbackProvider = null,
     IReadOnlyList<LocaleSourceDescriptor>? localeDescriptors = null)
 {
     private const string MonsterTableName = "DT_PalMonsterParameter";
@@ -40,7 +39,6 @@ public sealed class CoreDataExtractor(
     private const string CapturedCagePalTableName = "DT_CapturedCagePal";
     private const string PalShopCreateTableName = "DT_PalShopCreateData";
     private const string PalRecruitTableName = "DT_PalRecruitDataTable";
-    private const string CharacterIconTableName = "DT_PalCharacterIconDataTable";
     private const string BreedingItemEffectAssetName = "DA_BreedingItemEffectData";
     private const string GameSettingAssetName = "BP_PalGameSetting";
     private const string GliderComponentAssetName = "BP_GliderComponent";
@@ -72,7 +70,7 @@ public sealed class CoreDataExtractor(
         "ExpRatio",
     ];
 
-    public ExtractedCoreDataset Extract(string? buildId = null, string? gameVersionOverride = null)
+    public ExtractedCoreDataset Extract(string? gameVersionOverride = null)
     {
         var mountedFiles = reader.ListMountedFiles()
             .Select(NormalizePath)
@@ -117,7 +115,6 @@ public sealed class CoreDataExtractor(
         var capturedCageRows = ReadRequiredTable(uassetFiles, CapturedCagePalTableName);
         var palShopRows = ReadRequiredTable(uassetFiles, PalShopCreateTableName, structured: true);
         var palRecruitIndexRows = ReadRequiredTable(uassetFiles, PalRecruitTableName, structured: true);
-        var characterIconRows = TryReadOptionalTable(uassetFiles, CharacterIconTableName);
 
         var breedingItemEffectExports = ReadRequiredAssetExports(uassetFiles, BreedingItemEffectAssetName);
         var gameSettingExports = ReadRequiredAssetExports(uassetFiles, GameSettingAssetName);
@@ -401,18 +398,13 @@ public sealed class CoreDataExtractor(
                     ps => DescriptionPlaceholders.ReadPartnerSkillParameters(partnerSkillParamRows[ps.Id]),
                     StringComparer.OrdinalIgnoreCase)),
             localeDescriptors ?? CoreSchemaConstants.DefaultLocaleDescriptors,
-            localizationFallbackProvider,
             notes);
 
         notes.Add("帕魯相關道具子集 (items.json) 除擊敗掉落、家畜牧場產出、5 種配種用蛋糕、12 本應用技術書、35 項植入體／耗材植入體與 93 項技能果實外，為確保跨表參照完整性與涵蓋帕魯手術台變性及數值養成，同步收錄帕魯蛋 (pal_egg)、夥伴技能鞍具／裝備 (pal_gear)、帕魯性轉藥 (PalGenderReverse)、4 種帕魯之魂 (pal_soul)、9 種覺醒晶石 (awakening_item) 與 3 種潛力果實 (talent_fruit)。");
         notes.Add("DT_PalDropItem 與 DT_WazaMasterLevel 之大小寫差異鍵名（如 poppy -> Poppy、GhostAnglerFish -> GhostAnglerfish）已對齊正規主鍵；active-skills.json 同步納入夥伴技能主動觸發之專屬 WazaID 以維持跨表參照零懸空。");
 
-        var palIconAssetPaths = ExtractPalIconAssetPaths(pals, characterIconRows);
-
         return new ExtractedCoreDataset(
-            BuildId: buildId,
             GameVersion: gameVersion,
-            UsedUsmap: reader.UsedUsmap,
             Pals: pals,
             Breeding: breeding,
             Passives: passives,
@@ -421,39 +413,7 @@ public sealed class CoreDataExtractor(
             Items: items,
             Progression: progression,
             Localizations: localizations,
-            Notes: notes,
-            PalIconAssetPaths: palIconAssetPaths);
-    }
-
-    private static IReadOnlyDictionary<string, string> ExtractPalIconAssetPaths(
-        IReadOnlyList<PalRecord> pals,
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, object?>>? iconRows)
-    {
-        var map = new SortedDictionary<string, string>(StringComparer.Ordinal);
-        if (iconRows is null || iconRows.Count == 0)
-        {
-            return map;
-        }
-
-        var iconByRowKey = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var (rowKey, fields) in iconRows)
-        {
-            var iconPath = NormalizeOptionalString(GetString(fields, "Icon"));
-            if (!string.IsNullOrWhiteSpace(iconPath))
-            {
-                iconByRowKey[rowKey] = iconPath;
-            }
-        }
-
-        foreach (var pal in pals)
-        {
-            if (iconByRowKey.TryGetValue(pal.Id, out var iconPath))
-            {
-                map[pal.Id] = iconPath;
-            }
-        }
-
-        return map;
+            Notes: notes);
     }
 
     private static bool IsPlayablePalboxSpecies(

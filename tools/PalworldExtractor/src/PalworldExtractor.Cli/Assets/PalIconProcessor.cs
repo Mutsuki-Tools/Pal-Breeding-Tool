@@ -10,46 +10,6 @@ public static class PalIconProcessor
     public const int DefaultWebpQuality = 85;
     public const int MaxAllowedSingleIconBytes = 256 * 1024;
 
-    public static async Task<PalIconAssetBundle> ProcessAsync(
-        IPalIconSourceProvider provider,
-        PalIconLookupContext context,
-        int maxSize = DefaultMaxSize,
-        int webpQuality = DefaultWebpQuality,
-        CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(provider);
-        ArgumentNullException.ThrowIfNull(context);
-        if (maxSize <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(maxSize), "頭像最大邊長必須大於 0。");
-        }
-
-        if (webpQuality is < 1 or > 100)
-        {
-            throw new ArgumentOutOfRangeException(nameof(webpQuality), "WebP 畫質必須介於 1–100 之間。");
-        }
-
-        AssetLicensePolicy.EnsureCompliant(provider);
-
-        var rawIcons = await provider.FetchIconsAsync(context, cancellationToken);
-        var processed = new SortedDictionary<string, ProcessedPalIcon>(StringComparer.Ordinal);
-
-        foreach (var (palId, raw) in rawIcons.OrderBy(kv => kv.Key, StringComparer.Ordinal))
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            processed[palId] = ConvertToWebp(raw, maxSize, webpQuality);
-        }
-
-        return new PalIconAssetBundle(
-            ProviderId: provider.ProviderId,
-            SourceName: provider.SourceName,
-            LicenseId: provider.LicenseId,
-            Format: "webp",
-            MaxWidth: maxSize,
-            MaxHeight: maxSize,
-            Icons: processed);
-    }
-
     public static ProcessedPalIcon ConvertToWebp(RawPalIconData raw, int maxSize = DefaultMaxSize, int webpQuality = DefaultWebpQuality)
     {
         ArgumentNullException.ThrowIfNull(raw);

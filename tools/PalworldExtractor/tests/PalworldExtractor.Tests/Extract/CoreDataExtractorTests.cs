@@ -10,11 +10,9 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
 
-        Assert.Equal("25247047", dataset.BuildId);
         Assert.Equal("1.0.5.102999", dataset.GameVersion);
-        Assert.False(dataset.UsedUsmap);
 
         // Deterministic ordinal sorting by Id
         var ids = dataset.Pals.Select(p => p.Id).ToList();
@@ -62,7 +60,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
 
         var anubis = dataset.Pals.Single(p => p.Id == "Anubis");
         Assert.Equal(["Earth"], anubis.Elements);
@@ -110,7 +108,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var breeding = dataset.Breeding;
 
         // Rules from BP_PalGameSetting
@@ -155,11 +153,11 @@ public sealed class CoreDataExtractorTests
     public void Extract_WhenRequiredColumnOrGameSettingPropertyIsMissing_ThrowsInsteadOfSilentFallback()
     {
         var readerMissingCol = CreateFixtureReader(omitMonsterColumn: "WorkSuitability_Handcraft");
-        var ex1 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(readerMissingCol).Extract("25247047"));
+        var ex1 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(readerMissingCol).Extract());
         Assert.Contains("WorkSuitability_Handcraft", ex1.Message);
 
         var readerMissingSetting = CreateFixtureReader(omitGameSettingProperty: "PalEggRankInfoArray");
-        var ex2 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(readerMissingSetting).Extract("25247047"));
+        var ex2 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(readerMissingSetting).Extract());
         Assert.Contains("PalEggRankInfoArray", ex2.Message);
     }
 
@@ -168,7 +166,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
 
         // Only Category == SortDisplayable standard passives are included (non-pal / SortNotDisplayable excluded)
         Assert.DoesNotContain(dataset.Passives, p => p.Id == "HP_ACC_up1");
@@ -247,7 +245,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var active = dataset.ActiveSkills;
 
         // Disabled and non-playable/non-inheritable skills excluded
@@ -304,7 +302,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
 
         Assert.Equal(8, dataset.PartnerSkills.Count);
 
@@ -370,7 +368,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var byId = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
 
         // Unrelated weapons/building materials and dummy unimplemented books must be excluded
@@ -438,7 +436,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var prog = dataset.Progression;
 
         // 1. Stat formula constants from BP_PalGameSetting
@@ -526,11 +524,11 @@ public sealed class CoreDataExtractorTests
     public void Extract_WhenProgressionFormulaOrWorkCurveIsMissing_ThrowsInsteadOfSilentFallback()
     {
         var missingFormula = CreateFixtureReader(omitGameSettingProperty: "AwakeningStatusMultiply");
-        var ex1 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingFormula).Extract("25247047"));
+        var ex1 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingFormula).Extract());
         Assert.Contains("AwakeningStatusMultiply", ex1.Message);
 
         var missingMiningCurve = CreateFixtureReader(omitGameSettingProperty: "WorkSuitabilityDefineData_Mining");
-        var ex2 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingMiningCurve).Extract("25247047"));
+        var ex2 = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(missingMiningCurve).Extract());
         Assert.Contains("Mining", ex2.Message);
     }
 
@@ -539,7 +537,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var itemsById = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
         var psById = dataset.PartnerSkills.ToDictionary(ps => ps.Id, StringComparer.Ordinal);
 
@@ -582,7 +580,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
         var palsById = dataset.Pals.ToDictionary(p => p.Id, StringComparer.Ordinal);
         var itemsById = dataset.Items.ToDictionary(i => i.Id, StringComparer.Ordinal);
 
@@ -653,7 +651,7 @@ public sealed class CoreDataExtractorTests
     {
         var reader = CreateFixtureReader();
 
-        var dataset = new CoreDataExtractor(reader).Extract(buildId: "25247047");
+        var dataset = new CoreDataExtractor(reader).Extract();
 
         Assert.Equal(["en", "ja", "zh-Hant"], dataset.Localizations.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList());
 
@@ -737,89 +735,6 @@ public sealed class CoreDataExtractorTests
     }
 
     [Fact]
-    public void Extract_WhenLocaleMissingInServer_UsesCompliantFallbackAndMarksProvenance()
-    {
-        var serverReaderMissingZh = CreateFixtureReader(omitLocale: "zh-Hant");
-        var fallbackTables = BuildFixtureLocaleRawTables("zh-Hant", FixtureItemIds);
-        var mitFallback = new InMemoryLocalizationFallbackProvider(
-            sourceName: "Community-MIT-L10n",
-            licenseId: "MIT",
-            tablesByLocale: new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>>
-            {
-                ["zh-Hant"] = fallbackTables,
-                // Even if fallback also has "en", server already has 100% of "en" so "en" must stay pure server source
-                ["en"] = BuildFixtureLocaleRawTables("en", FixtureItemIds),
-            });
-
-        var dataset = new CoreDataExtractor(serverReaderMissingZh, mitFallback).Extract(buildId: "25247047");
-
-        var zh = dataset.Localizations["zh-Hant"];
-        Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
-        Assert.Contains("Community-MIT-L10n", zh.Source);
-        Assert.Contains("MIT", zh.Source);
-        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["en"].Source);
-        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["ja"].Source);
-        Assert.Contains(dataset.Notes, n => n.Contains("zh-Hant") && n.Contains("Community-MIT-L10n"));
-    }
-
-    [Fact]
-    public void Extract_WhenFallbackHasDisallowedLicense_RejectsPerAdr0001()
-    {
-        var reader = CreateFixtureReader(omitLocale: "zh-Hant");
-
-        var gplFallback = new InMemoryLocalizationFallbackProvider("SomeGplRepo", "GPL-3.0", new());
-        var gplEx = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(reader, gplFallback).Extract("25247047"));
-        Assert.Contains("ADR-0001", gplEx.Message);
-
-        var ncFallback = new InMemoryLocalizationFallbackProvider("NonCommercialWiki", "CC-BY-NC-4.0", new());
-        var ncEx = Assert.Throws<InvalidDataException>(() => new CoreDataExtractor(reader, ncFallback).Extract("25247047"));
-        Assert.Contains("ADR-0001", ncEx.Message);
-    }
-
-    [Fact]
-    public void Extract_SupportsPartialFallbackOnlyForMissingKeysWithoutOverwritingServerText()
-    {
-        var reader = CreateFixtureReader(omitPalNameKeyInLocale: ("zh-Hant", "PAL_NAME_Anubis"));
-        var partialFallback = new InMemoryLocalizationFallbackProvider(
-            sourceName: "Palworld Local Steam Client",
-            licenseId: "Official-Local-Client",
-            tablesByLocale: new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>>
-            {
-                ["zh-Hant"] = new Dictionary<string, IReadOnlyDictionary<string, string>>
-                {
-                    [LocalizationTableNames.PalName] = new Dictionary<string, string>
-                    {
-                        ["PAL_NAME_Anubis"] = "阿努比斯（客戶端補齊）",
-                        // Must NOT overwrite server's existing SheepBall name
-                        ["PAL_NAME_SheepBall"] = "不應覆蓋伺服器原文",
-                    },
-                },
-            });
-
-        var dataset = new CoreDataExtractor(reader, partialFallback).Extract("25247047");
-        var zh = dataset.Localizations["zh-Hant"];
-
-        Assert.Equal("棉悠悠", zh.Pals["SheepBall"].Name);
-        Assert.Equal("阿努比斯（客戶端補齊）", zh.Pals["Anubis"].Name);
-        Assert.Contains(CoreSchemaConstants.FirstHandSource, zh.Source);
-        Assert.Contains("Palworld Local Steam Client", zh.Source);
-    }
-
-    [Fact]
-    public void Extract_WhenServerContainsPlaceholderText_TriggersFallbackInsteadOfReturningPlaceholder()
-    {
-        var reader = CreateFixtureReader(overridePalNameValueInLocale: ("zh-Hant", "PAL_NAME_Anubis", "zh-hant text"));
-        var clientFallback = new LocalClientLocalizationFallbackProvider(CreateFixtureReader());
-
-        var dataset = new CoreDataExtractor(reader, clientFallback).Extract("25247047");
-        var zh = dataset.Localizations["zh-Hant"];
-
-        Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
-        Assert.Contains("Palworld Local Steam Client", zh.Source);
-        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["en"].Source);
-    }
-
-    [Fact]
     public void Extract_ResolvesPalOverrideNamePassiveOverrideNameSummaryAndSupportsCustomLocaleExtension()
     {
         var reader = CreateFixtureReader(
@@ -831,7 +746,7 @@ public sealed class CoreDataExtractorTests
             .Append(new LocaleSourceDescriptor("ko", "Pal/Content/L10N/ko/Pal/DataTable/Text/"))
             .ToList();
 
-        var dataset = new CoreDataExtractor(reader, localeDescriptors: descriptors).Extract("25247047");
+        var dataset = new CoreDataExtractor(reader, localeDescriptors: descriptors).Extract();
 
         Assert.True(dataset.Localizations.ContainsKey("ko"));
         var zh = dataset.Localizations["zh-Hant"];
@@ -1857,18 +1772,6 @@ public sealed class CoreDataExtractorTests
         "BossDefeatReward_Anubis",
         "AssaultRifle_Default1", "Wood",
     ];
-
-    private sealed class InMemoryLocalizationFallbackProvider(
-        string sourceName,
-        string licenseId,
-        Dictionary<string, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>> tablesByLocale) : ILocalizationFallbackProvider
-    {
-        public string SourceName => sourceName;
-        public string LicenseId => licenseId;
-
-        public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? TryLoadLocaleTables(string locale) =>
-            tablesByLocale.TryGetValue(locale, out var tables) ? tables : null;
-    }
 
     private static void AddFixtureLocalizationTables(
         Dictionary<string, TableReadResult> tables,

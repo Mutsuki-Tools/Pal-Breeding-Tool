@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using PalworldExtractor.Cli.Common;
-using PalworldExtractor.Cli.Steam;
 
 namespace PalworldExtractor.Cli.Probe;
 

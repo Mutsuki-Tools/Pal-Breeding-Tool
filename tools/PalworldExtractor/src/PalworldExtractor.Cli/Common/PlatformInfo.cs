@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace PalworldExtractor.Cli.Steam;
+namespace PalworldExtractor.Cli.Common;
 
 public sealed record PlatformInfo(
     OSPlatform OsPlatform,

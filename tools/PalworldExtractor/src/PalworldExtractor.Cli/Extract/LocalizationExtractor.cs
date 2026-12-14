@@ -73,14 +73,8 @@ internal static partial class LocalizationExtractor
         IReadOnlySet<string> mountedSet,
         LocalizationExtractionContext context,
         IReadOnlyList<LocaleSourceDescriptor> localeDescriptors,
-        ILocalizationFallbackProvider? fallbackProvider,
         List<string> notes)
     {
-        if (fallbackProvider is not null)
-        {
-            LocalizationLicensePolicy.EnsureCompliant(fallbackProvider);
-        }
-
         var palsById = context.Pals.ToDictionary(p => p.Id, StringComparer.OrdinalIgnoreCase);
         var palOverrideById = context.Pals
             .Where(p => !string.IsNullOrWhiteSpace(p.OverrideNameTextId))
@@ -93,7 +87,7 @@ internal static partial class LocalizationExtractor
 
         foreach (var descriptor in localeDescriptors)
         {
-            var lookup = new LocaleTableLookup(reader, mountedSet, descriptor, fallbackProvider);
+            var lookup = new LocaleTableLookup(reader, mountedSet, descriptor);
             var resolver = new RichTextResolver(lookup, palOverrideById, itemOverrideById);
 
             // 1. Elements
@@ -332,20 +326,9 @@ internal static partial class LocalizationExtractor
                 }
             }
 
-            var source = lookup.UsedFallback && fallbackProvider is not null
-                ? lookup.ServerRowCount > 0
-                    ? $"{CoreSchemaConstants.FirstHandSource} + {fallbackProvider.SourceName} ({fallbackProvider.LicenseId})"
-                    : $"{fallbackProvider.SourceName} ({fallbackProvider.LicenseId})"
-                : CoreSchemaConstants.FirstHandSource;
-
-            if (lookup.UsedFallback && fallbackProvider is not null)
-            {
-                notes.Add($"語系 {descriptor.Locale} 透過符合 ADR-0001 之補齊來源「{fallbackProvider.SourceName} ({fallbackProvider.LicenseId})」補齊 {lookup.FallbackHitCount} 筆伺服器缺少的文字條目。");
-            }
-
             result[descriptor.Locale] = new LocalizationLocaleDocument(
                 Locale: descriptor.Locale,
-                Source: source,
+                Source: CoreSchemaConstants.FirstHandSource,
                 Elements: elements,
                 WorkSuitabilities: workSuitabilities,
                 StatusEffects: statusEffects,
@@ -366,24 +349,14 @@ internal static partial class LocalizationExtractor
     private sealed class LocaleTableLookup
     {
         private readonly Dictionary<string, Dictionary<string, string>> _serverTables;
-        private readonly ILocalizationFallbackProvider? _fallbackProvider;
-        private readonly string _locale;
-        private bool _fallbackLoaded;
-        private IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? _fallbackTables;
 
         public int ServerRowCount { get; }
-        public int FallbackHitCount { get; private set; }
-        public bool UsedFallback => FallbackHitCount > 0;
 
         public LocaleTableLookup(
             IAssetArchiveReader reader,
             IReadOnlySet<string> mountedSet,
-            LocaleSourceDescriptor descriptor,
-            ILocalizationFallbackProvider? fallbackProvider)
+            LocaleSourceDescriptor descriptor)
         {
-            _fallbackProvider = fallbackProvider;
-            _locale = descriptor.Locale;
-
             (_serverTables, ServerRowCount) = ReadArchiveLocaleTables(reader, mountedSet, descriptor);
         }
 
@@ -394,24 +367,6 @@ internal static partial class LocalizationExtractor
                 !LocalizationTextQuality.IsMissingOrPlaceholder(serverValue))
             {
                 return serverValue;
-            }
-
-            if (_fallbackProvider is not null)
-            {
-                if (!_fallbackLoaded)
-                {
-                    _fallbackLoaded = true;
-                    _fallbackTables = _fallbackProvider.TryLoadLocaleTables(_locale);
-                }
-
-                if (_fallbackTables is not null &&
-                    _fallbackTables.TryGetValue(tableName, out var fallbackTable) &&
-                    fallbackTable.TryGetValue(key, out var fallbackValue) &&
-                    !LocalizationTextQuality.IsMissingOrPlaceholder(fallbackValue))
-                {
-                    FallbackHitCount++;
-                    return fallbackValue;
-                }
             }
 
             // Preserve blank/placeholder server value if present so DatasetValidator reports it explicitly.

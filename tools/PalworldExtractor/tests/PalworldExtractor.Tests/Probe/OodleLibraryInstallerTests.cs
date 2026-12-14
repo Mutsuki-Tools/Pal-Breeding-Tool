@@ -2,7 +2,7 @@ using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using PalworldExtractor.Cli.Probe;
-using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Tests.Probe;
 

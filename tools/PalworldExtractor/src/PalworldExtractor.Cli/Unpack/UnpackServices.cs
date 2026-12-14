@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using System.Security.Cryptography;
-using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Common;
 
 namespace PalworldExtractor.Cli.Unpack;
 

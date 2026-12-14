@@ -26,7 +26,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Publish_ValidDataset_WritesManifestPalsAndBreedingWithStableKeysAndHashes()
     {
-        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var outputDir = Path.Combine(_tempRoot, "published");
 
         var result = new AtomicDatasetPublisher().Publish(dataset, outputDir, allowRegression: false);
@@ -73,7 +73,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
 
         var manifestRaw = File.ReadAllText(Path.Combine(outputDir, "manifest.json"));
         using var manifestDoc = JsonDocument.Parse(manifestRaw);
-        Assert.Equal("25247047", manifestDoc.RootElement.GetProperty("buildId").GetString());
+        Assert.False(manifestDoc.RootElement.TryGetProperty("buildId", out _));
         Assert.Equal("1.0.5.102999", manifestDoc.RootElement.GetProperty("gameVersion").GetString());
         var counts = manifestDoc.RootElement.GetProperty("counts");
         Assert.Equal(8, counts.GetProperty("pals").GetInt32());
@@ -113,7 +113,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Validate_DetectsProgressionSchemaErrorsMissingTechUnlockAndOrphanPalAcquisition()
     {
-        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
 
         // 1. Orphan pal (no acquisition sources) + broken firstDefeatRewardItemId + inverted level range
         var orphanSheep = valid.Pals.Single(p => p.Id == "SheepBall") with
@@ -178,7 +178,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Publish_WhenProgressionCountsDropRelativeToPreviousManifest_BlocksByDefault()
     {
-        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var outputDir = Path.Combine(_tempRoot, "published");
         var publisher = new AtomicDatasetPublisher();
 
@@ -186,7 +186,6 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
 
         var shrunk = initial with
         {
-            BuildId = "101",
             Progression = initial.Progression with
             {
                 LabResearch = [initial.Progression.LabResearch.Single(r => r.Id == "Handcraft1")],
@@ -201,7 +200,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Validate_DetectsDanglingCrossTableReferencesAcrossSkillsPartnerSkillsAndItems()
     {
-        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
 
         // Break cross-table references across every module
         var badAnubis = valid.Pals.Single(p => p.Id == "Anubis") with
@@ -276,7 +275,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Validate_DetectsMissingRequiredFieldsDuplicatePrimaryKeysAndBrokenReferences()
     {
-        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
 
         // Introduce duplicate PK, invalid element, broken combo reference, missing Cake05
         var badPal = valid.Pals[0] with { Elements = [], FoodAmount = 0 };
@@ -302,7 +301,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Publish_WhenValidationFails_PreservesExistingPublishedFilesUntouched()
     {
-        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var outputDir = Path.Combine(_tempRoot, "published");
         var publisher = new AtomicDatasetPublisher();
 
@@ -315,7 +314,6 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         // Attempt to publish a broken dataset with duplicate PK
         var broken = initial with
         {
-            BuildId = "101",
             Pals = [initial.Pals[0], .. initial.Pals],
         };
         var second = publisher.Publish(broken, outputDir, allowRegression: false);
@@ -329,7 +327,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Publish_WhenCountsDropRelativeToPreviousManifest_BlocksByDefaultAndSucceedsWithAllowRegression()
     {
-        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var outputDir = Path.Combine(_tempRoot, "published");
         var publisher = new AtomicDatasetPublisher();
 
@@ -340,7 +338,6 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         var removedPals = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "SheepBall", "Alpaca" };
         var shrunk = initial with
         {
-            BuildId = "101",
             Pals = initial.Pals.Where(p => !removedPals.Contains(p.Id)).ToList(),
             ActiveSkills = initial.ActiveSkills with
             {
@@ -363,14 +360,13 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         // Allowed when explicit flag is passed
         var allowed = publisher.Publish(shrunk, outputDir, allowRegression: true);
         Assert.True(allowed.Succeeded, string.Join("; ", allowed.Errors));
-        Assert.Equal("101", allowed.Manifest!.BuildId);
-        Assert.Equal(6, allowed.Manifest.Counts["pals"]);
+        Assert.Equal(6, allowed.Manifest!.Counts["pals"]);
     }
 
     [Fact]
     public void Validate_DetectsMissingLocaleBlankAndPlaceholderTranslationsWithKeyAndLocaleNames()
     {
-        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("25247047");
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
 
         // Break zh-Hant: blank element, missing pal, placeholder item name, missing passive override desc, blank lab research override desc
         var zh = valid.Localizations["zh-Hant"];
@@ -489,7 +485,7 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     [Fact]
     public void Publish_WhenLocalizationFailsOrRegresses_PreservesExistingPublishedL10nAndBlocksUnlessAllowed()
     {
-        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
+        var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         var outputDir = Path.Combine(_tempRoot, "published");
         var publisher = new AtomicDatasetPublisher();
 
@@ -505,7 +501,6 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         };
         var broken = initial with
         {
-            BuildId = "101",
             Localizations = new Dictionary<string, LocalizationLocaleDocument>(initial.Localizations)
             {
                 ["zh-Hant"] = brokenZh,
@@ -529,7 +524,6 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
             StringComparer.Ordinal);
         var shrunk = initial with
         {
-            BuildId = "102",
             Progression = initial.Progression with
             {
                 LabResearch = [initial.Progression.LabResearch.Single(r => r.Id == "Handcraft1")],
@@ -544,6 +538,5 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
 
         var allowed = publisher.Publish(shrunk, outputDir, allowRegression: true);
         Assert.True(allowed.Succeeded, string.Join("; ", allowed.Errors));
-        Assert.Equal("102", allowed.Manifest!.BuildId);
     }
 }

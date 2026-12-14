@@ -5,8 +5,6 @@ namespace PalworldExtractor.Cli.Extract;
 public static class CoreSchemaConstants
 {
     public const string SchemaVersion = "2.0.0";
-    public const string OfficialServerSource = "Palworld Dedicated Server (Steam App 2394010)";
-
     /// <summary>資料來源（ADR-0005）：維護者持有的 Steam 版遊戲本體與 Windows 版專用伺服器，經 `unpack` 第一手拆包。</summary>
     public const string FirstHandSource = "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack";
 
@@ -316,10 +314,8 @@ public sealed record ModuleManifestEntry(
 
 public sealed record ManifestDocument(
     string SchemaVersion,
-    string? BuildId,
     string? GameVersion,
     DateTimeOffset ExtractedAtUtc,
-    bool UsedUsmap,
     string Source,
     IReadOnlyDictionary<string, int> Counts,
     IReadOnlyDictionary<string, ModuleManifestEntry> Modules,
@@ -341,9 +337,7 @@ public sealed record FirstHandInput(
     string Sha256);
 
 public sealed record ExtractedCoreDataset(
-    string? BuildId,
     string? GameVersion,
-    bool UsedUsmap,
     IReadOnlyList<PalRecord> Pals,
     BreedingDocument Breeding,
     IReadOnlyList<PassiveSkillRecord> Passives,
@@ -352,5 +346,4 @@ public sealed record ExtractedCoreDataset(
     IReadOnlyList<ItemRecord> Items,
     ProgressionDocument Progression,
     IReadOnlyDictionary<string, LocalizationLocaleDocument> Localizations,
-    IReadOnlyList<string> Notes,
-    IReadOnlyDictionary<string, string>? PalIconAssetPaths = null);
+    IReadOnlyList<string> Notes);

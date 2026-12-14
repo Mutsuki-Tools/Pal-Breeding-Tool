@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using PalworldExtractor.Cli.Steam;
+using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Unpack;
 
 namespace PalworldExtractor.Tests.Unpack;
