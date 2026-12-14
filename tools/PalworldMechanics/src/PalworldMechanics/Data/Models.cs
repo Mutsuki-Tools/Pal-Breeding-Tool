@@ -60,3 +60,9 @@ public sealed record BreedingSettings(
     float MutationRandomCoefficient,
     int MutationMinTalent,
     int MutationInitialRank);
+
+/// <summary>
+/// 子代的三項潛力值。遊戲存檔有四欄：HP +0x80、近戰 +0x81、射擊 +0x82、防禦 +0x83；
+/// 配種只抽三個值，近戰與射擊永遠寫入同一個值（0x142D3B100、0x142D1D620），這裡合為 <see cref="Attack"/>。
+/// </summary>
+public sealed record Talents(int Hp, int Attack, int Defense);
