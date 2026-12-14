@@ -17,7 +17,7 @@
 
 - **macOS 為主要開發環境**，Windows 也必須能執行；TDD 與驗收在 macOS 上完成即可。Windows 上的實機確認只針對完成的 GUI app，由維護者操作；拆包與研究工具不另做 Windows 確認。
 - 程式不得寫死路徑分隔符、磁碟代號或大小寫；外部工具依平台解析。
-- 遊戲本體與專用伺服器只能在 Windows 上執行：UE4SS 匯出與遊戲內實測由維護者在 Windows 電腦上操作。
+- 遊戲本體與專用伺服器只能在 Windows 上執行。本專案不使用 UE4SS，也不做遊戲內實測；機制規則的證據以拆包資料與虛擬碼為準。
 - 從 Windows 遷移到 macOS 的步驟見 `docs/agents/macos-migration.md`。
 - `.extractor/`：非自行開發的拆包與反組譯工具（`nuget/packages/` 為 `tools/PalworldExtractor` 的 NuGet 套件、`native/` 為 Oodle 等原生函式庫，以及維護者放置的 Ghidra、IDA Pro）。自行開發的程式放 `tools/`，產出放 `.cache/`。
 

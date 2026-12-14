@@ -35,7 +35,6 @@
 
 - 在資料夾「內容 → 共用 → 進階共用」中開啟共用，權限只給「讀取」。
 - 分享 `.game/` 中的複本比分享 Steam 安裝資料夾安全：Steam 更新不會在拆包途中改動檔案。遊戲更新時，先讓 Steam 更新，再把複本重新複製一次（拆包工具會檢查用戶端與伺服器版本是否一致）。
-- 遊戲內實測（UE4SS）一樣在這台 Windows 上做，產出再放到 macOS 的 `.cache/`。
 
 ## 3. 在 macOS 上：安裝工具
 
@@ -114,8 +113,7 @@ dotnet test tools/PalworldExtractor/PalworldExtractor.sln
 
 截至遷移時的狀態：
 
-- **`.scratch/game-data-rebuild/`**：工單 01 已結案，結論通過（P1–P6 通過，P7 遊戲內實測待維護者操作 UE4SS）。下一步是工單 02。
+- **`.scratch/game-data-rebuild/`**：工單 01 已結案，結論通過（P1–P6 通過；P7 遊戲內實測因不使用 UE4SS 而略過）。下一步是工單 02。
 - **`.scratch/pal-worldline-app/new_spec_scratch.md`**：app 設計藍圖第 3 版，D11–D21 已定案，§4 資料管線凍結中，等工單 06 再審。
 - **尚待維護者決定**：
   - 外觀變體葉泥泥（`PlantSlime_Flower`）在圖鑑分列時的區分用名稱。「花冠葉泥泥」是自創名稱，尚未收錄於 `GLOSSARY.md`。
-  - 是否接受工作坊上社群重新打包的 UE4SS（P7 需要）。
