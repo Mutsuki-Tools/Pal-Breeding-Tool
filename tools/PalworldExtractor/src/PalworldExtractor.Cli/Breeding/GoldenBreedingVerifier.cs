@@ -1,9 +1,25 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using PalworldExtractor.Cli.Common;
-using PalworldExtractor.Cli.Extract;
+using PalworldMechanics.Data;
+using PalworldMechanics.Species;
 
 namespace PalworldExtractor.Cli.Breeding;
+
+public enum BreedingGender
+{
+    Wildcard,
+    Male,
+    Female,
+}
+
+public sealed record BreedingPairResult(
+    string Parent1Id,
+    BreedingGender Parent1Gender,
+    string Parent2Id,
+    BreedingGender Parent2Gender,
+    string ChildId);
 
 public sealed record BreedingMismatch(
     string Parent1Id,
@@ -23,22 +39,69 @@ public sealed record GoldenVerificationReport(
     IReadOnlyList<BreedingPairResult> MissingInCalculated,
     IReadOnlyList<BreedingPairResult> ExtraInCalculated);
 
+/// <summary>
+/// 以工單 04 的子代物種規則（<see cref="ChildSpeciesRule"/>，虛擬碼 0x142D1ACF0）求全部親代對，再與 PalCalc 黃金基準比對。
+/// 黃金基準釘在 PalCalc 的固定 commit 與 SHA-256（工單 04 分流定案）；下載或快取的檔案不符就拒用。
+/// </summary>
 public static class GoldenBreedingVerifier
 {
-    public const string DefaultPalCalcBreedingUrl =
-        "https://raw.githubusercontent.com/tylercamp/palcalc/main/PalCalc.Model/breeding.json";
+    /// <summary>tylercamp/palcalc 2026-11-22「Tweak child-pal calc to better match Palworld behavior」。</summary>
+    public const string PinnedPalCalcCommit = "4cfaac212b26aad5941423be6eee8050b79a9fa3";
 
-    public static GoldenVerificationReport Verify(
-        IReadOnlyList<PalRecord> pals,
-        BreedingDocument breeding,
-        string palCalcBreedingJson)
+    public const string PinnedPalCalcBreedingUrl =
+        "https://raw.githubusercontent.com/tylercamp/palcalc/" + PinnedPalCalcCommit + "/PalCalc.Model/breeding.json";
+
+    public const string PinnedPalCalcSha256 = "2d2fb8cbf6cca14b456689ccbbf9f5a8104e94ba11adcd1c39fbf880d79c0548";
+
+    /// <summary>內容的 SHA-256 不等於釘選值時拋出 <see cref="InvalidDataException"/>。</summary>
+    public static void EnsurePinnedGolden(byte[] content, string source)
     {
-        ArgumentNullException.ThrowIfNull(pals);
-        ArgumentNullException.ThrowIfNull(breeding);
+        var actual = Convert.ToHexStringLower(SHA256.HashData(content));
+        if (!string.Equals(actual, PinnedPalCalcSha256, StringComparison.Ordinal))
+        {
+            throw new InvalidDataException(
+                $"PalCalc 黃金基準的 SHA-256 不符，拒絕使用：{source}（預期 {PinnedPalCalcSha256}，實際 {actual}；釘選 commit {PinnedPalCalcCommit}）");
+        }
+    }
+
+    /// <summary>
+    /// 全部無序親代對（含同種）。兩種性別配置（A♂×B♀、A♀×B♂）子代相同時記為不分性別一筆，不同時拆成兩筆。
+    /// </summary>
+    public static IReadOnlyList<BreedingPairResult> CalculateAllPairs(PalworldDataset dataset)
+    {
+        ArgumentNullException.ThrowIfNull(dataset);
+        var rule = ChildSpeciesRule.From(dataset);
+        var pals = dataset.Pals.OrderBy(p => p.InternalIndex).ToList();
+        var pairs = new List<BreedingPairResult>(pals.Count * (pals.Count + 1) / 2);
+        for (var i = 0; i < pals.Count; i++)
+        {
+            for (var j = i; j < pals.Count; j++)
+            {
+                var a = pals[i].Id;
+                var b = pals[j].Id;
+                var maleFirst = rule.FindChild(a, Gender.Male, b, Gender.Female);
+                var femaleFirst = rule.FindChild(a, Gender.Female, b, Gender.Male);
+                if (string.Equals(maleFirst, femaleFirst, StringComparison.OrdinalIgnoreCase))
+                {
+                    pairs.Add(new BreedingPairResult(a, BreedingGender.Wildcard, b, BreedingGender.Wildcard, maleFirst));
+                }
+                else
+                {
+                    pairs.Add(new BreedingPairResult(a, BreedingGender.Male, b, BreedingGender.Female, maleFirst));
+                    pairs.Add(new BreedingPairResult(a, BreedingGender.Female, b, BreedingGender.Male, femaleFirst));
+                }
+            }
+        }
+
+        return pairs;
+    }
+
+    public static GoldenVerificationReport Verify(PalworldDataset dataset, string palCalcBreedingJson)
+    {
+        ArgumentNullException.ThrowIfNull(dataset);
 
         var goldenPairs = ParsePalCalcBreedingJson(palCalcBreedingJson);
-        var solver = new BreedingSolver(pals, breeding.UniqueCombos);
-        var calculatedPairs = solver.GenerateAllPairs();
+        var calculatedPairs = CalculateAllPairs(dataset);
 
         var goldenMap = new Dictionary<CanonicalPairKey, BreedingPairResult>(goldenPairs.Count);
         foreach (var pair in goldenPairs)
@@ -107,7 +170,7 @@ public static class GoldenBreedingVerifier
     public static string FormatTextSummary(GoldenVerificationReport report)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("=== 配種公式黃金交叉驗證報告 (vs tylercamp/palcalc) ===");
+        sb.AppendLine($"=== 子代物種規則黃金交叉驗證報告 (vs tylercamp/palcalc@{PinnedPalCalcCommit[..12]}) ===");
         sb.AppendLine($"基準配對總數 (PalCalc): {report.GoldenPairCount:N0}");
         sb.AppendLine($"實測求解總數 (本管線):  {report.CalculatedPairCount:N0}");
         sb.AppendLine($"完全吻合筆數:           {report.MatchedPairCount:N0} ({report.MatchPercentage:F4}%)");

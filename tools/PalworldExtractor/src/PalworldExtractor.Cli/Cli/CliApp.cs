@@ -8,6 +8,7 @@ using PalworldExtractor.Cli.Interpret;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Unpack;
 using PalworldExtractor.Cli.Validation;
+using PalworldDataset = PalworldMechanics.Data.PalworldDataset;
 
 namespace PalworldExtractor.Cli.Cli;
 
@@ -115,20 +116,12 @@ public sealed class CliApp(
             throw new FileNotFoundException($"找不到配種規則檔：{breedingPath}（請先執行 interpret 命令）", breedingPath);
         }
 
-        var pals = JsonSerializer.Deserialize<List<PalRecord>>(
-            await File.ReadAllTextAsync(palsPath, Encoding.UTF8, cancellationToken),
-            JsonDefaults.PrettyUtf8)
-            ?? throw new InvalidDataException($"無法反序列化 {palsPath}");
-
-        var breeding = JsonSerializer.Deserialize<BreedingDocument>(
-            await File.ReadAllTextAsync(breedingPath, Encoding.UTF8, cancellationToken),
-            JsonDefaults.PrettyUtf8)
-            ?? throw new InvalidDataException($"無法反序列化 {breedingPath}");
+        var dataset = PalworldDataset.Load(dataDir);
 
         var goldenPath = await ResolveGoldenBreedingPathAsync(cache, options, flags, flags.Contains("--json"), cancellationToken);
         var goldenJson = await File.ReadAllTextAsync(goldenPath, Encoding.UTF8, cancellationToken);
 
-        var report = GoldenBreedingVerifier.Verify(pals, breeding, goldenJson);
+        var report = GoldenBreedingVerifier.Verify(dataset, goldenJson);
 
         if (flags.Contains("--json"))
         {
@@ -178,32 +171,34 @@ public sealed class CliApp(
         }
 
         var cachedPath = cache.DefaultGoldenBreedingPath;
-        var shouldDownload = flags.Contains("--refresh-golden") || !File.Exists(cachedPath);
-        if (shouldDownload)
+        if (!flags.Contains("--refresh-golden") && File.Exists(cachedPath))
         {
-            var goldenUrl = options.GetValueOrDefault("--golden-url", GoldenBreedingVerifier.DefaultPalCalcBreedingUrl);
-            var dir = Path.GetDirectoryName(cachedPath);
-            if (!string.IsNullOrEmpty(dir))
-            {
-                Directory.CreateDirectory(dir);
-            }
-
-            if (!jsonOutput)
-            {
-                stdOut.WriteLine($"下載 PalCalc 黃金配種基準：{goldenUrl}");
-            }
-
-            var bytes = await _assetFetcher.FetchBytesAsync(goldenUrl, cancellationToken);
-            if (bytes is not { Length: > 0 })
-            {
-                throw new InvalidDataException($"無法下載 PalCalc 黃金配種基準：{goldenUrl}");
-            }
-
-            var tempPath = $"{cachedPath}.{Guid.NewGuid():N}.tmp";
-            await File.WriteAllBytesAsync(tempPath, bytes, cancellationToken);
-            File.Move(tempPath, cachedPath, overwrite: true);
+            GoldenBreedingVerifier.EnsurePinnedGolden(await File.ReadAllBytesAsync(cachedPath, cancellationToken), cachedPath);
+            return cachedPath;
         }
 
+        var goldenUrl = GoldenBreedingVerifier.PinnedPalCalcBreedingUrl;
+        var dir = Path.GetDirectoryName(cachedPath);
+        if (!string.IsNullOrEmpty(dir))
+        {
+            Directory.CreateDirectory(dir);
+        }
+
+        if (!jsonOutput)
+        {
+            stdOut.WriteLine($"下載 PalCalc 黃金配種基準：{goldenUrl}");
+        }
+
+        var bytes = await _assetFetcher.FetchBytesAsync(goldenUrl, cancellationToken);
+        if (bytes is not { Length: > 0 })
+        {
+            throw new InvalidDataException($"無法下載 PalCalc 黃金配種基準：{goldenUrl}");
+        }
+
+        GoldenBreedingVerifier.EnsurePinnedGolden(bytes, goldenUrl);
+        var tempPath = $"{cachedPath}.{Guid.NewGuid():N}.tmp";
+        await File.WriteAllBytesAsync(tempPath, bytes, cancellationToken);
+        File.Move(tempPath, cachedPath, overwrite: true);
         return cachedPath;
     }
 
@@ -236,7 +231,7 @@ public sealed class CliApp(
             命令：
               unpack           從維護者持有的遊戲本體與專用伺服器拆包，產出 .cache/（第一手 JSON、貼圖、反組譯）
               interpret        只讀 .cache/，解讀全部資料與圖示，驗證閘門通過後原子發布到 data/palworld/（不連網路）
-              verify-breeding  以內建配種公式求解全配對，並與 PalCalc 黃金基準交叉驗證（工單 04 前的過渡工具）
+              verify-breeding  以工單 04 的子代物種規則求全配對，並與釘選的 PalCalc 黃金基準交叉驗證
 
             常用參數：
               --repo-root <dir>       專案根目錄（預設由目前目錄往上找 .git）
@@ -248,7 +243,7 @@ public sealed class CliApp(
               --list <file>           unpack：拆包清單（預設 tools/PalworldExtractor/unpack-list.json）
               --game-paths <file>     unpack：遊戲路徑設定檔（預設 <repo-root>/game-paths.local.json）
               --data-dir <dir>        verify-breeding：已發布資料目錄（預設 <repo-root>/data/palworld）
-              --golden <file>         verify-breeding：本地 PalCalc breeding.json（省略時下載並快取）
+              --golden <file>         verify-breeding：本地 PalCalc breeding.json（不檢查釘選；省略時下載釘選版本並驗 SHA-256）
               --refresh-golden        verify-breeding：強制重新下載黃金基準
               --output <file>         verify-breeding：JSON 報告輸出路徑
               --json                  verify-breeding：以 JSON 格式輸出結果

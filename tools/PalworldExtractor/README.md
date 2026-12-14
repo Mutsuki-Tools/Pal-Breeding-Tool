@@ -6,7 +6,7 @@
 | --- | --- |
 | `unpack`（工單 02） | 從遊戲檔案拆出**第一手檔案**放進 `.cache/` |
 | `interpret`（工單 03） | 只讀 `.cache/`，解讀出 `data/palworld/` 的全部資料與圖示，不連網路 |
-| `verify-breeding` | 以內建配種公式與 PalCalc 黃金基準交叉驗證（工單 04 以機制規則原型取代前的過渡工具） |
+| `verify-breeding` | 以機制規則原型（`tools/PalworldMechanics`）的子代物種規則求全配對，與釘選的 PalCalc 黃金基準交叉驗證 |
 
 macOS（Apple Silicon／Intel）是主要開發環境，Windows 也能執行。遊戲路徑一律唯讀。
 
@@ -210,18 +210,20 @@ dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- interp
 
 `manifest.json` 的 `firstHand` 記錄第一手版本：遊戲版本、四個輸入檔（兩個 pak、兩個主執行檔）的大小與 SHA-256，以及本次讀過的全部 `.cache/` 檔案（路徑＋SHA-256）的總指紋。`assets/sources.json` 記錄每張圖示取自哪張遊戲貼圖。欄位說明與已知缺口見 `data/palworld/README.md`。
 
-## `verify-breeding`：配種黃金基準交叉驗證（過渡工具）
+## `verify-breeding`：子代物種規則的黃金基準交叉驗證
 
 ```bash
-dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding --golden <PalCalc breeding.json>
+dotnet run --project tools/PalworldExtractor/src/PalworldExtractor.Cli -- verify-breeding
 ```
 
-以內建配種公式（`Breeding/BreedingSolver.cs`）求解 `data/palworld/` 的全配對，與 PalCalc 的 `breeding.json` 比對；不給 `--golden` 時會下載並快取到 `.cache/golden/palcalc/breeding.json`（這是本工具唯一會連網路的地方）。工單 04 以機制規則原型重寫配種求解後移除。
+以工單 04 的子代物種規則（`tools/PalworldMechanics` 的 `Species/ChildSpeciesRule.cs`，依虛擬碼 0x142D1ACF0 重寫）求 `data/palworld/` 全部無序親代對的子代，與 PalCalc 的 `breeding.json` 比對；兩種性別配置子代不同的親代對拆成兩筆，其餘記為不分性別。只比對一般配種的物種，不含頭目形態與突變。
+
+黃金基準釘在 PalCalc commit `4cfaac212b26aad5941423be6eee8050b79a9fa3`（SHA-256 `2d2fb8cbf6cca14b456689ccbbf9f5a8104e94ba11adcd1c39fbf880d79c0548`）。不給 `--golden` 時讀 `.cache/golden/palcalc/breeding.json`，沒有快取才下載（這是本工具唯一會連網路的地方）；下載內容或既有快取的 SHA-256 不符都會拒用、不寫入快取。`--golden` 指定的本地檔不檢查釘選，報告結論只對釘選版本有意義。結束碼：全部吻合 0、有差異 1。
 
 | CLI 選項 | 說明 |
 | --- | --- |
 | `--data-dir <dir>` | 已發布資料目錄（預設 `<repo-root>/data/palworld`） |
-| `--golden <file>` | 本地 PalCalc `breeding.json` |
-| `--refresh-golden` | 強制重新下載黃金基準 |
+| `--golden <file>` | 本地 PalCalc `breeding.json`（不檢查釘選） |
+| `--refresh-golden` | 忽略快取，重新下載釘選版本 |
 | `--output <file>` | JSON 報告輸出路徑 |
 | `--json` | 以 JSON 格式輸出 |

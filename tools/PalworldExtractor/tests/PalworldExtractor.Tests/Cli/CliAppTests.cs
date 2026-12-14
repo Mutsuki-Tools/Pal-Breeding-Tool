@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using PalworldExtractor.Cli.Breeding;
 using PalworldExtractor.Cli.Cli;
@@ -46,10 +47,8 @@ public sealed class CliAppTests : IDisposable
         var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
         Assert.True(new AtomicDatasetPublisher().Publish(dataset, outputDir).Succeeded);
 
-        // Build matching golden json from extracted files
-        var pals = JsonSerializer.Deserialize<List<PalRecord>>(await File.ReadAllTextAsync(Path.Combine(outputDir, "pals.json")), JsonDefaults.PrettyUtf8)!;
-        var breeding = JsonSerializer.Deserialize<BreedingDocument>(await File.ReadAllTextAsync(Path.Combine(outputDir, "breeding.json")), JsonDefaults.PrettyUtf8)!;
-        var pairs = new BreedingSolver(pals, breeding.UniqueCombos).GenerateAllPairs();
+        // 以規則求出的全配對寫成黃金檔，只驗 CLI 的串接與結束碼（規則本身見 GoldenBreedingVerifierTests）
+        var pairs = GoldenBreedingVerifier.CalculateAllPairs(PalworldMechanics.Data.PalworldDataset.Load(outputDir));
 
         var goldenPath = Path.Combine(_tempRoot, "golden-ok.json");
         var entries = pairs.Select(p =>
@@ -91,6 +90,58 @@ public sealed class CliAppTests : IDisposable
         Assert.False(Directory.Exists(Path.Combine(_tempRoot, "data")));
     }
 
+    [Fact]
+    public async Task RunAsync_VerifyBreeding_RefusesDownloadedGoldenWithWrongSha256()
+    {
+        var outputDir = Path.Combine(_tempRoot, "data-out");
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
+        Assert.True(new AtomicDatasetPublisher().Publish(dataset, outputDir).Succeeded);
+        var cacheDir = Path.Combine(_tempRoot, "cache");
+        var fetcher = new FakeFetcher(Encoding.UTF8.GetBytes("""{"Breeding":[]}"""));
+        var stdOut = new StringWriter();
+        var stdErr = new StringWriter();
+        var app = new CliApp(_ => throw new InvalidOperationException("這些測試不掛載 pak。"), stdOut, stdErr, fetcher);
+
+        var exitCode = await app.RunAsync(["verify-breeding", "--data-dir", outputDir, "--cache-dir", cacheDir]);
+
+        Assert.NotEqual(0, exitCode);
+        Assert.Equal([GoldenBreedingVerifier.PinnedPalCalcBreedingUrl], fetcher.RequestedUrls);
+        Assert.Contains("SHA-256", stdErr.ToString());
+        Assert.False(File.Exists(new CacheLayout(cacheDir).DefaultGoldenBreedingPath));
+    }
+
+    [Fact]
+    public async Task RunAsync_VerifyBreeding_RefusesCachedGoldenWithWrongSha256()
+    {
+        var outputDir = Path.Combine(_tempRoot, "data-out");
+        var dataset = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
+        Assert.True(new AtomicDatasetPublisher().Publish(dataset, outputDir).Succeeded);
+        var cacheDir = Path.Combine(_tempRoot, "cache");
+        var cachedGolden = new CacheLayout(cacheDir).DefaultGoldenBreedingPath;
+        Directory.CreateDirectory(Path.GetDirectoryName(cachedGolden)!);
+        await File.WriteAllTextAsync(cachedGolden, """{"Breeding":[]}""");
+        var fetcher = new FakeFetcher([]);
+        var stdErr = new StringWriter();
+        var app = new CliApp(_ => throw new InvalidOperationException("這些測試不掛載 pak。"), new StringWriter(), stdErr, fetcher);
+
+        var exitCode = await app.RunAsync(["verify-breeding", "--data-dir", outputDir, "--cache-dir", cacheDir]);
+
+        Assert.NotEqual(0, exitCode);
+        Assert.Empty(fetcher.RequestedUrls);
+        Assert.Contains("SHA-256", stdErr.ToString());
+    }
+
     private static CliApp CreateApp(TextWriter stdOut, TextWriter stdErr) =>
         new(_ => throw new InvalidOperationException("這些測試不掛載 pak。"), stdOut, stdErr);
+
+    private sealed class FakeFetcher(byte[] content) : IHttpAssetFetcher
+    {
+        public List<string> RequestedUrls { get; } = [];
+
+        public Task<byte[]?> FetchBytesAsync(string url, CancellationToken cancellationToken = default)
+        {
+            RequestedUrls.Add(url);
+            return Task.FromResult<byte[]?>(content);
+        }
+    }
 }

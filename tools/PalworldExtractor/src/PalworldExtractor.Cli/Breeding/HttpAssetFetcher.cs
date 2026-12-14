@@ -2,7 +2,7 @@ using System.Net;
 
 namespace PalworldExtractor.Cli.Breeding;
 
-/// <summary>只供 verify-breeding 下載 PalCalc 黃金基準（工單 04 前的過渡工具）；interpret 不使用網路。</summary>
+/// <summary>只供 verify-breeding 下載釘選的 PalCalc 黃金基準；interpret 不使用網路。</summary>
 public interface IHttpAssetFetcher
 {
     Task<byte[]?> FetchBytesAsync(string url, CancellationToken cancellationToken = default);

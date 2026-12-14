@@ -16,6 +16,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- verify-breeding 使用工單 04 的機制規則原型 -->
+    <ProjectReference Include="..\..\..\PalworldMechanics\src\PalworldMechanics\PalworldMechanics.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
     <PackageReference Include="CUE4Parse" Version="1.2.2" />
     <PackageReference Include="SkiaSharp" Version="4.157.0" />

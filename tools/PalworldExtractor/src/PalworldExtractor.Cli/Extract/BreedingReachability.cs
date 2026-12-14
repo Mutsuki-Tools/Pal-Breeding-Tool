@@ -4,7 +4,7 @@ namespace PalworldExtractor.Cli.Extract;
 /// 哪些物種實際配得出來（藍圖 §4.3-2 的取得管道修正）。
 /// 程序依研究 R3（palworld-mech-species-mutation.md §3.1.1、§3.3.2，PalCalc 對 1.0.5.102999 Windows 執行檔的反組譯，
 /// 證據 A/D）：枚舉全部可收錄物種的無序親代對，算出所有可能的目標繁殖力，再取各目標的最近物種。
-/// 這裡只用來標記取得管道；配種求解本身仍由 <c>BreedingSolver</c> 負責（工單 04 再以虛擬碼重寫）。
+/// 這裡只用來標記取得管道；虛擬碼版的子代物種與突變規則在 <c>tools/PalworldMechanics</c>（工單 04）；本檔是否改用該規則留給工單 05。
 /// </summary>
 internal static class BreedingReachability
 {
