@@ -3,7 +3,7 @@
 - **查證日期**：2026-11-24
 - **對應遊戲版本**：Steam Dedicated Server buildId `25247047`、gameVersion `1.0.5.102999`
 - **一手資料快照**：`DT_PalMonsterParameter`（753 列）、`DT_PalCombiUnique`（258 列）、`BP_PalGameSetting` CDO、`DA_BreedingItemEffectData`，皆以 CUE4Parse 1.2.2 於本機 Linux 伺服器 `Pal-LinuxServer.pak` 重新讀出；執行檔 `PalServer-Linux-Shipping` 以 `strings`、反射描述子與少量機器碼人工解碼查證。
-- **相關報告**：[`palworld-v1-game-systems.md`](palworld-v1-game-systems.md)、[`palworld-data-sources.md`](palworld-data-sources.md)、[`palworld-terminology-audit.md`](palworld-terminology-audit.md)、[`palworld-breeding-tools-landscape.md`](palworld-breeding-tools-landscape.md)。被動技能、潛力值與階級細節由 R1 負責，本報告只確認是否保底。
+- **相關報告**：[`palworld-v1-game-systems.md`](palworld-v1-game-systems.md)、`palworld-data-sources.md`（工單 03 已歸檔到本機 `.archive/docs/research/`）、[`palworld-terminology-audit.md`](palworld-terminology-audit.md)、[`palworld-breeding-tools-landscape.md`](palworld-breeding-tools-landscape.md)。被動技能、潛力值與階級細節由 R1 負責，本報告只確認是否保底。
 
 ---
 
