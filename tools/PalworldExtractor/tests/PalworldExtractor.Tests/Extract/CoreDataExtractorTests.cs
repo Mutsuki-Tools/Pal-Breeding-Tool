@@ -2241,6 +2241,10 @@ public sealed class CoreDataExtractorTests
             effectType3: effectValues.Length > 2 ? "EPalPassiveSkillEffectType::MoveSpeed" : "EPalPassiveSkillEffectType::no",
             effectValue3: effectValues.ElementAtOrDefault(2));
 
+    /// <summary>可隨機出現在帕魯身上的被動（會輸出到 passives.json）。</summary>
+    internal static Dictionary<string, object?> FixtureRollablePassiveRow(float effectValue1) =>
+        PassiveRow(rank: 2, addPal: true, effectType1: "EPalPassiveSkillEffectType::ShotAttack", effectValue1: effectValue1);
+
     /// <summary>依星等（0★～4★）逐級給值的夥伴技能參數列；每個陣列的第 i 個元素對應第 i 級。</summary>
     internal static Dictionary<string, object?> FixtureRankedPartnerSkillParamRow(
         string[][]? passivesByRank = null,

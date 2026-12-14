@@ -9,7 +9,9 @@ internal sealed record LocalizationExtractionContext(
     ActiveSkillsDocument ActiveSkills,
     IReadOnlyList<PartnerSkillRecord> PartnerSkills,
     IReadOnlyList<ItemRecord> Items,
-    ProgressionDocument Progression);
+    ProgressionDocument Progression,
+    IReadOnlyDictionary<string, IReadOnlyList<double>> PassiveEffectValues,
+    IReadOnlyDictionary<string, PartnerSkillTextParameters> PartnerSkillTextParameters);
 
 internal static partial class LocalizationExtractor
 {
@@ -48,9 +50,11 @@ internal static partial class LocalizationExtractor
                 {
                     foreach (var (rowKey, fields) in read.Rows)
                     {
-                        if (fields.TryGetValue("TextData", out var raw) && raw is not null)
+                        // 空的 FText（CUE4Parse 輸出 CultureInvariantString: null）在遊戲裡就是空字串；
+                        // 保留這一列，讓查詢分得出「有這列但內容空白」與「沒有這列」。
+                        if (fields.TryGetValue("TextData", out var raw))
                         {
-                            rows[rowKey] = raw.ToString() ?? string.Empty;
+                            rows[rowKey] = raw?.ToString() ?? string.Empty;
                         }
                     }
 
@@ -221,10 +225,14 @@ internal static partial class LocalizationExtractor
 
                 if (rawName is not null || rawDesc is not null || rawSummary is not null)
                 {
+                    var effectValues = context.PassiveEffectValues.TryGetValue(passive.Id, out var values) ? values : [];
+                    string? ResolvePassiveText(string? raw) =>
+                        raw is null ? null : resolver.Resolve(DescriptionPlaceholders.ResolvePassive(raw, effectValues));
+
                     localizedPassives[passive.Id] = new LocalizedPassiveEntry(
                         Name: rawName is not null ? resolver.Resolve(rawName) : string.Empty,
-                        Description: rawDesc is not null ? resolver.Resolve(rawDesc) : null,
-                        Summary: rawSummary is not null ? resolver.Resolve(rawSummary) : null);
+                        Description: ResolvePassiveText(rawDesc),
+                        Summary: ResolvePassiveText(rawSummary));
                 }
             }
 
@@ -245,7 +253,7 @@ internal static partial class LocalizationExtractor
             }
 
             // 6. Partner Skills
-            var localizedPartnerSkills = new SortedDictionary<string, LocalizedNameDesc>(StringComparer.Ordinal);
+            var localizedPartnerSkills = new SortedDictionary<string, LocalizedPartnerSkillEntry>(StringComparer.Ordinal);
             foreach (var ps in context.PartnerSkills)
             {
                 palsById.TryGetValue(ps.PalId, out var pal);
@@ -259,9 +267,26 @@ internal static partial class LocalizationExtractor
 
                 if (rawName is not null || rawDesc is not null)
                 {
-                    localizedPartnerSkills[ps.Id] = new LocalizedNameDesc(
+                    IReadOnlyList<string>? descriptionByRank = null;
+                    if (rawDesc is not null)
+                    {
+                        var parameters = context.PartnerSkillTextParameters.TryGetValue(ps.Id, out var found)
+                            ? found
+                            : PartnerSkillTextParameters.Empty;
+                        descriptionByRank = Enumerable.Range(1, DescriptionPlaceholders.PartnerSkillRankCount)
+                            .Select(rank => resolver.Resolve(DescriptionPlaceholders.ResolvePartnerSkill(
+                                rawDesc,
+                                rank,
+                                parameters,
+                                context.PassiveEffectValues,
+                                key => lookup.TryGet(LocalizationTableNames.PartnerSkillAppendText, key))))
+                            .ToList();
+                    }
+
+                    localizedPartnerSkills[ps.Id] = new LocalizedPartnerSkillEntry(
                         Name: rawName is not null ? resolver.Resolve(rawName) : string.Empty,
-                        Description: rawDesc is not null ? resolver.Resolve(rawDesc) : null);
+                        Description: descriptionByRank?[0],
+                        DescriptionByRank: descriptionByRank);
                 }
             }
 

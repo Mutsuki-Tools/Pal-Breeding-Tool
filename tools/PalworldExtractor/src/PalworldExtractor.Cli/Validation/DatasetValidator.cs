@@ -1,4 +1,6 @@
+using System.Text.Json;
 using PalworldExtractor.Cli.Assets;
+using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Extract;
 
 namespace PalworldExtractor.Cli.Validation;
@@ -935,6 +937,8 @@ public static class DatasetValidator
                 continue;
             }
 
+            ValidateNoUnresolvedPlaceholders(localeKey, doc, errors);
+
             if (!string.Equals(doc.Locale, localeKey, StringComparison.Ordinal))
             {
                 errors.Add($"本地化語系鍵 {localeKey} 與文件內 Locale 欄位 ({doc.Locale}) 不一致。");
@@ -1074,7 +1078,10 @@ public static class DatasetValidator
                 "partnerSkills",
                 "夥伴技能",
                 dataset.PartnerSkills.Select(ps => ps.Id),
-                doc.PartnerSkills,
+                doc.PartnerSkills?.ToDictionary(
+                    kv => kv.Key,
+                    kv => new LocalizedNameDesc(kv.Value.Name, kv.Value.Description),
+                    StringComparer.Ordinal),
                 errors);
             ValidateNameDescEntries(
                 localeKey,
@@ -1110,6 +1117,43 @@ public static class DatasetValidator
                         errors.Add($"本地化 [{localeKey}] 研究所效果說明為空白或佔位符：labResearch.{research.Id}.effectDescription");
                     }
                 }
+            }
+        }
+    }
+
+    /// <summary>藍圖 §4.3-4：輸出的每一段文字都不得殘留未代入的 {...} 佔位符。</summary>
+    private static void ValidateNoUnresolvedPlaceholders(string localeKey, LocalizationLocaleDocument doc, List<string> errors)
+    {
+        var element = JsonSerializer.SerializeToElement(doc, JsonDefaults.PrettyUtf8);
+        Walk(element, string.Empty);
+
+        void Walk(JsonElement node, string path)
+        {
+            switch (node.ValueKind)
+            {
+                case JsonValueKind.Object:
+                    foreach (var property in node.EnumerateObject())
+                    {
+                        Walk(property.Value, path.Length == 0 ? property.Name : $"{path}.{property.Name}");
+                    }
+
+                    break;
+                case JsonValueKind.Array:
+                    var index = 0;
+                    foreach (var item in node.EnumerateArray())
+                    {
+                        Walk(item, $"{path}[{index++}]");
+                    }
+
+                    break;
+                case JsonValueKind.String:
+                    var placeholders = DescriptionPlaceholders.FindPlaceholders(node.GetString()!);
+                    if (placeholders.Count > 0)
+                    {
+                        errors.Add($"本地化 [{localeKey}] 文字殘留未代入的佔位符：{path} {string.Join(" ", placeholders)}");
+                    }
+
+                    break;
             }
         }
     }

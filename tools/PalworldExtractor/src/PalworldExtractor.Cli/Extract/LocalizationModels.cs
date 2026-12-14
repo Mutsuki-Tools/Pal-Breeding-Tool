@@ -12,6 +12,7 @@ public static class LocalizationTableNames
     public const string LabResearch = "DT_LabResearchText";
     public const string UiCommon = "DT_UI_Common_Text_Common";
     public const string MapObjectName = "DT_MapObjectNameText_Common";
+    public const string PartnerSkillAppendText = "DT_PartnerSkillAppendText";
 
     public static readonly IReadOnlyList<string> All =
     [
@@ -25,6 +26,7 @@ public static class LocalizationTableNames
         LabResearch,
         UiCommon,
         MapObjectName,
+        PartnerSkillAppendText,
     ];
 }
 
@@ -102,6 +104,12 @@ public sealed record LocalizedPassiveEntry(
     string? Description,
     string? Summary);
 
+/// <summary>夥伴技能文字；DescriptionByRank 依 0★～4★ 共五級，Description 等於 0★ 那一級。</summary>
+public sealed record LocalizedPartnerSkillEntry(
+    string Name,
+    string? Description,
+    IReadOnlyList<string>? DescriptionByRank);
+
 public sealed record LocalizedLabResearchEntry(
     string Name,
     string? EffectDescription);
@@ -118,7 +126,7 @@ public sealed record LocalizationLocaleDocument(
     IReadOnlyDictionary<string, LocalizedNameDesc> Pals,
     IReadOnlyDictionary<string, LocalizedPassiveEntry> Passives,
     IReadOnlyDictionary<string, LocalizedNameDesc> ActiveSkills,
-    IReadOnlyDictionary<string, LocalizedNameDesc> PartnerSkills,
+    IReadOnlyDictionary<string, LocalizedPartnerSkillEntry> PartnerSkills,
     IReadOnlyDictionary<string, LocalizedNameDesc> Items,
     IReadOnlyDictionary<string, LocalizedLabResearchEntry> LabResearch)
 {

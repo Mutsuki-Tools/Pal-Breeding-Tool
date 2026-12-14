@@ -388,7 +388,18 @@ public sealed class CoreDataExtractor(
         var localizations = LocalizationExtractor.Extract(
             reader,
             mountedSet,
-            new LocalizationExtractionContext(pals, passives, activeSkills, partnerSkills, items, progression),
+            new LocalizationExtractionContext(
+                pals,
+                passives,
+                activeSkills,
+                partnerSkills,
+                items,
+                progression,
+                DescriptionPlaceholders.ReadPassiveEffectValues(passiveSkillRows),
+                partnerSkills.ToDictionary(
+                    ps => ps.Id,
+                    ps => DescriptionPlaceholders.ReadPartnerSkillParameters(partnerSkillParamRows[ps.Id]),
+                    StringComparer.OrdinalIgnoreCase)),
             localeDescriptors ?? CoreSchemaConstants.DefaultLocaleDescriptors,
             localizationFallbackProvider,
             notes);

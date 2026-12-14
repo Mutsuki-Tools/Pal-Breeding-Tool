@@ -446,6 +446,47 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
     }
 
     [Fact]
+    public void Validate_RejectsAnyUnresolvedPlaceholderLeftInLocalizedText()
+    {
+        var valid = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract();
+        Assert.True(DatasetValidator.Validate(valid, previousManifest: null, allowRegression: false).IsValid);
+
+        var ja = valid.Localizations["ja"];
+        var en = valid.Localizations["en"];
+        var alpaca = ja.PartnerSkills["Alpaca"];
+        var brokenJa = ja with
+        {
+            PartnerSkills = ja.PartnerSkills.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Alpaca"
+                    ? alpaca with { DescriptionByRank = alpaca.DescriptionByRank!.Select((d, i) => i == 2 ? d + "{Passive1_EffectValue1}" : d).ToList() }
+                    : kv.Value,
+                StringComparer.Ordinal),
+        };
+        var brokenEn = en with
+        {
+            Passives = en.Passives.ToDictionary(
+                kv => kv.Key,
+                kv => kv.Key == "Legend" ? kv.Value with { Summary = "+{EffectValue1}%" } : kv.Value,
+                StringComparer.Ordinal),
+        };
+        var broken = valid with
+        {
+            Localizations = new Dictionary<string, LocalizationLocaleDocument>(valid.Localizations, StringComparer.Ordinal)
+            {
+                ["ja"] = brokenJa,
+                ["en"] = brokenEn,
+            },
+        };
+
+        var report = DatasetValidator.Validate(broken, previousManifest: null, allowRegression: false);
+
+        Assert.False(report.IsValid);
+        Assert.Contains(report.Errors, e => e.Contains("[ja]") && e.Contains("partnerSkills.Alpaca.descriptionByRank[2]") && e.Contains("{Passive1_EffectValue1}"));
+        Assert.Contains(report.Errors, e => e.Contains("[en]") && e.Contains("passives.Legend.summary") && e.Contains("{EffectValue1}"));
+    }
+
+    [Fact]
     public void Publish_WhenLocalizationFailsOrRegresses_PreservesExistingPublishedL10nAndBlocksUnlessAllowed()
     {
         var initial = new CoreDataExtractor(CoreDataExtractorTests.CreateFixtureReader()).Extract("100");
