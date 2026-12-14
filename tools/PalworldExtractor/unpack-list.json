@@ -127,7 +127,26 @@
       { "executable": "server", "address": "0x14318D5A0", "name": "夥伴技能描述佔位符（引用 Passive%d_EffectValue、ReferenceMsgId_、%s_RANK_%d、ActiveSkillMainValueByRank）" },
       { "executable": "server", "address": "0x143139CB0", "name": "被動技能描述佔位符候選 1（引用 EffectValue）" },
       { "executable": "server", "address": "0x1431B9220", "name": "被動技能描述佔位符候選 2（引用 EffectValue）" },
-      { "executable": "server", "address": "0x1431B9440", "name": "被動技能描述佔位符候選 3（引用 EffectValue）" }
+      { "executable": "server", "address": "0x1431B9440", "name": "被動技能描述佔位符候選 3（引用 EffectValue）" },
+      // 工單 04：機制規則原型需要的其他函式。位址由呼叫指令（E8 rel32）與 .pdata 換算，或由反射資料的 FNameNativePtrPair 取得
+      { "executable": "server", "address": "0x142D15A30", "name": "UPalDatabaseCharacterParameter::ContainChildCharacterID_InUniqueTable（推定；FindNearestCombiRank 的候選排除）" },
+      { "executable": "server", "address": "0x142D1C6A0", "name": "子代轉為頭目形態（FindChild 後與突變時呼叫）" },
+      { "executable": "server", "address": "0x142D33950", "name": "一般配種子代性別（推定；結果寫入子代存檔參數 +0x10）" },
+      { "executable": "server", "address": "0x142B3E540", "name": "依權重陣列抽索引（潛力值、被動遺傳與隨機新增共用）" },
+      { "executable": "server", "address": "0x142FFA8E0", "name": "突變子代被動之一（突變專屬被動候選）" },
+      { "executable": "server", "address": "0x142FFA920", "name": "突變子代被動之二" },
+      { "executable": "server", "address": "0x142FFAB10", "name": "隨機新增被動（藍圖 Q15）" },
+      { "executable": "server", "address": "0x142ECBB30", "name": "產蛋流程之一（呼叫突變判定與 GenerateChildSaveParameter）" },
+      { "executable": "server", "address": "0x142F47940", "name": "產蛋流程之二（呼叫突變判定與 GenerateChildSaveParameter）" },
+      { "executable": "server", "address": "0x142C93940", "name": "FindConsumableBreedItem 原生實作（蛋糕效果查表）" },
+      { "executable": "server", "address": "0x142E2AA10", "name": "取個體的 Tribe（FindChildCharacterID 比對特殊組合用）" },
+      { "executable": "server", "address": "0x142E25F70", "name": "取個體的性別（FindChildCharacterID 比對性別條件用）" },
+      { "executable": "server", "address": "0x142D1E360", "name": "子代生成收尾（突變與一般配種共用）" },
+      { "executable": "server", "address": "0x142A57590", "name": "exec IsAssignableFixedOnly 原生實作（配種牧場放入條件線索）" },
+      { "executable": "server", "address": "0x14272EF00", "name": "exec CalcBreedBuffRate 原生實作" },
+      { "executable": "server", "address": "0x14272EFD0", "name": "exec CanProceedBreeding 原生實作" },
+      { "executable": "server", "address": "0x142FFA9B0", "name": "依權重從指定被動池抽 1 項（突變專屬池、彩虹池共用）" },
+      { "executable": "server", "address": "0x142FFD7D0", "name": "被動抽選池初始化（依 DT_PassiveSkill_Main 列序建立 AddPal、彩虹、突變專屬等池）" }
     ]
   }
 }

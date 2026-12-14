@@ -241,6 +241,20 @@ public sealed class CoreDataExtractorTests
     }
 
     [Fact]
+    public void Extract_PassiveInternalIndexIsRowOrderOfWholePassiveTable()
+    {
+        // 工單 04：隨機新增被動的抽選池依 DT_PassiveSkill_Main 列序建立（伺服器 0x142FFD7D0，遊戲版本 1.0.5.102999），
+        // 「隨機新增偶爾跳過」（藍圖 Q15）要依池順序才能精確重現，所以輸出列序。列序含未輸出的 SortNotDisplayable 列。
+        var dataset = new CoreDataExtractor(CreateFixtureReader()).Extract();
+        var byId = dataset.Passives.ToDictionary(p => p.Id);
+
+        Assert.Equal(4, byId["PAL_ALLAttack_up1"].InternalIndex);
+        Assert.Equal(5, byId["Noukin"].InternalIndex);
+        Assert.Equal(6, byId["PAL_ALLAttack_up3"].InternalIndex);
+        Assert.Equal(12, byId["ElementBoost_Earth_2_PAL"].InternalIndex);
+    }
+
+    [Fact]
     public void Extract_ExtractsActiveSkillsEggOnlyMovesAndNormalizedPalLearnsets()
     {
         var reader = CreateFixtureReader();

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "gameVersion": "1.0.5.102999",
-  "extractedAtUtc": "2026-12-14T03:19:59.332274+00:00",
+  "extractedAtUtc": "2026-12-14T03:49:22.3988+00:00",
   "source": "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack",
   "counts": {
     "activeSkills": 320,
@@ -80,7 +80,7 @@
     "passives": {
       "file": "passives.json",
       "count": 115,
-      "sha256": "273d1f1061092fd638ee543749b3f5cc2bdf935225a6a80dc16ecc4727bbd72b"
+      "sha256": "5d8f506ea316a7e15c9564141dc57c585ffaa317291b7795867f1b7a4b9a5335"
     },
     "progression": {
       "file": "progression.json",

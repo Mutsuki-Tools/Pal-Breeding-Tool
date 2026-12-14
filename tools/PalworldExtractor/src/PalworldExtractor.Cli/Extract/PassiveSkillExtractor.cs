@@ -31,8 +31,10 @@ internal static class PassiveSkillExtractor
         var (innatePlayablePalsByPassive, raidPassiveIds) = AnalyzeMonsterInnatePassives(monsterRows, playablePalIds);
 
         var results = new List<PassiveSkillRecord>();
+        var rowIndex = -1;
         foreach (var (rowKey, fields) in passiveRows)
         {
+            rowIndex++;
             var category = StripEnumPrefix(GetString(fields, "Category"));
             if (!string.Equals(category, DisplayableCategory, StringComparison.Ordinal))
             {
@@ -75,6 +77,7 @@ internal static class PassiveSkillExtractor
 
             results.Add(new PassiveSkillRecord(
                 Id: rowKey,
+                InternalIndex: rowIndex,
                 Rank: rank,
                 LotteryWeight: lotteryWeight,
                 OverrideNameTextId: overrideNameTextId,

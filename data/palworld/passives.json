@@ -1,6 +1,7 @@
 [
   {
     "id": "Alien",
+    "internalIndex": 557,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -46,6 +47,7 @@
   },
   {
     "id": "AutoHPRegeneRate_Passive",
+    "internalIndex": 1903,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -77,6 +79,7 @@
   },
   {
     "id": "CoolTimeReduction_Down_1",
+    "internalIndex": 549,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -108,6 +111,7 @@
   },
   {
     "id": "CoolTimeReduction_Up_1",
+    "internalIndex": 546,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -144,6 +148,7 @@
   },
   {
     "id": "CoolTimeReduction_Up_2",
+    "internalIndex": 547,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -175,6 +180,7 @@
   },
   {
     "id": "CraftSpeed_down1",
+    "internalIndex": 67,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -206,6 +212,7 @@
   },
   {
     "id": "CraftSpeed_down2",
+    "internalIndex": 68,
     "rank": -3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -237,6 +244,7 @@
   },
   {
     "id": "CraftSpeed_up1",
+    "internalIndex": 66,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -268,6 +276,7 @@
   },
   {
     "id": "CraftSpeed_up2",
+    "internalIndex": 65,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -299,6 +308,7 @@
   },
   {
     "id": "CraftSpeed_up3",
+    "internalIndex": 64,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -330,6 +340,7 @@
   },
   {
     "id": "Deffence_down1",
+    "internalIndex": 80,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -361,6 +372,7 @@
   },
   {
     "id": "Deffence_down2",
+    "internalIndex": 81,
     "rank": -3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -392,6 +404,7 @@
   },
   {
     "id": "Deffence_up1",
+    "internalIndex": 79,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -428,6 +441,7 @@
   },
   {
     "id": "Deffence_up2",
+    "internalIndex": 78,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -464,6 +478,7 @@
   },
   {
     "id": "Deffence_up2_2",
+    "internalIndex": 1131,
     "rank": 2,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -520,6 +535,7 @@
   },
   {
     "id": "Deffence_up3",
+    "internalIndex": 77,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -561,6 +577,7 @@
   },
   {
     "id": "ElementBoost_Aqua_1_PAL",
+    "internalIndex": 272,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -592,6 +609,7 @@
   },
   {
     "id": "ElementBoost_Aqua_2_PAL",
+    "internalIndex": 291,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -625,6 +643,7 @@
   },
   {
     "id": "ElementBoost_Dark_1_PAL",
+    "internalIndex": 277,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -656,6 +675,7 @@
   },
   {
     "id": "ElementBoost_Dark_2_PAL",
+    "internalIndex": 296,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -690,6 +710,7 @@
   },
   {
     "id": "ElementBoost_Dragon_1_PAL",
+    "internalIndex": 278,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -721,6 +742,7 @@
   },
   {
     "id": "ElementBoost_Dragon_2_PAL",
+    "internalIndex": 297,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -754,6 +776,7 @@
   },
   {
     "id": "ElementBoost_Earth_1_PAL",
+    "internalIndex": 276,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -785,6 +808,7 @@
   },
   {
     "id": "ElementBoost_Earth_2_PAL",
+    "internalIndex": 295,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -818,6 +842,7 @@
   },
   {
     "id": "ElementBoost_Fire_1_PAL",
+    "internalIndex": 271,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -849,6 +874,7 @@
   },
   {
     "id": "ElementBoost_Fire_2_PAL",
+    "internalIndex": 290,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -882,6 +908,7 @@
   },
   {
     "id": "ElementBoost_Ice_1_PAL",
+    "internalIndex": 275,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -913,6 +940,7 @@
   },
   {
     "id": "ElementBoost_Ice_2_PAL",
+    "internalIndex": 294,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -946,6 +974,7 @@
   },
   {
     "id": "ElementBoost_Leaf_1_PAL",
+    "internalIndex": 274,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -977,6 +1006,7 @@
   },
   {
     "id": "ElementBoost_Leaf_2_PAL",
+    "internalIndex": 293,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1010,6 +1040,7 @@
   },
   {
     "id": "ElementBoost_Normal_1_PAL",
+    "internalIndex": 270,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1041,6 +1072,7 @@
   },
   {
     "id": "ElementBoost_Normal_2_PAL",
+    "internalIndex": 289,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1074,6 +1106,7 @@
   },
   {
     "id": "ElementBoost_Thunder_1_PAL",
+    "internalIndex": 273,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1105,6 +1138,7 @@
   },
   {
     "id": "ElementBoost_Thunder_2_PAL",
+    "internalIndex": 292,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1138,6 +1172,7 @@
   },
   {
     "id": "ElementResist_Aqua_1_PAL",
+    "internalIndex": 263,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1169,6 +1204,7 @@
   },
   {
     "id": "ElementResist_Dark_1_PAL",
+    "internalIndex": 268,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1200,6 +1236,7 @@
   },
   {
     "id": "ElementResist_Dragon_1_PAL",
+    "internalIndex": 269,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1231,6 +1268,7 @@
   },
   {
     "id": "ElementResist_Earth_1_PAL",
+    "internalIndex": 267,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1262,6 +1300,7 @@
   },
   {
     "id": "ElementResist_Fire_1_PAL",
+    "internalIndex": 262,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1293,6 +1332,7 @@
   },
   {
     "id": "ElementResist_Ice_1_PAL",
+    "internalIndex": 266,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1324,6 +1364,7 @@
   },
   {
     "id": "ElementResist_Leaf_1_PAL",
+    "internalIndex": 265,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1355,6 +1396,7 @@
   },
   {
     "id": "ElementResist_Normal_1_PAL",
+    "internalIndex": 261,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1388,6 +1430,7 @@
   },
   {
     "id": "ElementResist_Thunder_1_PAL",
+    "internalIndex": 264,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1419,6 +1462,7 @@
   },
   {
     "id": "EternalFlame",
+    "internalIndex": 176,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1457,6 +1501,7 @@
   },
   {
     "id": "Invader",
+    "internalIndex": 177,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1495,6 +1540,7 @@
   },
   {
     "id": "Legend",
+    "internalIndex": 174,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1543,6 +1589,7 @@
   },
   {
     "id": "MiniNushi",
+    "internalIndex": 1078,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1584,6 +1631,7 @@
   },
   {
     "id": "MoveSpeed_up_1",
+    "internalIndex": 343,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1615,6 +1663,7 @@
   },
   {
     "id": "MoveSpeed_up_2",
+    "internalIndex": 344,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1646,6 +1695,7 @@
   },
   {
     "id": "MoveSpeed_up_3",
+    "internalIndex": 345,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -1677,6 +1727,7 @@
   },
   {
     "id": "MutationPal_Babysitter",
+    "internalIndex": 1157,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1713,6 +1764,7 @@
   },
   {
     "id": "MutationPal_ExplosionResist",
+    "internalIndex": 1692,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1744,6 +1796,7 @@
   },
   {
     "id": "MutationPal_Immortal",
+    "internalIndex": 1691,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1785,6 +1838,7 @@
   },
   {
     "id": "MutationPal_Mutant",
+    "internalIndex": 1158,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1831,6 +1885,7 @@
   },
   {
     "id": "NightOwl",
+    "internalIndex": 1677,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1862,6 +1917,7 @@
   },
   {
     "id": "Nocturnal",
+    "internalIndex": 521,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1893,6 +1949,7 @@
   },
   {
     "id": "NonKilling",
+    "internalIndex": 470,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1924,6 +1981,7 @@
   },
   {
     "id": "Noukin",
+    "internalIndex": 86,
     "rank": 2,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -1960,6 +2018,7 @@
   },
   {
     "id": "Nushi",
+    "internalIndex": 848,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2003,6 +2062,7 @@
   },
   {
     "id": "PAL_ALLAttack_down1",
+    "internalIndex": 196,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2036,6 +2096,7 @@
   },
   {
     "id": "PAL_ALLAttack_down2",
+    "internalIndex": 197,
     "rank": -3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2067,6 +2128,7 @@
   },
   {
     "id": "PAL_ALLAttack_up1",
+    "internalIndex": 195,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2098,6 +2160,7 @@
   },
   {
     "id": "PAL_ALLAttack_up2",
+    "internalIndex": 194,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2129,6 +2192,7 @@
   },
   {
     "id": "PAL_ALLAttack_up3",
+    "internalIndex": 193,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -2165,6 +2229,7 @@
   },
   {
     "id": "PAL_CorporateSlave",
+    "internalIndex": 203,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2201,6 +2266,7 @@
   },
   {
     "id": "PAL_FullStomach_Down_1",
+    "internalIndex": 281,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2232,6 +2298,7 @@
   },
   {
     "id": "PAL_FullStomach_Down_2",
+    "internalIndex": 282,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2263,6 +2330,7 @@
   },
   {
     "id": "PAL_FullStomach_Down_3",
+    "internalIndex": 283,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -2294,6 +2362,7 @@
   },
   {
     "id": "PAL_FullStomach_Up_1",
+    "internalIndex": 279,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2327,6 +2396,7 @@
   },
   {
     "id": "PAL_FullStomach_Up_2",
+    "internalIndex": 280,
     "rank": -2,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2358,6 +2428,7 @@
   },
   {
     "id": "PAL_Sanity_Down_1",
+    "internalIndex": 286,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2389,6 +2460,7 @@
   },
   {
     "id": "PAL_Sanity_Down_2",
+    "internalIndex": 287,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2420,6 +2492,7 @@
   },
   {
     "id": "PAL_Sanity_Down_3",
+    "internalIndex": 288,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -2451,6 +2524,7 @@
   },
   {
     "id": "PAL_Sanity_Up_1",
+    "internalIndex": 284,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2482,6 +2556,7 @@
   },
   {
     "id": "PAL_Sanity_Up_2",
+    "internalIndex": 285,
     "rank": -2,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2513,6 +2588,7 @@
   },
   {
     "id": "PAL_conceited",
+    "internalIndex": 199,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2549,6 +2625,7 @@
   },
   {
     "id": "PAL_masochist",
+    "internalIndex": 202,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2585,6 +2662,7 @@
   },
   {
     "id": "PAL_oraora",
+    "internalIndex": 204,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2621,6 +2699,7 @@
   },
   {
     "id": "PAL_rude",
+    "internalIndex": 198,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2660,6 +2739,7 @@
   },
   {
     "id": "PAL_sadist",
+    "internalIndex": 201,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2698,6 +2778,7 @@
   },
   {
     "id": "PlayerSP_DecreaseRate_Passive",
+    "internalIndex": 1902,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2729,6 +2810,7 @@
   },
   {
     "id": "Rare",
+    "internalIndex": 173,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2770,6 +2852,7 @@
   },
   {
     "id": "ReloadSpeedUp_Passive",
+    "internalIndex": 1904,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2801,6 +2884,7 @@
   },
   {
     "id": "RideJumpCount_Increase1",
+    "internalIndex": 1704,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -2832,6 +2916,7 @@
   },
   {
     "id": "RideJumpCount_Increase2",
+    "internalIndex": 1705,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2863,6 +2948,7 @@
   },
   {
     "id": "SalePrice_Down_1",
+    "internalIndex": 556,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2899,6 +2985,7 @@
   },
   {
     "id": "SalePrice_Up_1",
+    "internalIndex": 554,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2935,6 +3022,7 @@
   },
   {
     "id": "SalePrice_Up_2",
+    "internalIndex": 555,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -2971,6 +3059,7 @@
   },
   {
     "id": "Salvation",
+    "internalIndex": 1017,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3009,6 +3098,7 @@
   },
   {
     "id": "SelfDeathAddItemDrop_up_2",
+    "internalIndex": 1686,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3040,6 +3130,7 @@
   },
   {
     "id": "SelfDeathAddItemDrop_up_3",
+    "internalIndex": 1687,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3071,6 +3162,7 @@
   },
   {
     "id": "Stamina_Down_1",
+    "internalIndex": 553,
     "rank": -1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3102,6 +3194,7 @@
   },
   {
     "id": "Stamina_Up_1",
+    "internalIndex": 550,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3133,6 +3226,7 @@
   },
   {
     "id": "Stamina_Up_2",
+    "internalIndex": 551,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3164,6 +3258,7 @@
   },
   {
     "id": "Stamina_Up_3",
+    "internalIndex": 552,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3195,6 +3290,7 @@
   },
   {
     "id": "SwimSpeed_up_1",
+    "internalIndex": 849,
     "rank": 1,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3226,6 +3322,7 @@
   },
   {
     "id": "SwimSpeed_up_2",
+    "internalIndex": 850,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3257,6 +3354,7 @@
   },
   {
     "id": "SwimSpeed_up_3",
+    "internalIndex": 851,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3288,6 +3386,7 @@
   },
   {
     "id": "Test_PalEgg_HatchingSpeed_Up",
+    "internalIndex": 522,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3319,6 +3418,7 @@
   },
   {
     "id": "TrainerATK_UP_1",
+    "internalIndex": 246,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3350,6 +3450,7 @@
   },
   {
     "id": "TrainerDEF_UP_1",
+    "internalIndex": 247,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3381,6 +3482,7 @@
   },
   {
     "id": "TrainerLogging_up1",
+    "internalIndex": 250,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3412,6 +3514,7 @@
   },
   {
     "id": "TrainerMining_up1",
+    "internalIndex": 249,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3443,6 +3546,7 @@
   },
   {
     "id": "TrainerWorkSpeed_UP_1",
+    "internalIndex": 248,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3474,6 +3578,7 @@
   },
   {
     "id": "Vampire",
+    "internalIndex": 564,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3510,6 +3615,7 @@
   },
   {
     "id": "Witch",
+    "internalIndex": 175,
     "rank": 4,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3548,6 +3654,7 @@
   },
   {
     "id": "WorkSuitabilityAddRank_MonsterFarm_1",
+    "internalIndex": 1688,
     "rank": 3,
     "lotteryWeight": 100,
     "overrideNameTextId": null,
@@ -3579,6 +3686,7 @@
   },
   {
     "id": "WorkSuitabilityAddRank_MonsterFarm_2",
+    "internalIndex": 1689,
     "rank": 4,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3610,6 +3718,7 @@
   },
   {
     "id": "WorldTree_ATK",
+    "internalIndex": 1071,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3651,6 +3760,7 @@
   },
   {
     "id": "WorldTree_ATK_DEF",
+    "internalIndex": 1077,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3697,6 +3807,7 @@
   },
   {
     "id": "WorldTree_CraftSpeed",
+    "internalIndex": 1073,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3738,6 +3849,7 @@
   },
   {
     "id": "WorldTree_DEF",
+    "internalIndex": 1072,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3779,6 +3891,7 @@
   },
   {
     "id": "WorldTree_FullStomach",
+    "internalIndex": 1074,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3820,6 +3933,7 @@
   },
   {
     "id": "WorldTree_MoveSpeed",
+    "internalIndex": 1076,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,
@@ -3861,6 +3975,7 @@
   },
   {
     "id": "WorldTree_Sanity",
+    "internalIndex": 1075,
     "rank": 5,
     "lotteryWeight": 5,
     "overrideNameTextId": null,

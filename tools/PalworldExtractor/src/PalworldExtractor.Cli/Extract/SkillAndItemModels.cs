@@ -13,6 +13,8 @@ public sealed record PassiveSurgeryInfo(
 
 public sealed record PassiveSkillRecord(
     string Id,
+    // DT_PassiveSkill_Main 的列序（0 起算，含未輸出的列）。隨機新增被動的抽選池依此順序建立（工單 04，藍圖 Q15）。
+    int InternalIndex,
     int Rank,
     int LotteryWeight,
     string? OverrideNameTextId,

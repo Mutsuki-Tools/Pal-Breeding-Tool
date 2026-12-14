@@ -55,6 +55,7 @@
   - `breeding_unique`：`breeding.json` 的特殊組合中，至少有一組的子代是它，**而且子代不是親代之一**。親代自身就是子代的組合（例如 `NightLady` × `NightLady_Dark` → `NightLady`）不算取得管道，因為要先有這個物種才能配。
   - `breeding_mutation`：突變配種抽得到的物種（研究 R3 §3.3 的候選池）。
   - 其餘標籤（`wild_day`、`wild_night`、`dungeon`、`field_boss`、`recruit`、`merchant`、`cage`、`fishing`、`raid_egg`）沿用舊版定義。
+- **`internalIndex`**（`passives.json`）：該被動在 `DT_PassiveSkill_Main` 的列序（0 起算，含未輸出的非帕魯被動列）。遊戲依這個順序建立隨機新增、彩虹與突變專屬的抽選池（伺服器 `0x142FFD7D0`），抽選結果與池順序有關，見工單 04 的機制規則原型。2.0.0 之後新增的欄位，不改變既有欄位，因此 `schemaVersion` 不變。
 - **`descriptionByRank`**（`l10n/*.json` 的 `partnerSkills`）：夥伴技能說明依 0★～4★ 各代入一次的 5 個版本；`description` 等於 `descriptionByRank[0]`（0★）。
 - **佔位符代入**（被動與夥伴技能說明）：
   - 夥伴技能：`{Passive{N}_EffectValue{M}}` 取該階第 N 個被動的第 M 個效果值；`{ReferencePassive{N}_EffectValue{M}}` 取該階的第 N 個參照被動；`{ActiveSkillMainValueByRank}`、`{ActiveSkillOverWriteCoolTime}`、`{ActiveSkillOverWriteEffectTime}` 取該階的值；找不到時代入 0。`{ReferenceMsgId_X}` 代入 `DT_PartnerSkillAppendText` 的 `X_Rank_{階}` 列（該列空白就代入空字串）。
