@@ -9,7 +9,7 @@ public sealed class PalworldDataset
 
     public required IReadOnlyList<UniqueCombo> UniqueCombos { get; init; }
 
-    /// <summary>依蛋糕道具 ID 索引；<c>Cake</c>（一般蛋糕）不在遊戲的 ItemEffectMap 中，見 <see cref="Cakes.CakeEffects"/>。</summary>
+    /// <summary>依蛋糕道具 ID 索引；<c>Cake</c>（一般蛋糕）不在遊戲的 ItemEffectMap 中，見 <see cref="Cakes.CakeRule"/>。</summary>
     public required IReadOnlyDictionary<string, CakeEffect> Cakes { get; init; }
 
     public required IReadOnlyList<Passive> Passives { get; init; }

@@ -5,7 +5,7 @@ using PalworldMechanics.Species;
 namespace PalworldMechanics.Mutation;
 
 /// <summary>
-/// 突然變異（判定、子代物種、潛力值、階級）。被動見 Passives 模組，
+/// 突然變異（判定、子代物種、潛力值、階級）。被動見 <see cref="Inheritance.PassiveInheritanceRule.InheritMutation"/>，
 /// 性別見 <see cref="Genders.ChildGenderRule"/>（突變蛋與一般蛋同一套規則）。
 /// <para>證據：</para>
 /// <list type="bullet">
@@ -67,7 +67,7 @@ public sealed class MutationRule
         return (rankPart + diffPart + 1, spread);
     }
 
-    /// <summary>目標值對應的物種（一般形態；遊戲接著換成頭目形態，見 BossFormRule）。</summary>
+    /// <summary>目標值對應的物種（一般形態；遊戲接著換成頭目形態，見 <see cref="BossFormRule"/>）。</summary>
     public string SpeciesForTarget(int target) => _species.Nearest(target, excludeUniqueChildren: false);
 
     public string Species(string parentA, string parentB, IGameRandom random) =>

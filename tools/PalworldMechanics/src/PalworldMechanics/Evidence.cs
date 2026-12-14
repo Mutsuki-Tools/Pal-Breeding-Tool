@@ -15,3 +15,16 @@ public static class Evidence
 
     public const string ServerExecutableSha256 = "21a98a4c2cad9453bcc19abb167d55ddb09e36d207bee59623ac2c144394e284";
 }
+
+/// <summary>規則的證據等級（可行性報告 §8.4）。</summary>
+public enum EvidenceLevel
+{
+    /// <summary>A（虛擬碼）：常數與無歧義的分支。</summary>
+    DecompiledA,
+
+    /// <summary>B（虛擬碼）：需推斷呼叫關係或資料結構。</summary>
+    DecompiledB,
+
+    /// <summary>未證實：虛擬碼無法確定，不以猜測補上。</summary>
+    Unconfirmed,
+}
