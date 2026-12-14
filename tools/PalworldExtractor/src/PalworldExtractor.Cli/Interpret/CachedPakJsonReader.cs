@@ -16,7 +16,7 @@ public sealed record FirstHandFileRead(string PakPath, string CacheRelativePath,
 /// 浮點數為 float、FName／列舉為字串、FText 為顯示文字、軟物件路徑為 AssetPathName、
 /// 物件參照在非結構化模式為物件名稱、結構化模式為 `/Game/...` 完整路徑。
 /// </summary>
-public sealed class CachedPakJsonReader : IAssetArchiveReader
+public sealed class CachedPakJsonReader : IAssetArchiveReader, IFirstHandFileLog
 {
     private const string PakContentPrefix = "Pal/Content/";
     private readonly string _root;
@@ -48,6 +48,9 @@ public sealed class CachedPakJsonReader : IAssetArchiveReader
     /// <summary>本次讀過的第一手檔案，依 pak 內路徑排序。</summary>
     public IReadOnlyList<FirstHandFileRead> FilesRead =>
         _filesRead.Values.OrderBy(f => f.PakPath, StringComparer.Ordinal).ToList();
+
+    public IEnumerable<FirstHandFileRecord> FirstHandFiles =>
+        FilesRead.Select(f => new FirstHandFileRecord($"server-pak/{f.CacheRelativePath}", f.Sha256));
 
     public IReadOnlyCollection<string> ListMountedFiles() => _filesByPakPath.Keys.ToList();
 

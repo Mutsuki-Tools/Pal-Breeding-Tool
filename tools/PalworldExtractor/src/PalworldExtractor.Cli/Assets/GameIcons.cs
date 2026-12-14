@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using PalworldExtractor.Cli.Extract;
+using PalworldExtractor.Cli.Interpret;
 using PalworldExtractor.Cli.Probe;
 
 namespace PalworldExtractor.Cli.Assets;
@@ -12,9 +13,12 @@ public interface ITextureSource
 }
 
 /// <summary>讀 <c>.cache/client-pak/textures/</c>：<c>/Game/X</c> 對應 <c>Pal/Content/X.png</c>。</summary>
-public sealed class CachedTextureSource(string texturesRoot) : ITextureSource
+public sealed class CachedTextureSource(string texturesRoot) : ITextureSource, IFirstHandFileLog
 {
     public List<FirstHandTextureRead> FilesRead { get; } = [];
+
+    public IEnumerable<FirstHandFileRecord> FirstHandFiles =>
+        FilesRead.Select(f => new FirstHandFileRecord($"client-pak/textures/{f.RelativePath}", f.Sha256));
 
     public byte[]? TryReadPng(string texturePath)
     {

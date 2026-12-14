@@ -230,7 +230,7 @@ public sealed class CliAppTests : IDisposable
         using var manifestDoc = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(outputDir, "manifest.json")));
         var sources = manifestDoc.RootElement.GetProperty("localizationSources");
         Assert.Contains("Palworld Local Steam Client", sources.GetProperty("zh-Hant").GetString());
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, sources.GetProperty("en").GetString());
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, sources.GetProperty("en").GetString());
     }
 
     [Fact]

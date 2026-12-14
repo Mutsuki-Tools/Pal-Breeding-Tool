@@ -4,6 +4,7 @@ using PalworldExtractor.Cli.Assets;
 using PalworldExtractor.Cli.Breeding;
 using PalworldExtractor.Cli.Common;
 using PalworldExtractor.Cli.Extract;
+using PalworldExtractor.Cli.Interpret;
 using PalworldExtractor.Cli.Probe;
 using PalworldExtractor.Cli.Steam;
 using PalworldExtractor.Cli.Unpack;
@@ -18,7 +19,8 @@ public sealed class CliApp(
     TextWriter stdOut,
     TextWriter stdErr,
     IHttpAssetFetcher? assetFetcher = null,
-    UnpackServices? unpackServices = null)
+    UnpackServices? unpackServices = null,
+    InterpretRunner? interpretRunner = null)
 {
     private readonly IHttpAssetFetcher _assetFetcher = assetFetcher ?? new HttpAssetFetcher();
 
@@ -55,6 +57,7 @@ public sealed class CliApp(
                 "verify-breeding" => await RunVerifyBreedingAsync(options, flags, cancellationToken),
                 "sync" => await RunSyncAsync(options, flags, cancellationToken),
                 "unpack" => RunUnpack(options, flags),
+                "interpret" => RunInterpret(options, flags),
                 _ => UnknownCommand(command),
             };
         }
@@ -63,6 +66,18 @@ public sealed class CliApp(
             stdErr.WriteLine($"錯誤：{ex.Message}");
             return 1;
         }
+    }
+
+    private int RunInterpret(Dictionary<string, string> options, HashSet<string> flags)
+    {
+        var repoRoot = options.TryGetValue("--repo-root", out var explicitRoot)
+            ? Path.GetFullPath(explicitRoot)
+            : FindGitRoot(Environment.CurrentDirectory) ?? Environment.CurrentDirectory;
+        var interpretOptions = new InterpretOptions(
+            CacheDirectory: options.TryGetValue("--cache-dir", out var cache) ? Path.GetFullPath(cache) : Path.Combine(repoRoot, ".cache"),
+            OutputDirectory: options.TryGetValue("--output-dir", out var output) ? Path.GetFullPath(output) : Path.Combine(repoRoot, "data", "palworld"),
+            AllowRegression: flags.Contains("--allow-regression"));
+        return (interpretRunner ?? InterpretRunner.CreateDefault(stdOut, stdErr)).Run(interpretOptions);
     }
 
     private int RunUnpack(Dictionary<string, string> options, HashSet<string> flags)
@@ -814,6 +829,7 @@ public sealed class CliApp(
               download         引導 SteamCMD 並匿名下載／更新 Palworld Linux Dedicated Server 至快取目錄
               probe            掛載 Dedicated Server 封裝檔並輸出結構化探測報告（含文字摘要與 JSON）
               extract          抽取帕魯、配種／突變／蛋糕、技能／道具、養成公式、取得方式與三語本地化，通過第一層跨表與覆蓋率驗證後原子性發布
+              interpret        只讀 .cache/ 的第一手拆包產出，解讀全部資料與圖示，驗證閘門通過後原子發布到 data/palworld/（不連網路）
               verify-breeding  以內建配種公式求解全配對，並與 tylercamp/palcalc 黃金基準進行交叉驗證
 
             常用參數：

@@ -334,9 +334,9 @@ internal static partial class LocalizationExtractor
 
             var source = lookup.UsedFallback && fallbackProvider is not null
                 ? lookup.ServerRowCount > 0
-                    ? $"{CoreSchemaConstants.OfficialServerSource} + {fallbackProvider.SourceName} ({fallbackProvider.LicenseId})"
+                    ? $"{CoreSchemaConstants.FirstHandSource} + {fallbackProvider.SourceName} ({fallbackProvider.LicenseId})"
                     : $"{fallbackProvider.SourceName} ({fallbackProvider.LicenseId})"
-                : CoreSchemaConstants.OfficialServerSource;
+                : CoreSchemaConstants.FirstHandSource;
 
             if (lookup.UsedFallback && fallbackProvider is not null)
             {

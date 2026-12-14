@@ -7,6 +7,9 @@ public static class CoreSchemaConstants
     public const string SchemaVersion = "2.0.0";
     public const string OfficialServerSource = "Palworld Dedicated Server (Steam App 2394010)";
 
+    /// <summary>資料來源（ADR-0005）：維護者持有的 Steam 版遊戲本體與 Windows 版專用伺服器，經 `unpack` 第一手拆包。</summary>
+    public const string FirstHandSource = "Palworld game client and Windows dedicated server (maintainer-owned Steam copies), first-hand unpack";
+
     public static readonly IReadOnlyList<string> ImplementedWorkSuitabilities =
     [
         "Collection",
@@ -322,7 +325,20 @@ public sealed record ManifestDocument(
     IReadOnlyDictionary<string, ModuleManifestEntry> Modules,
     IReadOnlyList<string> Notes,
     IReadOnlyDictionary<string, string>? LocalizationSources = null,
-    ManifestAssetsDocument? Assets = null);
+    ManifestAssetsDocument? Assets = null,
+    FirstHandManifest? FirstHand = null);
+
+/// <summary>第一手版本：拆包時的遊戲版本、四個輸入檔的 SHA-256，以及本次讀過的 `.cache/` 檔案總指紋。</summary>
+public sealed record FirstHandManifest(
+    string GameVersion,
+    IReadOnlyDictionary<string, FirstHandInput> Inputs,
+    int CacheFilesRead,
+    string CacheFilesSha256);
+
+public sealed record FirstHandInput(
+    string Version,
+    long Size,
+    string Sha256);
 
 public sealed record ExtractedCoreDataset(
     string? BuildId,

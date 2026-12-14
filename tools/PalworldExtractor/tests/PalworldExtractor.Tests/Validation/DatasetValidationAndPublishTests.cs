@@ -105,9 +105,9 @@ public sealed class DatasetValidationAndPublishTests : IDisposable
         Assert.Equal(counts.GetProperty("l10n:zh-Hant").GetInt32(), counts.GetProperty("l10n:ja").GetInt32());
 
         var l10nSources = manifestDoc.RootElement.GetProperty("localizationSources");
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("zh-Hant").GetString());
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("en").GetString());
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, l10nSources.GetProperty("ja").GetString());
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, l10nSources.GetProperty("zh-Hant").GetString());
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, l10nSources.GetProperty("en").GetString());
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, l10nSources.GetProperty("ja").GetString());
     }
 
     [Fact]

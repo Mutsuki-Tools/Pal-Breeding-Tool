@@ -662,7 +662,7 @@ public sealed class CoreDataExtractorTests
         var ja = dataset.Localizations["ja"];
 
         Assert.Equal("zh-Hant", zh.Locale);
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, zh.Source);
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, zh.Source);
 
         // Elements (9) & Work Suitabilities (12)
         Assert.Equal(9, zh.Elements.Count);
@@ -757,8 +757,8 @@ public sealed class CoreDataExtractorTests
         Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
         Assert.Contains("Community-MIT-L10n", zh.Source);
         Assert.Contains("MIT", zh.Source);
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["en"].Source);
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["ja"].Source);
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["en"].Source);
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["ja"].Source);
         Assert.Contains(dataset.Notes, n => n.Contains("zh-Hant") && n.Contains("Community-MIT-L10n"));
     }
 
@@ -801,7 +801,7 @@ public sealed class CoreDataExtractorTests
 
         Assert.Equal("棉悠悠", zh.Pals["SheepBall"].Name);
         Assert.Equal("阿努比斯（客戶端補齊）", zh.Pals["Anubis"].Name);
-        Assert.Contains(CoreSchemaConstants.OfficialServerSource, zh.Source);
+        Assert.Contains(CoreSchemaConstants.FirstHandSource, zh.Source);
         Assert.Contains("Palworld Local Steam Client", zh.Source);
     }
 
@@ -816,7 +816,7 @@ public sealed class CoreDataExtractorTests
 
         Assert.Equal("阿努比斯", zh.Pals["Anubis"].Name);
         Assert.Contains("Palworld Local Steam Client", zh.Source);
-        Assert.Equal(CoreSchemaConstants.OfficialServerSource, dataset.Localizations["en"].Source);
+        Assert.Equal(CoreSchemaConstants.FirstHandSource, dataset.Localizations["en"].Source);
     }
 
     [Fact]

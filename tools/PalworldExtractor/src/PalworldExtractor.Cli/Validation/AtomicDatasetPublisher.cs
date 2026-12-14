@@ -64,7 +64,8 @@ public sealed class AtomicDatasetPublisher
         bool allowRegression = false,
         DateTimeOffset? extractedAtUtc = null,
         PalIconAssetBundle? iconAssets = null,
-        GameIconSet? gameIcons = null)
+        GameIconSet? gameIcons = null,
+        FirstHandManifest? firstHand = null)
     {
         ArgumentNullException.ThrowIfNull(dataset);
         if (string.IsNullOrWhiteSpace(outputDirectory))
@@ -204,12 +205,13 @@ public sealed class AtomicDatasetPublisher
             GameVersion: dataset.GameVersion,
             ExtractedAtUtc: extractedAtUtc ?? DateTimeOffset.UtcNow,
             UsedUsmap: dataset.UsedUsmap,
-            Source: CoreSchemaConstants.OfficialServerSource,
+            Source: firstHand is not null ? CoreSchemaConstants.FirstHandSource : CoreSchemaConstants.OfficialServerSource,
             Counts: counts,
             Modules: modules,
             Notes: dataset.Notes,
             LocalizationSources: localizationSources,
-            Assets: manifestAssets);
+            Assets: manifestAssets,
+            FirstHand: firstHand);
 
         var manifestJson = JsonSerializer.Serialize(manifest, JsonDefaults.PrettyUtf8) + "\n";
         stagedTextFiles.Add((ManifestFileName, manifestJson));
